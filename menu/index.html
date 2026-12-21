@@ -1,0 +1,2394 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Кофейня — Меню</title>
+<style>
+@font-face{font-family:'Onest';font-style:normal;font-weight:200 700;font-display:block;src:url('fonts/onest-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Onest';font-style:normal;font-weight:200 700;font-display:block;src:url('fonts/onest-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Onest';font-style:normal;font-weight:200 700;font-display:block;src:url('fonts/onest-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Onest';font-style:normal;font-weight:200 700;font-display:block;src:url('fonts/onest-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:block;src:url('fonts/oswald-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:block;src:url('fonts/oswald-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:block;src:url('fonts/oswald-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:block;src:url('fonts/oswald-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+:root{
+  --paper:#F3F0E8; --paper-2:#EAE5D9; --ink:#16130E; --red:#C91E18;
+  --muted:#6B6357; --fd:"Oswald","Onest",system-ui,sans-serif; --fb:"Onest",system-ui,sans-serif;
+  --fs-1:48px; --fs-2:33px; --fs-3:26px; --fs-4:19px; --fs-5:15px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* служебный бейдж платформы на экране меню не нужен */
+#spru-pages-badge-host{display:none!important}
+/* аварийный режим: ?anim=0 — полностью гасит анимации (если ТВ их подтормаживает) */
+.noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
+html,body{height:100%}
+body{
+  font-family:var(--fb); color:var(--ink); background:var(--paper);
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+}
+/* paper grain + soft vignette */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg, rgba(22,19,14,.014) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.55), transparent 75%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:9;pointer-events:none;
+  box-shadow:inset 0 0 190px rgba(90,70,40,.16);
+}
+
+/* design canvas: always 1920x1080, then scaled to fit whatever screen it lands on */
+.poster{position:absolute;left:50%;top:50%;z-index:1;width:1920px;height:1080px;margin:-540px 0 0 -960px;
+  display:flex;flex-direction:column;padding:22px 52px 20px;transform-origin:center center;will-change:transform}
+
+/* ---------------- header ---------------- */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;
+  padding-bottom:10px;border-bottom:3px solid var(--ink)}
+.ph__brand{display:flex;align-items:baseline;gap:16px;min-width:0}
+.ph__mark{width:36px;height:36px;background:var(--red);border-radius:50%;flex:none;
+  display:grid;place-items:center;transform:translateY(3px)}
+.ph__mark svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.ph__name{font-family:var(--fd);font-size:var(--fs-1);font-weight:700;text-transform:uppercase;
+  letter-spacing:.03em;line-height:.9;white-space:nowrap}
+.ph__sub{font-size:var(--fs-5);font-weight:600;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap}
+.ph__right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.ph__time{font-family:var(--fd);font-size:var(--fs-1);font-weight:500;line-height:.85;color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.ph__date{font-size:var(--fs-5);font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------------- columns ---------------- */
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:12px}
+.col{display:flex;flex-direction:column;gap:10px;padding:0 34px;border-left:1px solid rgba(22,19,14,.16);min-width:0;
+  transform:scale(var(--fit,1));transform-origin:top left;width:calc(100%/var(--fit,1))}
+.col:first-child{padding-left:0;border-left:none}
+.col:last-child{padding-right:0}
+
+/* ---------------- section headers ---------------- */
+.sec{display:flex;flex-direction:column;align-items:flex-start}
+.sec__title{font-family:var(--fd);font-weight:700;text-transform:uppercase;letter-spacing:.02em;
+  display:flex;align-items:center;gap:10px}
+.sec__ico{width:22px;height:22px;flex:none;stroke-width:2}
+.sec__count{font-size:var(--fs-5);font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);margin-top:3px;padding-left:2px}
+
+/* brush stroke: white on rough red */
+.sec--brush .sec__title{
+  background:var(--red);color:#fff;font-size:var(--fs-2);padding:4px 20px 6px;
+  clip-path:polygon(0% 22%,4% 8%,11% 16%,19% 5%,28% 14%,37% 6%,47% 15%,57% 5%,67% 14%,77% 7%,86% 15%,94% 8%,98% 20%,
+  100% 48%,97% 76%,100% 88%,91% 84%,81% 93%,70% 84%,59% 93%,48% 84%,37% 93%,26% 85%,15% 92%,6% 84%,2% 66%,0% 42%);
+  position:relative;
+}
+.sec--brush .sec__title::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(92deg, rgba(0,0,0,.10) 0 2px, transparent 2px 7px);
+  clip-path:inherit;
+}
+/* stamp: red outline, slight tilt */
+.sec--stamp .sec__title{
+  color:var(--red);font-size:var(--fs-2);border:3px solid var(--red);padding:5px 16px 7px;
+  transform:rotate(-.7deg);
+}
+/* framed block */
+.sec--frame .sec__title{
+  color:var(--red);font-size:var(--fs-2);padding:5px 18px 7px;
+  border:2px solid var(--ink);outline:1.5px solid var(--ink);outline-offset:4px;
+  clip-path:polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),
+  calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px));
+}
+.sec--frame .sec__ico,.sec--stamp .sec__ico{width:20px;height:20px}
+
+/* ---------------- блок «ДОПЫ» ---------------- */
+.dops{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:4px;margin-bottom:4px}
+.dops__title{font-family:var(--fd);font-weight:700;text-transform:uppercase;letter-spacing:.02em;
+  color:var(--red);font-size:var(--fs-3);border:3px solid var(--red);padding:4px 12px 5px;
+  transform:rotate(-.7deg);white-space:nowrap}
+.dops__list{list-style:none;width:100%}
+.dop{display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(22,19,14,.15)}
+.dop:last-child{border-bottom:none}
+.dop__n{flex:1;font-family:var(--fd);font-size:var(--fs-3);font-weight:600;text-transform:uppercase;letter-spacing:.015em;
+  color:var(--ink);line-height:1.05;min-width:0}
+.dop__p{margin-left:auto;font-family:var(--fd);font-size:var(--fs-3);font-weight:700;color:var(--red);
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---------------- items ---------------- */
+.items{list-style:none;margin-top:5px;width:100%}
+.it{padding:0 0 2px;border-bottom:1px solid rgba(22,19,14,.15)}
+.it:last-child{border-bottom:none}
+/* позиции без описаний не должны слипаться: в «Еде» интервал больше */
+.sec--loose .it{padding-bottom:8px}
+.it__top{display:flex;align-items:baseline;gap:9px}
+.it__name{font-family:var(--fd);font-size:var(--fs-3);font-weight:600;text-transform:uppercase;
+  letter-spacing:.015em;line-height:1.05}
+.hit{font-family:var(--fb);font-size:var(--fs-4);font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--red);border:3px solid var(--red);padding:2px 12px 3px;border-radius:5px;
+  align-self:center;flex:none;line-height:1.1;will-change:opacity;transform:translateZ(0)}
+.it__price{margin-left:auto;font-family:var(--fd);font-size:var(--fs-3);font-weight:700;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.it--out .it__name{opacity:.5;text-decoration:line-through}
+.it__out{font-family:var(--fb);font-size:var(--fs-4);font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  color:#8A8274;border:2px solid #8A8274;padding:1px 9px 2px;border-radius:4px;white-space:nowrap}
+.it__desc{margin-top:1px;font-size:var(--fs-4);font-weight:500;letter-spacing:.02em;text-transform:uppercase;
+  color:var(--muted);line-height:1.18}
+.it__opts{margin-top:2px;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:var(--fs-5);font-weight:600;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.it__opts b{font-family:var(--fd);font-size:var(--fs-4);font-weight:700;color:var(--ink);margin-left:5px;
+  font-variant-numeric:tabular-nums}
+
+/* ---------------- живая анимация (только CSS, без видео) ---------------- */
+/* мягкое появление секций при загрузке: без перерисовки вёрстки */
+@keyframes secIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec{animation:secIn .6s cubic-bezier(.22,.61,.36,1) both}
+.col > .sec:nth-child(1){animation-delay:.05s} .col > .sec:nth-child(2){animation-delay:.13s}
+.col > .sec:nth-child(3){animation-delay:.21s} .col > .sec:nth-child(4){animation-delay:.29s}
+.col > .sec:nth-child(5){animation-delay:.37s} .col > .sec:nth-child(6){animation-delay:.45s}
+/* живая подложка: едва заметное движение бумажной текстуры, чтобы экран не был статичным */
+@keyframes grainShift{0%{background-position:0 0}100%{background-position:3px 0}}
+body::before{animation:grainShift 12s linear infinite}
+@media (prefers-reduced-motion:reduce){
+  .sec,body::before{animation:none!important}
+}
+/* аварийный режим ?anim=0 гасит и новые анимации */
+.noanim .sec,.noanim body::before{animation:none!important}
+@keyframes hitPulse{0%,100%{opacity:1}50%{opacity:.55}}
+.hit{animation:hitPulse 3.2s ease-in-out infinite}
+
+/* пульс вокруг QR: только transform + opacity, без перерисовки самого блока */
+@keyframes qrRing{
+  0%{opacity:.65;transform:scale(1)}
+  70%{opacity:0;transform:scale(1.045)}
+  100%{opacity:0;transform:scale(1.045)}
+}
+.qrblock{position:relative;animation:none}
+.qrblock::after{
+  content:"";position:absolute;inset:-5px;border:3px solid rgba(212,34,28,.60);
+  pointer-events:none;opacity:0;transform:scale(1);
+  animation:qrRing 3.8s ease-out infinite;will-change:transform,opacity;transform:translateZ(0);
+}
+
+@keyframes colonBlink{0%,49%{opacity:1}50%,100%{opacity:.12}}
+.ph__colon{animation:colonBlink 1s steps(1,end) infinite}
+
+.hot{display:flex;flex-direction:column;gap:6px}
+.hot__label{font-family:var(--fd);font-size:var(--fs-5);font-weight:700;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--red)}
+.hot__stage{position:relative;height:98px}
+.hot__card{position:absolute;inset:0;display:flex;align-items:center;gap:16px;
+  opacity:0;transition:opacity .35s linear;will-change:opacity}
+.hot__card.is-on{opacity:1}
+.hot__img{width:92px;height:92px;object-fit:cover;border-radius:3px;flex:none;
+  border:2px solid var(--ink)}
+.hot__txt{min-width:0}
+.hot__name{font-family:var(--fd);font-size:var(--fs-3);font-weight:700;text-transform:uppercase;
+  letter-spacing:.02em;line-height:1.05}
+.hot__price{font-family:var(--fd);font-size:var(--fs-4);font-weight:700;color:var(--red);
+  margin-top:3px;font-variant-numeric:tabular-nums}
+
+/* ---------------- framed callout ---------------- */
+.note{margin-top:auto;margin-bottom:14px;border:2.5px solid var(--red);padding:12px 18px 14px;
+  clip-path:polygon(0 14px,14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),
+  calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px));}
+.note__row{display:flex;align-items:baseline;gap:14px}
+.note__t{font-family:var(--fd);font-size:var(--fs-3);font-weight:700;text-transform:uppercase;
+  letter-spacing:.02em;color:var(--red);line-height:1}
+.note__p{margin-left:auto;font-family:var(--fd);font-size:var(--fs-3);font-weight:700;color:var(--red);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.note__d{margin-top:5px;font-size:var(--fs-5);font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted)}
+
+/* ---------------- footer ---------------- */
+.foot{margin-top:auto;padding-top:8px;border-top:3px solid var(--ink);
+  display:flex;align-items:center;gap:16px}
+.foot__note{font-size:var(--fs-5);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  margin-left:auto;order:3}
+/* QR-блок в третьей колонке */
+.qrblock{margin-top:auto;margin-bottom:10px;display:flex;align-items:center;gap:20px;
+  background:var(--red);border:2.5px solid var(--ink);padding:10px 16px}
+.qrblock__img{width:164px;height:164px;display:block;flex:none;background:#fff;padding:6px}
+.qrblock__txt{display:flex;flex-direction:column;gap:5px}
+.qrblock__t{font-family:var(--fd);font-size:var(--fs-2);font-weight:700;text-transform:uppercase;
+  letter-spacing:.02em;color:#fff;line-height:1;text-shadow:0 2px 6px rgba(90,10,5,.35)}
+.qrblock__d{font-size:var(--fs-5);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.94);line-height:1.4}
+.foot__tags{display:flex;gap:10px}
+.tag{font-size:var(--fs-5);font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--red);border:2px solid var(--red);border-radius:3px;padding:4px 12px 5px;white-space:nowrap}
+.tag--dark{color:var(--ink);border-color:var(--ink)}
+
+/* ---------------- narrow fallback (phones only) ----------------
+   the class is set by the script: a TV/kiosk browser must never fall back to the
+   stacked layout, even if it reports a narrow viewport or a strange zoom */
+html.stack,html.stack body{height:auto;overflow:auto}
+html.stack .poster{position:relative;left:auto;top:auto;width:auto;height:auto;min-height:100vh;margin:0;
+  transform:none;padding:18px 22px}
+html.stack .col{transform:none;width:auto}
+html.stack .cols{grid-template-columns:1fr;gap:26px}
+html.stack .col{border-left:none;border-top:1px solid rgba(22,19,14,.16);padding:20px 0 0}
+html.stack .col:first-child{border-top:none;padding-top:0}
+/* на телефоне QR-блок складывается в столбик, чтобы текст не обрезался */
+html.stack .qrblock{flex-direction:column;align-items:flex-start;gap:10px}
+html.stack .qrblock__img{width:200px;height:200px}
+html.stack .ph__name{font-size:var(--fs-2);letter-spacing:.01em} html.stack .ph__time{font-size:var(--fs-1)}
+html.stack .ph__date{font-size:var(--fs-5);letter-spacing:.16em} html.stack .ph__sub{display:none}
+html.stack .ph{flex-wrap:wrap;row-gap:4px} html.stack .ph__right{align-items:flex-start}
+
+/* --- сигнал нового заказа --- */
+.ph__alarm{font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:10px;margin-left:auto;padding:9px 20px;
+  border-radius:999px;background:rgba(22,19,14,.07);border:2px solid rgba(22,19,14,.2);
+  font-size:var(--fs-4);font-weight:800;letter-spacing:.01em;color:#1b1610;white-space:nowrap;
+  min-width:300px;justify-content:center;transition:background .35s ease,color .35s ease}
+.ph__alarm.is-new{background:#c8102e;border-color:#c8102e;color:#fff;
+  animation:alarmPulse 1.15s ease-in-out 7}
+html.noanim .ph__alarm.is-new{animation:none}
+@keyframes alarmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+
+/* --- новогодний декор (слой поверх меню, вёрстка меню не затронута) --- */
+.ny{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+
+.ny__garland,.ny__snowlayer,.ny__branches,.ny__gifts{position:absolute;inset:0;width:100%;height:100%}
+.nybg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ny__bg{position:absolute;inset:0;width:100%;height:100%}
+/* тёмная витая проволока */
+.ny__wire{fill:none;stroke:#241F1A;stroke-width:4.2;stroke-linecap:round;opacity:.92}
+.ny__hang{stroke:#241F1A;stroke-width:1.8;opacity:.85}
+.ny__snow{fill:#fff;opacity:.95}
+/* гирлянда мигает вся: у каждой лампочки свой сдвиг (задаётся скриптом) */
+.ny__bulb{opacity:.98;animation:nyTwinkle 2.4s ease-in-out infinite}
+@keyframes nyTwinkle{0%,100%{opacity:1}46%{opacity:.35}}
+.ny__spark{animation:nySpark 4.2s ease-in-out infinite}
+@keyframes nySpark{0%,100%{opacity:.95}50%{opacity:.3}}
+.ny__star{animation:nyStar 2.6s ease-in-out infinite}
+/* новогодний фон: тёплая бумага с мягкими праздничными бликами */
+body{background-color:#F6F1E7;
+  /* новогодняя подложка за текстом: еловый фон + снежинки */
+  background-image:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%231E4C39' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M40 40 l10 18 20 4 -14 15 3 21 -19 -10 -19 10 3 -21 -14 -15 20 -4z'/%3E%3Cpath d='M250 210 l8 14 16 3 -11 12 2 17 -15 -8 -15 8 2 -17 -11 -12 16 -3z'/%3E%3C/g%3E%3Cg fill='%23C91E18' fill-opacity='.10'%3E%3Ccircle cx='150' cy='120' r='7'/%3E%3Ccircle cx='320' cy='70' r='5'/%3E%3Ccircle cx='70' cy='300' r='6'/%3E%3C/g%3E%3C/svg%3E"),
+  background-image:
+    radial-gradient(760px 420px at 12% 4%, rgba(201,30,24,.10), transparent 62%),
+    radial-gradient(700px 420px at 88% 96%, rgba(31,90,64,.11), transparent 62%),
+    radial-gradient(1100px 520px at 50% -8%, rgba(255,255,255,.75), transparent 70%),
+    radial-gradient(circle at 18% 74%, rgba(255,255,255,.75) 1.6px, transparent 2px),
+    radial-gradient(circle at 62% 22%, rgba(255,255,255,.7) 1.4px, transparent 2px),
+    radial-gradient(circle at 84% 58%, rgba(255,255,255,.7) 1.5px, transparent 2px),
+    radial-gradient(circle at 38% 92%, rgba(255,255,255,.7) 1.4px, transparent 2px);
+  background-size:360px 360px,auto,auto,auto,180px 180px,240px 240px,200px 200px,260px 260px;
+  background-attachment:fixed}
+html.stack body{background-image:none}
+body::before{background:
+    repeating-linear-gradient(0deg, rgba(22,19,14,.014) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.55), transparent 75%)}
+/* витые ёлочные ветки по бокам (вместо боковых гирлянд) */
+.ny__bstem{fill:none;stroke:#3A2E22;stroke-width:5;stroke-linecap:round;opacity:.9}
+.ny__needle{stroke:#2F6B4F;stroke-width:3.2;stroke-linecap:round;opacity:.95}
+.ny__twig{stroke:#3A2E22;stroke-width:2.2;stroke-linecap:round;opacity:.85}
+.ny__bhang{stroke:#3A2E22;stroke-width:1.4;opacity:.8}
+.ny__bauble{opacity:.98}
+.ny__shine{opacity:.7}
+@keyframes nyStar{0%,100%{opacity:1}50%{opacity:.4}}
+html.noanim .ny *{animation:none!important}
+
+</style>
+<script>
+/* --- pick the layout: the poster for any display, the stacked list for phones.
+       The kiosk TV may report a narrow viewport (zoom, small panel, old WebView),
+       so the decision is made by the shape of the screen, not by a width threshold --- */
+(function () {
+  var html = document.documentElement;
+  var q = new URLSearchParams(location.search);
+  var forced = q.get("tv") === "1" ? "tv" : (q.get("stack") === "1" ? "stack" : "");
+
+  function isDisplay() {
+    if (forced) return forced === "tv";
+    var dpr = window.devicePixelRatio || 1;
+    var w = window.innerWidth, h = window.innerHeight;
+    if (w >= 640 && h >= 480) {                 /* a normal wide window */
+      if (!(h > w && w < 1100)) return true;     /* ...but not a tablet held upright */
+    }
+    if (w * dpr >= 1400 && w >= 400) return true; /* a big panel seen through a zoom */
+    return false;                                 /* a phone in hand */
+  }
+
+  function applyMode() {
+    if (/(\?|&)anim=0/.test(location.search)) html.classList.add("noanim");
+    var display = isDisplay();
+    html.classList.toggle("stack", !display);
+    html.classList.toggle("tv", display);
+    html.dataset.mode = display ? "tv" : "stack";
+  }
+  applyMode();
+  window.addEventListener("resize", applyMode);
+  window.addEventListener("orientationchange", applyMode);
+})();
+
+
+
+</script>
+<script>
+/* Полноэкранный режим: первый клик/тап/нажатие клавиши уводит ТВ в fullscreen.
+   Ничего не показываем пользователю — только тихо расширяем экран. */
+(function () {
+  var done = false;
+  function go() {
+    if (done) return;
+    done = true;
+    var el = document.documentElement;
+    var r = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (!r) return;
+    try {
+      var p = r.call(el);
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  document.addEventListener("pointerdown", go, {passive:true});
+  document.addEventListener("keydown", go);
+  document.addEventListener("touchstart", go, {passive:true});
+})();
+</script>
+</head>
+<body>
+<div class="nybg" aria-hidden="true">
+    <svg class="ny__bg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="nyG1"><stop offset="0" stop-color="#C91E18" stop-opacity=".16"/><stop offset="1" stop-color="#C91E18" stop-opacity="0"/></radialGradient><radialGradient id="nyG2"><stop offset="0" stop-color="#2F6B4F" stop-opacity=".16"/><stop offset="1" stop-color="#2F6B4F" stop-opacity="0"/></radialGradient><radialGradient id="nyG3"><stop offset="0" stop-color="#E0B23C" stop-opacity=".14"/><stop offset="1" stop-color="#E0B23C" stop-opacity="0"/></radialGradient></defs><ellipse cx="240" cy="120" rx="620" ry="380" fill="url(#nyG1)"/><ellipse cx="1680" cy="960" rx="640" ry="400" fill="url(#nyG2)"/><ellipse cx="1500" cy="90" rx="520" ry="300" fill="url(#nyG3)"/><path opacity="0.42" d="M352.8 219.6 L353.9 222.3 L356.6 223.4 L353.9 224.6 L352.8 227.2 L351.6 224.6 L349.0 223.4 L351.6 222.3 Z" fill="#E0B23C"/><path opacity="0.36" d="M1682.6 337.0 L1684.0 340.2 L1687.3 341.6 L1684.0 343.0 L1682.6 346.3 L1681.2 343.0 L1677.9 341.6 L1681.2 340.2 Z" fill="#C91E18"/><path opacity="0.47" d="M1746.5 505.2 L1747.3 507.1 L1749.2 507.9 L1747.3 508.8 L1746.5 510.7 L1745.6 508.8 L1743.7 507.9 L1745.6 507.1 Z" fill="#2F6B4F"/><path opacity="0.50" d="M641.0 172.7 L642.3 175.9 L645.5 177.2 L642.3 178.6 L641.0 181.8 L639.6 178.6 L636.4 177.2 L639.6 175.9 Z" fill="#E0B23C"/><path opacity="0.38" d="M1409.6 899.2 L1410.4 901.1 L1412.4 902.0 L1410.4 902.8 L1409.6 904.8 L1408.7 902.8 L1406.8 902.0 L1408.7 901.1 Z" fill="#C91E18"/><path opacity="0.42" d="M1014.4 863.8 L1015.9 867.3 L1019.4 868.8 L1015.9 870.3 L1014.4 873.8 L1012.9 870.3 L1009.4 868.8 L1012.9 867.3 Z" fill="#2F6B4F"/><path opacity="0.44" d="M574.4 504.5 L575.4 506.9 L577.8 508.0 L575.4 509.0 L574.4 511.4 L573.4 509.0 L571.0 508.0 L573.4 506.9 Z" fill="#E0B23C"/><path opacity="0.44" d="M661.5 840.1 L662.9 843.3 L666.1 844.7 L662.9 846.0 L661.5 849.3 L660.2 846.0 L657.0 844.7 L660.2 843.3 Z" fill="#C91E18"/><path opacity="0.54" d="M1527.2 954.1 L1528.3 956.8 L1531.0 957.9 L1528.3 959.0 L1527.2 961.7 L1526.1 959.0 L1523.4 957.9 L1526.1 956.8 Z" fill="#2F6B4F"/><path opacity="0.46" d="M1194.6 368.7 L1195.6 371.1 L1198.0 372.1 L1195.6 373.1 L1194.6 375.5 L1193.6 373.1 L1191.2 372.1 L1193.6 371.1 Z" fill="#E0B23C"/><path opacity="0.41" d="M1740.1 92.7 L1741.4 95.9 L1744.6 97.2 L1741.4 98.6 L1740.1 101.7 L1738.7 98.6 L1735.6 97.2 L1738.7 95.9 Z" fill="#C91E18"/><path opacity="0.30" d="M537.7 307.2 L538.8 310.0 L541.6 311.1 L538.8 312.3 L537.7 315.0 L536.5 312.3 L533.8 311.1 L536.5 310.0 Z" fill="#2F6B4F"/><path opacity="0.53" d="M552.7 314.6 L553.9 317.5 L556.8 318.8 L553.9 320.0 L552.7 322.9 L551.4 320.0 L548.5 318.8 L551.4 317.5 Z" fill="#E0B23C"/><path opacity="0.53" d="M936.5 757.3 L937.7 760.1 L940.5 761.3 L937.7 762.5 L936.5 765.4 L935.3 762.5 L932.5 761.3 L935.3 760.1 Z" fill="#C91E18"/><path opacity="0.55" d="M395.2 428.2 L396.2 430.5 L398.5 431.5 L396.2 432.4 L395.2 434.8 L394.2 432.4 L391.9 431.5 L394.2 430.5 Z" fill="#2F6B4F"/><path opacity="0.31" d="M455.1 818.4 L456.5 821.6 L459.7 822.9 L456.5 824.3 L455.1 827.5 L453.7 824.3 L450.6 822.9 L453.7 821.6 Z" fill="#E0B23C"/><path opacity="0.55" d="M453.5 826.5 L454.9 829.9 L458.2 831.3 L454.9 832.7 L453.5 836.0 L452.0 832.7 L448.7 831.3 L452.0 829.9 Z" fill="#C91E18"/><path opacity="0.58" d="M800.5 609.8 L802.0 613.3 L805.5 614.8 L802.0 616.3 L800.5 619.8 L799.0 616.3 L795.6 614.8 L799.0 613.3 Z" fill="#2F6B4F"/><path opacity="0.48" d="M1410.7 140.5 L1411.9 143.4 L1414.8 144.6 L1411.9 145.8 L1410.7 148.7 L1409.5 145.8 L1406.6 144.6 L1409.5 143.4 Z" fill="#E0B23C"/><path opacity="0.46" d="M1826.6 771.6 L1827.7 774.1 L1830.2 775.2 L1827.7 776.3 L1826.6 778.8 L1825.5 776.3 L1823.1 775.2 L1825.5 774.1 Z" fill="#C91E18"/><path opacity="0.52" d="M1498.1 471.1 L1499.0 473.2 L1501.2 474.1 L1499.0 475.1 L1498.1 477.2 L1497.2 475.1 L1495.1 474.1 L1497.2 473.2 Z" fill="#2F6B4F"/><path opacity="0.55" d="M1022.8 1026.0 L1024.0 1028.9 L1026.9 1030.1 L1024.0 1031.3 L1022.8 1034.2 L1021.6 1031.3 L1018.7 1030.1 L1021.6 1028.9 Z" fill="#E0B23C"/><path opacity="0.55" d="M1628.6 619.8 L1630.0 623.2 L1633.4 624.6 L1630.0 626.1 L1628.6 629.4 L1627.2 626.1 L1623.8 624.6 L1627.2 623.2 Z" fill="#C91E18"/><path opacity="0.39" d="M835.2 305.8 L836.1 307.9 L838.2 308.8 L836.1 309.8 L835.2 311.9 L834.2 309.8 L832.1 308.8 L834.2 307.9 Z" fill="#2F6B4F"/><path opacity="0.40" d="M293.3 712.9 L294.7 716.2 L298.0 717.6 L294.7 719.0 L293.3 722.3 L291.9 719.0 L288.5 717.6 L291.9 716.2 Z" fill="#E0B23C"/><path opacity="0.47" d="M156.5 938.7 L157.4 940.8 L159.5 941.7 L157.4 942.6 L156.5 944.8 L155.6 942.6 L153.4 941.7 L155.6 940.8 Z" fill="#C91E18"/><g opacity="0.70" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M532.4 340.3 v-3.5 M532.4 340.3 l2.1 -2.1 M532.4 340.3 l-2.1 2.1"/></g><g opacity="0.60" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1310.9 994.7 v-5.2 M1310.9 994.7 l3.1 -3.1 M1310.9 994.7 l-3.1 3.1"/></g><g opacity="0.54" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1493.5 114.9 v-4.4 M1493.5 114.9 l2.6 -2.6 M1493.5 114.9 l-2.6 2.6"/></g><g opacity="0.47" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M1408.5 532.4 v-5.8 M1408.5 532.4 l3.5 -3.5 M1408.5 532.4 l-3.5 3.5"/></g><g opacity="0.52" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M212.6 472.1 v-5.7 M212.6 472.1 l3.4 -3.4 M212.6 472.1 l-3.4 3.4"/></g><g opacity="0.39" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M526.7 368.8 v-5.0 M526.7 368.8 l3.0 -3.0 M526.7 368.8 l-3.0 3.0"/></g><g opacity="0.61" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M1747.3 600.5 v-5.5 M1747.3 600.5 l3.3 -3.3 M1747.3 600.5 l-3.3 3.3"/></g><g opacity="0.72" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M153.0 413.8 v-6.2 M153.0 413.8 l3.7 -3.7 M153.0 413.8 l-3.7 3.7"/></g><g opacity="0.39" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1561.9 630.4 v-4.0 M1561.9 630.4 l2.4 -2.4 M1561.9 630.4 l-2.4 2.4"/></g><g opacity="0.52" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M52.7 295.3 v-3.7 M52.7 295.3 l2.2 -2.2 M52.7 295.3 l-2.2 2.2"/></g><g opacity="0.55" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1165.8 811.7 v-5.4 M1165.8 811.7 l3.3 -3.3 M1165.8 811.7 l-3.3 3.3"/></g><g opacity="0.49" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1829.6 814.0 v-4.9 M1829.6 814.0 l2.9 -2.9 M1829.6 814.0 l-2.9 2.9"/></g><g opacity="0.51" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M684.2 304.0 v-6.4 M684.2 304.0 l3.8 -3.8 M684.2 304.0 l-3.8 3.8"/></g><g opacity="0.69" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1258.8 231.6 v-4.3 M1258.8 231.6 l2.6 -2.6 M1258.8 231.6 l-2.6 2.6"/></g><g opacity="0.75" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M180.1 986.4 v-6.2 M180.1 986.4 l3.7 -3.7 M180.1 986.4 l-3.7 3.7"/></g><g opacity="0.74" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M548.0 877.2 v-5.8 M548.0 877.2 l3.5 -3.5 M548.0 877.2 l-3.5 3.5"/></g><g opacity="0.40" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M450.2 1049.6 v-3.8 M450.2 1049.6 l2.3 -2.3 M450.2 1049.6 l-2.3 2.3"/></g><g opacity="0.62" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M620.4 550.1 v-4.8 M620.4 550.1 l2.9 -2.9 M620.4 550.1 l-2.9 2.9"/></g><g opacity="0.54" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M1328.4 1049.8 v-3.9 M1328.4 1049.8 l2.3 -2.3 M1328.4 1049.8 l-2.3 2.3"/></g><g opacity="0.37" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M646.6 422.9 v-4.0 M646.6 422.9 l2.4 -2.4 M646.6 422.9 l-2.4 2.4"/></g><g opacity="0.64" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M609.8 702.5 v-5.6 M609.8 702.5 l3.4 -3.4 M609.8 702.5 l-3.4 3.4"/></g><g opacity="0.64" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M470.4 256.1 v-4.8 M470.4 256.1 l2.9 -2.9 M470.4 256.1 l-2.9 2.9"/></g><g opacity="0.72" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M535.0 277.4 v-4.2 M535.0 277.4 l2.5 -2.5 M535.0 277.4 l-2.5 2.5"/></g><g opacity="0.61" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M83.4 772.8 v-4.3 M83.4 772.8 l2.6 -2.6 M83.4 772.8 l-2.6 2.6"/></g><g opacity="0.55" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M1537.3 579.1 v-5.4 M1537.3 579.1 l3.2 -3.2 M1537.3 579.1 l-3.2 3.2"/></g><g opacity="0.59" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M36.3 325.4 v-5.9 M36.3 325.4 l3.6 -3.6 M36.3 325.4 l-3.6 3.6"/></g><g opacity="0.44" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1144.0 69.0 v-5.1 M1144.0 69.0 l3.0 -3.0 M1144.0 69.0 l-3.0 3.0"/></g><g opacity="0.57" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M75.3 879.3 v-4.2 M75.3 879.3 l2.5 -2.5 M75.3 879.3 l-2.5 2.5"/></g><g opacity="0.67" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M633.8 474.2 v-4.9 M633.8 474.2 l3.0 -3.0 M633.8 474.2 l-3.0 3.0"/></g><g opacity="0.48" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1854.4 400.8 v-3.7 M1854.4 400.8 l2.2 -2.2 M1854.4 400.8 l-2.2 2.2"/></g><g opacity="0.54" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M435.4 326.7 v-6.1 M435.4 326.7 l3.7 -3.7 M435.4 326.7 l-3.7 3.7"/></g><g opacity="0.68" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M765.7 237.1 v-4.7 M765.7 237.1 l2.8 -2.8 M765.7 237.1 l-2.8 2.8"/></g><g opacity="0.56" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1862.1 645.3 v-5.9 M1862.1 645.3 l3.5 -3.5 M1862.1 645.3 l-3.5 3.5"/></g><g opacity="0.62" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M732.6 71.1 v-4.6 M732.6 71.1 l2.7 -2.7 M732.6 71.1 l-2.7 2.7"/></g><g opacity="0.68" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M888.2 913.3 v-5.2 M888.2 913.3 l3.1 -3.1 M888.2 913.3 l-3.1 3.1"/></g><g opacity="0.69" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1235.0 910.0 v-6.3 M1235.0 910.0 l3.8 -3.8 M1235.0 910.0 l-3.8 3.8"/></g><g opacity="0.52" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M1821.8 265.5 v-3.5 M1821.8 265.5 l2.1 -2.1 M1821.8 265.5 l-2.1 2.1"/></g><g opacity="0.42" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M221.5 407.4 v-6.1 M221.5 407.4 l3.7 -3.7 M221.5 407.4 l-3.7 3.7"/></g><g opacity="0.60" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1860.5 886.7 v-5.0 M1860.5 886.7 l3.0 -3.0 M1860.5 886.7 l-3.0 3.0"/></g><g opacity="0.50" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M160.7 507.8 v-4.9 M160.7 507.8 l2.9 -2.9 M160.7 507.8 l-2.9 2.9"/></g><g opacity="0.60" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1624.4 50.6 v-5.2 M1624.4 50.6 l3.1 -3.1 M1624.4 50.6 l-3.1 3.1"/></g><g opacity="0.59" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M1717.7 65.6 v-3.7 M1717.7 65.6 l2.2 -2.2 M1717.7 65.6 l-2.2 2.2"/></g><g opacity="0.58" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M543.1 558.1 v-5.1 M543.1 558.1 l3.0 -3.0 M543.1 558.1 l-3.0 3.0"/></g><g opacity="0.74" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M841.9 929.1 v-3.2 M841.9 929.1 l1.9 -1.9 M841.9 929.1 l-1.9 1.9"/></g><g opacity="0.50" stroke="#FFFFFF" stroke-width="1.6" fill="none"><path d="M492.9 78.9 v-5.7 M492.9 78.9 l3.4 -3.4 M492.9 78.9 l-3.4 3.4"/></g><g opacity="0.73" stroke="#C91E18" stroke-width="1.6" fill="none"><path d="M1281.2 399.5 v-4.9 M1281.2 399.5 l2.9 -2.9 M1281.2 399.5 l-2.9 2.9"/></g></svg>
+  </div>
+<div class="ny" aria-hidden="true">
+    <svg class="ny__snowlayer" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+      <path class="ny__snow" d="M0,0 h520 v40 Q322,17 177,20 Q83,22 0,14 Z" transform="translate(0,1080) scale(1,-1)"/>
+      <path class="ny__snow" d="M0,0 h520 v40 Q322,17 177,20 Q83,22 0,14 Z" transform="translate(1920,1080) scale(-1,-1)"/>
+    </svg>
+    <svg class="ny__branches" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+      <path class="ny__bstem" d="M 29.0,0.0 L 30.6,9.0 L 32.1,18.0 L 33.5,27.0 L 34.9,36.0 L 36.2,45.0 L 37.4,54.0 L 38.5,63.0 L 39.5,72.0 L 40.3,81.0 L 41.0,90.0 L 41.6,99.0 L 42.0,108.0 L 42.3,117.0 L 42.4,126.0 L 42.4,135.0 L 42.2,144.0 L 41.9,153.0 L 41.4,162.0 L 40.9,171.0 L 40.2,180.0 L 39.4,189.0 L 38.5,198.0 L 37.5,207.0 L 36.4,216.0 L 35.3,225.0 L 34.1,234.0 L 33.0,243.0 L 31.8,252.0 L 30.6,261.0 L 29.4,270.0 L 28.2,279.0 L 27.1,288.0 L 26.1,297.0 L 25.0,306.0 L 24.1,315.0 L 23.2,324.0 L 22.5,333.0 L 21.8,342.0 L 21.1,351.0 L 20.6,360.0 L 20.2,369.0 L 19.8,378.0 L 19.5,387.0 L 19.3,396.0 L 19.2,405.0 L 19.1,414.0 L 19.0,423.0 L 19.0,432.0 L 19.1,441.0 L 19.1,450.0 L 19.1,459.0 L 19.2,468.0 L 19.2,477.0 L 19.2,486.0 L 19.2,495.0 L 19.1,504.0 L 18.9,513.0 L 18.7,522.0 L 18.4,531.0 L 18.1,540.0 L 17.7,549.0 L 17.1,558.0 L 16.5,567.0 L 15.8,576.0 L 15.1,585.0 L 14.2,594.0 L 13.3,603.0 L 12.4,612.0 L 11.4,621.0 L 10.3,630.0 L 9.2,639.0 L 8.1,648.0 L 7.0,657.0 L 5.9,666.0 L 4.8,675.0 L 3.7,684.0 L 2.8,693.0 L 1.8,702.0 L 1.0,711.0 L 0.2,720.0 L -0.5,729.0 L -1.0,738.0 L -1.4,747.0 L -1.7,756.0 L -1.9,765.0 L -1.9,774.0 L -1.8,783.0 L -1.5,792.0 L -1.1,801.0 L -0.5,810.0 L 0.2,819.0 L 1.0,828.0 L 2.0,837.0 L 3.1,846.0 L 4.3,855.0 L 5.7,864.0 L 7.1,873.0 L 8.5,882.0 L 10.1,891.0 L 11.6,900.0 L 13.2,909.0 L 14.9,918.0 L 16.5,927.0 L 18.1,936.0 L 19.6,945.0 L 21.1,954.0 L 22.6,963.0 L 24.0,972.0 L 25.3,981.0 L 26.5,990.0 L 27.6,999.0 L 28.6,1008.0 L 29.5,1017.0 L 30.2,1026.0 L 30.9,1035.0 L 31.4,1044.0 L 31.8,1053.0 L 32.2,1062.0 L 32.4,1071.0 L 32.5,1080.0"/>
+      <line class="ny__needle" x1="32.1" y1="18.0" x2="9.5" y2="6.7"/>
+      <line class="ny__needle" x1="32.1" y1="18.0" x2="50.7" y2="-4.0"/>
+      <line class="ny__needle" x1="33.5" y1="27.0" x2="3.8" y2="10.9"/>
+      <line class="ny__needle" x1="33.5" y1="27.0" x2="53.1" y2="2.6"/>
+      <line class="ny__needle" x1="34.9" y1="36.0" x2="12.8" y2="21.3"/>
+      <line class="ny__needle" x1="34.9" y1="36.0" x2="56.8" y2="18.4"/>
+      <line class="ny__needle" x1="36.2" y1="45.0" x2="7.6" y2="36.1"/>
+      <line class="ny__needle" x1="36.2" y1="45.0" x2="55.8" y2="19.9"/>
+      <line class="ny__needle" x1="37.4" y1="54.0" x2="14.0" y2="45.6"/>
+      <line class="ny__needle" x1="37.4" y1="54.0" x2="59.5" y2="28.9"/>
+      <line class="ny__needle" x1="38.5" y1="63.0" x2="15.6" y2="54.0"/>
+      <line class="ny__needle" x1="38.5" y1="63.0" x2="61.1" y2="37.9"/>
+      <line class="ny__needle" x1="39.5" y1="72.0" x2="7.3" y2="57.6"/>
+      <line class="ny__needle" x1="39.5" y1="72.0" x2="59.8" y2="47.8"/>
+      <line class="ny__needle" x1="40.3" y1="81.0" x2="16.8" y2="62.6"/>
+      <line class="ny__needle" x1="40.3" y1="81.0" x2="65.0" y2="59.2"/>
+      <line class="ny__needle" x1="41.0" y1="90.0" x2="11.6" y2="71.2"/>
+      <line class="ny__needle" x1="41.0" y1="90.0" x2="60.2" y2="69.6"/>
+      <line class="ny__needle" x1="41.6" y1="99.0" x2="15.0" y2="84.3"/>
+      <line class="ny__needle" x1="41.6" y1="99.0" x2="69.8" y2="81.2"/>
+      <line class="ny__needle" x1="42.0" y1="108.0" x2="15.8" y2="86.9"/>
+      <line class="ny__needle" x1="42.0" y1="108.0" x2="68.4" y2="86.9"/>
+      <line class="ny__needle" x1="42.3" y1="117.0" x2="21.7" y2="97.7"/>
+      <line class="ny__needle" x1="42.3" y1="117.0" x2="65.8" y2="90.4"/>
+      <line class="ny__needle" x1="42.4" y1="126.0" x2="14.0" y2="108.2"/>
+      <line class="ny__needle" x1="42.4" y1="126.0" x2="64.3" y2="108.5"/>
+      <line class="ny__needle" x1="42.4" y1="135.0" x2="17.1" y2="115.4"/>
+      <line class="ny__needle" x1="42.4" y1="135.0" x2="69.0" y2="115.3"/>
+      <line class="ny__needle" x1="42.2" y1="144.0" x2="14.0" y2="121.7"/>
+      <line class="ny__needle" x1="42.2" y1="144.0" x2="69.2" y2="127.3"/>
+      <line class="ny__needle" x1="41.9" y1="153.0" x2="20.7" y2="139.5"/>
+      <line class="ny__needle" x1="41.9" y1="153.0" x2="65.1" y2="134.7"/>
+      <line class="ny__needle" x1="41.4" y1="162.0" x2="13.4" y2="143.4"/>
+      <line class="ny__needle" x1="41.4" y1="162.0" x2="66.4" y2="151.5"/>
+      <line class="ny__needle" x1="40.9" y1="171.0" x2="17.6" y2="147.7"/>
+      <line class="ny__needle" x1="40.9" y1="171.0" x2="72.1" y2="154.4"/>
+      <line class="ny__needle" x1="40.2" y1="180.0" x2="18.8" y2="154.5"/>
+      <line class="ny__needle" x1="40.2" y1="180.0" x2="70.6" y2="161.9"/>
+      <line class="ny__needle" x1="39.4" y1="189.0" x2="10.0" y2="169.0"/>
+      <line class="ny__needle" x1="39.4" y1="189.0" x2="63.6" y2="173.5"/>
+      <line class="ny__needle" x1="38.5" y1="198.0" x2="18.1" y2="180.9"/>
+      <line class="ny__needle" x1="38.5" y1="198.0" x2="60.6" y2="183.1"/>
+      <line class="ny__needle" x1="37.5" y1="207.0" x2="11.3" y2="184.1"/>
+      <line class="ny__needle" x1="37.5" y1="207.0" x2="60.8" y2="198.6"/>
+      <line class="ny__needle" x1="36.4" y1="216.0" x2="11.3" y2="192.0"/>
+      <line class="ny__needle" x1="36.4" y1="216.0" x2="62.4" y2="204.8"/>
+      <line class="ny__needle" x1="35.3" y1="225.0" x2="9.8" y2="205.1"/>
+      <line class="ny__needle" x1="35.3" y1="225.0" x2="58.1" y2="214.7"/>
+      <line class="ny__needle" x1="34.1" y1="234.0" x2="13.1" y2="205.5"/>
+      <line class="ny__needle" x1="34.1" y1="234.0" x2="59.9" y2="221.1"/>
+      <line class="ny__needle" x1="33.0" y1="243.0" x2="8.3" y2="222.5"/>
+      <line class="ny__needle" x1="33.0" y1="243.0" x2="56.3" y2="234.4"/>
+      <line class="ny__needle" x1="31.8" y1="252.0" x2="9.9" y2="224.6"/>
+      <line class="ny__needle" x1="31.8" y1="252.0" x2="59.5" y2="239.2"/>
+      <line class="ny__needle" x1="30.6" y1="261.0" x2="11.3" y2="242.7"/>
+      <line class="ny__needle" x1="30.6" y1="261.0" x2="53.8" y2="253.0"/>
+      <line class="ny__needle" x1="29.4" y1="270.0" x2="8.8" y2="255.2"/>
+      <line class="ny__needle" x1="29.4" y1="270.0" x2="53.2" y2="251.2"/>
+      <line class="ny__needle" x1="28.2" y1="279.0" x2="11.7" y2="261.3"/>
+      <line class="ny__needle" x1="28.2" y1="279.0" x2="55.0" y2="257.7"/>
+      <line class="ny__needle" x1="27.1" y1="288.0" x2="1.1" y2="266.2"/>
+      <line class="ny__needle" x1="27.1" y1="288.0" x2="56.7" y2="278.4"/>
+      <line class="ny__needle" x1="26.1" y1="297.0" x2="10.0" y2="279.0"/>
+      <line class="ny__needle" x1="26.1" y1="297.0" x2="56.7" y2="284.9"/>
+      <line class="ny__needle" x1="25.0" y1="306.0" x2="5.7" y2="289.8"/>
+      <line class="ny__needle" x1="25.0" y1="306.0" x2="55.8" y2="293.6"/>
+      <line class="ny__needle" x1="24.1" y1="315.0" x2="-0.0" y2="295.2"/>
+      <line class="ny__needle" x1="24.1" y1="315.0" x2="51.2" y2="302.2"/>
+      <line class="ny__needle" x1="23.2" y1="324.0" x2="0.2" y2="309.2"/>
+      <line class="ny__needle" x1="23.2" y1="324.0" x2="46.6" y2="303.8"/>
+      <line class="ny__needle" x1="22.5" y1="333.0" x2="-5.3" y2="310.1"/>
+      <line class="ny__needle" x1="22.5" y1="333.0" x2="49.0" y2="319.1"/>
+      <line class="ny__needle" x1="21.8" y1="342.0" x2="-5.8" y2="320.9"/>
+      <line class="ny__needle" x1="21.8" y1="342.0" x2="47.5" y2="330.3"/>
+      <line class="ny__needle" x1="21.1" y1="351.0" x2="-2.8" y2="337.7"/>
+      <line class="ny__needle" x1="21.1" y1="351.0" x2="47.7" y2="336.8"/>
+      <line class="ny__needle" x1="20.6" y1="360.0" x2="-7.4" y2="343.6"/>
+      <line class="ny__needle" x1="20.6" y1="360.0" x2="43.1" y2="348.5"/>
+      <line class="ny__needle" x1="20.2" y1="369.0" x2="-8.3" y2="353.2"/>
+      <line class="ny__needle" x1="20.2" y1="369.0" x2="42.2" y2="355.9"/>
+      <line class="ny__needle" x1="19.8" y1="378.0" x2="-2.0" y2="355.3"/>
+      <line class="ny__needle" x1="19.8" y1="378.0" x2="46.8" y2="362.6"/>
+      <line class="ny__needle" x1="19.5" y1="387.0" x2="-1.5" y2="364.3"/>
+      <line class="ny__needle" x1="19.5" y1="387.0" x2="48.1" y2="373.5"/>
+      <line class="ny__needle" x1="19.3" y1="396.0" x2="-7.0" y2="382.4"/>
+      <line class="ny__needle" x1="19.3" y1="396.0" x2="46.1" y2="375.9"/>
+      <line class="ny__needle" x1="19.2" y1="405.0" x2="-4.7" y2="391.4"/>
+      <line class="ny__needle" x1="19.2" y1="405.0" x2="40.3" y2="391.7"/>
+      <line class="ny__needle" x1="19.1" y1="414.0" x2="-7.4" y2="394.4"/>
+      <line class="ny__needle" x1="19.1" y1="414.0" x2="47.6" y2="394.9"/>
+      <line class="ny__needle" x1="19.0" y1="423.0" x2="-5.6" y2="398.1"/>
+      <line class="ny__needle" x1="19.0" y1="423.0" x2="44.5" y2="410.3"/>
+      <line class="ny__needle" x1="19.0" y1="432.0" x2="-2.4" y2="420.5"/>
+      <line class="ny__needle" x1="19.0" y1="432.0" x2="40.5" y2="417.6"/>
+      <line class="ny__needle" x1="19.1" y1="441.0" x2="-6.7" y2="429.2"/>
+      <line class="ny__needle" x1="19.1" y1="441.0" x2="49.9" y2="423.8"/>
+      <line class="ny__needle" x1="19.1" y1="450.0" x2="-2.7" y2="428.3"/>
+      <line class="ny__needle" x1="19.1" y1="450.0" x2="40.8" y2="435.6"/>
+      <line class="ny__needle" x1="19.1" y1="459.0" x2="-2.3" y2="444.5"/>
+      <line class="ny__needle" x1="19.1" y1="459.0" x2="38.2" y2="443.2"/>
+      <line class="ny__needle" x1="19.2" y1="468.0" x2="-10.8" y2="449.2"/>
+      <line class="ny__needle" x1="19.2" y1="468.0" x2="39.7" y2="454.1"/>
+      <line class="ny__needle" x1="19.2" y1="477.0" x2="-5.7" y2="455.3"/>
+      <line class="ny__needle" x1="19.2" y1="477.0" x2="47.4" y2="458.7"/>
+      <line class="ny__needle" x1="19.2" y1="486.0" x2="-7.2" y2="473.3"/>
+      <line class="ny__needle" x1="19.2" y1="486.0" x2="43.3" y2="473.8"/>
+      <line class="ny__needle" x1="19.2" y1="495.0" x2="-4.7" y2="471.7"/>
+      <line class="ny__needle" x1="19.2" y1="495.0" x2="45.2" y2="470.8"/>
+      <line class="ny__needle" x1="19.1" y1="504.0" x2="-3.7" y2="491.9"/>
+      <line class="ny__needle" x1="19.1" y1="504.0" x2="39.7" y2="485.8"/>
+      <line class="ny__needle" x1="18.9" y1="513.0" x2="-4.1" y2="493.9"/>
+      <line class="ny__needle" x1="18.9" y1="513.0" x2="40.4" y2="492.6"/>
+      <line class="ny__needle" x1="18.7" y1="522.0" x2="-5.7" y2="509.3"/>
+      <line class="ny__needle" x1="18.7" y1="522.0" x2="40.3" y2="505.0"/>
+      <line class="ny__needle" x1="18.4" y1="531.0" x2="-6.3" y2="512.2"/>
+      <line class="ny__needle" x1="18.4" y1="531.0" x2="37.8" y2="514.5"/>
+      <line class="ny__needle" x1="18.1" y1="540.0" x2="-12.5" y2="521.2"/>
+      <line class="ny__needle" x1="18.1" y1="540.0" x2="47.3" y2="522.4"/>
+      <line class="ny__needle" x1="17.7" y1="549.0" x2="-3.2" y2="536.4"/>
+      <line class="ny__needle" x1="17.7" y1="549.0" x2="43.4" y2="527.1"/>
+      <line class="ny__needle" x1="17.1" y1="558.0" x2="-9.4" y2="540.4"/>
+      <line class="ny__needle" x1="17.1" y1="558.0" x2="39.8" y2="537.0"/>
+      <line class="ny__needle" x1="16.5" y1="567.0" x2="-9.7" y2="552.0"/>
+      <line class="ny__needle" x1="16.5" y1="567.0" x2="39.1" y2="551.8"/>
+      <line class="ny__needle" x1="15.8" y1="576.0" x2="-7.2" y2="563.5"/>
+      <line class="ny__needle" x1="15.8" y1="576.0" x2="45.0" y2="561.8"/>
+      <line class="ny__needle" x1="15.1" y1="585.0" x2="-8.6" y2="571.3"/>
+      <line class="ny__needle" x1="15.1" y1="585.0" x2="38.8" y2="576.5"/>
+      <line class="ny__needle" x1="14.2" y1="594.0" x2="-10.5" y2="572.8"/>
+      <line class="ny__needle" x1="14.2" y1="594.0" x2="35.4" y2="582.0"/>
+      <line class="ny__needle" x1="13.3" y1="603.0" x2="-2.1" y2="583.5"/>
+      <line class="ny__needle" x1="13.3" y1="603.0" x2="44.7" y2="592.3"/>
+      <line class="ny__needle" x1="12.4" y1="612.0" x2="-6.2" y2="593.9"/>
+      <line class="ny__needle" x1="12.4" y1="612.0" x2="32.3" y2="595.5"/>
+      <line class="ny__needle" x1="11.4" y1="621.0" x2="-4.5" y2="600.5"/>
+      <line class="ny__needle" x1="11.4" y1="621.0" x2="33.6" y2="602.1"/>
+      <line class="ny__needle" x1="10.3" y1="630.0" x2="-7.3" y2="607.7"/>
+      <line class="ny__needle" x1="10.3" y1="630.0" x2="37.8" y2="609.0"/>
+      <line class="ny__needle" x1="9.2" y1="639.0" x2="-14.3" y2="613.8"/>
+      <line class="ny__needle" x1="9.2" y1="639.0" x2="30.9" y2="625.3"/>
+      <line class="ny__needle" x1="8.1" y1="648.0" x2="-15.9" y2="632.4"/>
+      <line class="ny__needle" x1="8.1" y1="648.0" x2="35.9" y2="634.0"/>
+      <line class="ny__needle" x1="7.0" y1="657.0" x2="-14.2" y2="639.6"/>
+      <line class="ny__needle" x1="7.0" y1="657.0" x2="29.1" y2="638.8"/>
+      <line class="ny__needle" x1="5.9" y1="666.0" x2="-15.0" y2="649.4"/>
+      <line class="ny__needle" x1="5.9" y1="666.0" x2="37.8" y2="655.9"/>
+      <line class="ny__needle" x1="4.8" y1="675.0" x2="-14.2" y2="655.0"/>
+      <line class="ny__needle" x1="4.8" y1="675.0" x2="38.0" y2="661.2"/>
+      <line class="ny__needle" x1="3.7" y1="684.0" x2="-14.8" y2="663.1"/>
+      <line class="ny__needle" x1="3.7" y1="684.0" x2="33.1" y2="666.9"/>
+      <line class="ny__needle" x1="2.8" y1="693.0" x2="-12.9" y2="672.6"/>
+      <line class="ny__needle" x1="2.8" y1="693.0" x2="28.9" y2="678.9"/>
+      <line class="ny__needle" x1="1.8" y1="702.0" x2="-14.1" y2="682.4"/>
+      <line class="ny__needle" x1="1.8" y1="702.0" x2="27.9" y2="691.3"/>
+      <line class="ny__needle" x1="1.0" y1="711.0" x2="-24.2" y2="692.2"/>
+      <line class="ny__needle" x1="1.0" y1="711.0" x2="25.1" y2="702.6"/>
+      <line class="ny__needle" x1="0.2" y1="720.0" x2="-16.7" y2="701.3"/>
+      <line class="ny__needle" x1="0.2" y1="720.0" x2="19.9" y2="704.5"/>
+      <line class="ny__needle" x1="-0.5" y1="729.0" x2="-22.8" y2="706.4"/>
+      <line class="ny__needle" x1="-0.5" y1="729.0" x2="30.3" y2="717.7"/>
+      <line class="ny__needle" x1="-1.0" y1="738.0" x2="-28.8" y2="715.4"/>
+      <line class="ny__needle" x1="-1.0" y1="738.0" x2="22.4" y2="726.5"/>
+      <line class="ny__needle" x1="-1.4" y1="747.0" x2="-22.8" y2="732.0"/>
+      <line class="ny__needle" x1="-1.4" y1="747.0" x2="17.6" y2="729.5"/>
+      <line class="ny__needle" x1="-1.7" y1="756.0" x2="-29.6" y2="737.5"/>
+      <line class="ny__needle" x1="-1.7" y1="756.0" x2="21.6" y2="738.7"/>
+      <line class="ny__needle" x1="-1.9" y1="765.0" x2="-27.8" y2="745.7"/>
+      <line class="ny__needle" x1="-1.9" y1="765.0" x2="26.1" y2="752.5"/>
+      <line class="ny__needle" x1="-1.9" y1="774.0" x2="-32.5" y2="755.5"/>
+      <line class="ny__needle" x1="-1.9" y1="774.0" x2="22.6" y2="759.5"/>
+      <line class="ny__needle" x1="-1.8" y1="783.0" x2="-23.7" y2="772.3"/>
+      <line class="ny__needle" x1="-1.8" y1="783.0" x2="21.6" y2="761.9"/>
+      <line class="ny__needle" x1="-1.5" y1="792.0" x2="-30.1" y2="775.9"/>
+      <line class="ny__needle" x1="-1.5" y1="792.0" x2="19.1" y2="773.7"/>
+      <line class="ny__needle" x1="-1.1" y1="801.0" x2="-30.4" y2="782.7"/>
+      <line class="ny__needle" x1="-1.1" y1="801.0" x2="19.7" y2="778.4"/>
+      <line class="ny__needle" x1="-0.5" y1="810.0" x2="-27.4" y2="794.4"/>
+      <line class="ny__needle" x1="-0.5" y1="810.0" x2="18.7" y2="795.6"/>
+      <line class="ny__needle" x1="0.2" y1="819.0" x2="-30.6" y2="807.7"/>
+      <line class="ny__needle" x1="0.2" y1="819.0" x2="27.4" y2="800.2"/>
+      <line class="ny__needle" x1="1.0" y1="828.0" x2="-23.8" y2="811.0"/>
+      <line class="ny__needle" x1="1.0" y1="828.0" x2="25.1" y2="807.8"/>
+      <line class="ny__needle" x1="2.0" y1="837.0" x2="-20.7" y2="825.9"/>
+      <line class="ny__needle" x1="2.0" y1="837.0" x2="26.8" y2="813.2"/>
+      <line class="ny__needle" x1="3.1" y1="846.0" x2="-25.8" y2="826.4"/>
+      <line class="ny__needle" x1="3.1" y1="846.0" x2="23.6" y2="826.8"/>
+      <line class="ny__needle" x1="4.3" y1="855.0" x2="-20.2" y2="838.8"/>
+      <line class="ny__needle" x1="4.3" y1="855.0" x2="30.7" y2="835.6"/>
+      <line class="ny__needle" x1="5.7" y1="864.0" x2="-17.7" y2="846.8"/>
+      <line class="ny__needle" x1="5.7" y1="864.0" x2="28.3" y2="844.7"/>
+      <line class="ny__needle" x1="7.1" y1="873.0" x2="-22.7" y2="859.8"/>
+      <line class="ny__needle" x1="7.1" y1="873.0" x2="26.7" y2="856.1"/>
+      <line class="ny__needle" x1="8.5" y1="882.0" x2="-16.7" y2="873.3"/>
+      <line class="ny__needle" x1="8.5" y1="882.0" x2="31.8" y2="859.1"/>
+      <line class="ny__needle" x1="10.1" y1="891.0" x2="-15.2" y2="881.0"/>
+      <line class="ny__needle" x1="10.1" y1="891.0" x2="28.7" y2="863.0"/>
+      <line class="ny__needle" x1="11.6" y1="900.0" x2="-18.9" y2="891.5"/>
+      <line class="ny__needle" x1="11.6" y1="900.0" x2="30.2" y2="873.9"/>
+      <line class="ny__needle" x1="13.2" y1="909.0" x2="-9.9" y2="892.0"/>
+      <line class="ny__needle" x1="13.2" y1="909.0" x2="36.5" y2="886.6"/>
+      <line class="ny__needle" x1="14.9" y1="918.0" x2="-11.8" y2="910.2"/>
+      <line class="ny__needle" x1="14.9" y1="918.0" x2="30.7" y2="899.3"/>
+      <line class="ny__needle" x1="16.5" y1="927.0" x2="-8.5" y2="915.9"/>
+      <line class="ny__needle" x1="16.5" y1="927.0" x2="34.8" y2="904.7"/>
+      <line class="ny__needle" x1="18.1" y1="936.0" x2="-14.6" y2="923.0"/>
+      <line class="ny__needle" x1="18.1" y1="936.0" x2="39.1" y2="919.5"/>
+      <line class="ny__needle" x1="19.6" y1="945.0" x2="-7.5" y2="927.2"/>
+      <line class="ny__needle" x1="19.6" y1="945.0" x2="37.7" y2="922.7"/>
+      <line class="ny__needle" x1="21.1" y1="954.0" x2="-9.7" y2="936.1"/>
+      <line class="ny__needle" x1="21.1" y1="954.0" x2="40.5" y2="924.9"/>
+      <line class="ny__needle" x1="22.6" y1="963.0" x2="-6.8" y2="943.2"/>
+      <line class="ny__needle" x1="22.6" y1="963.0" x2="44.1" y2="946.9"/>
+      <line class="ny__needle" x1="24.0" y1="972.0" x2="-3.5" y2="961.8"/>
+      <line class="ny__needle" x1="24.0" y1="972.0" x2="45.3" y2="953.9"/>
+      <line class="ny__needle" x1="25.3" y1="981.0" x2="2.5" y2="968.6"/>
+      <line class="ny__needle" x1="25.3" y1="981.0" x2="43.2" y2="955.7"/>
+      <line class="ny__needle" x1="26.5" y1="990.0" x2="6.2" y2="975.5"/>
+      <line class="ny__needle" x1="26.5" y1="990.0" x2="51.4" y2="967.0"/>
+      <line class="ny__needle" x1="27.6" y1="999.0" x2="3.2" y2="987.8"/>
+      <line class="ny__needle" x1="27.6" y1="999.0" x2="47.9" y2="978.3"/>
+      <line class="ny__needle" x1="28.6" y1="1008.0" x2="3.0" y2="991.3"/>
+      <line class="ny__needle" x1="28.6" y1="1008.0" x2="50.3" y2="990.2"/>
+      <line class="ny__needle" x1="29.5" y1="1017.0" x2="5.3" y2="1000.0"/>
+      <line class="ny__needle" x1="29.5" y1="1017.0" x2="56.0" y2="1001.5"/>
+      <line class="ny__needle" x1="30.2" y1="1026.0" x2="2.8" y2="1013.7"/>
+      <line class="ny__needle" x1="30.2" y1="1026.0" x2="52.0" y2="1012.8"/>
+      <line class="ny__needle" x1="30.9" y1="1035.0" x2="3.3" y2="1016.8"/>
+      <line class="ny__needle" x1="30.9" y1="1035.0" x2="48.6" y2="1013.1"/>
+      <line class="ny__needle" x1="31.4" y1="1044.0" x2="9.1" y2="1024.3"/>
+      <line class="ny__needle" x1="31.4" y1="1044.0" x2="47.7" y2="1025.6"/>
+      <line class="ny__needle" x1="31.8" y1="1053.0" x2="1.7" y2="1036.4"/>
+      <line class="ny__needle" x1="31.8" y1="1053.0" x2="52.0" y2="1039.3"/>
+      <line class="ny__needle" x1="32.2" y1="1062.0" x2="13.9" y2="1046.4"/>
+      <line class="ny__needle" x1="32.2" y1="1062.0" x2="58.0" y2="1045.0"/>
+      <line class="ny__needle" x1="32.4" y1="1071.0" x2="11.5" y2="1050.0"/>
+      <line class="ny__needle" x1="32.4" y1="1071.0" x2="55.2" y2="1052.4"/>
+      <line class="ny__twig" x1="33.5" y1="27.0" x2="38.0" y2="9.6"/>
+      <line class="ny__needle" x1="34.6" y1="22.7" x2="27.1" y2="12.6"/>
+      <line class="ny__needle" x1="34.6" y1="22.7" x2="47.4" y2="17.0"/>
+      <line class="ny__needle" x1="35.8" y1="18.3" x2="27.4" y2="7.2"/>
+      <line class="ny__needle" x1="35.8" y1="18.3" x2="44.7" y2="14.3"/>
+      <line class="ny__needle" x1="36.9" y1="14.0" x2="29.6" y2="4.3"/>
+      <line class="ny__needle" x1="36.9" y1="14.0" x2="46.8" y2="9.5"/>
+      <line class="ny__needle" x1="38.0" y1="9.6" x2="32.1" y2="1.8"/>
+      <line class="ny__needle" x1="38.0" y1="9.6" x2="47.4" y2="5.4"/>
+      <line class="ny__twig" x1="33.5" y1="27.0" x2="37.2" y2="40.8"/>
+      <line class="ny__needle" x1="34.5" y1="30.4" x2="45.0" y2="35.0"/>
+      <line class="ny__needle" x1="34.5" y1="30.4" x2="28.5" y2="38.5"/>
+      <line class="ny__needle" x1="35.4" y1="33.9" x2="45.1" y2="38.1"/>
+      <line class="ny__needle" x1="35.4" y1="33.9" x2="27.9" y2="43.9"/>
+      <line class="ny__needle" x1="36.3" y1="37.3" x2="46.3" y2="41.6"/>
+      <line class="ny__needle" x1="36.3" y1="37.3" x2="28.4" y2="48.0"/>
+      <line class="ny__needle" x1="37.2" y1="40.8" x2="49.1" y2="45.9"/>
+      <line class="ny__needle" x1="37.2" y1="40.8" x2="30.7" y2="49.6"/>
+      <line class="ny__twig" x1="39.5" y1="72.0" x2="33.5" y2="59.2"/>
+      <line class="ny__needle" x1="38.0" y1="68.8" x2="27.9" y2="66.4"/>
+      <line class="ny__needle" x1="38.0" y1="68.8" x2="42.5" y2="59.7"/>
+      <line class="ny__needle" x1="36.5" y1="65.6" x2="24.0" y2="62.6"/>
+      <line class="ny__needle" x1="36.5" y1="65.6" x2="42.4" y2="53.8"/>
+      <line class="ny__needle" x1="35.0" y1="62.4" x2="26.0" y2="60.2"/>
+      <line class="ny__needle" x1="35.0" y1="62.4" x2="40.1" y2="52.2"/>
+      <line class="ny__needle" x1="33.5" y1="59.2" x2="23.0" y2="56.6"/>
+      <line class="ny__needle" x1="33.5" y1="59.2" x2="38.5" y2="49.2"/>
+      <line class="ny__twig" x1="39.5" y1="72.0" x2="39.8" y2="84.3"/>
+      <line class="ny__needle" x1="39.6" y1="75.1" x2="49.5" y2="82.5"/>
+      <line class="ny__needle" x1="39.6" y1="75.1" x2="31.6" y2="81.8"/>
+      <line class="ny__needle" x1="39.6" y1="78.2" x2="47.6" y2="84.1"/>
+      <line class="ny__needle" x1="39.6" y1="78.2" x2="29.2" y2="87.0"/>
+      <line class="ny__needle" x1="39.7" y1="81.2" x2="48.7" y2="87.9"/>
+      <line class="ny__needle" x1="39.7" y1="81.2" x2="32.8" y2="87.1"/>
+      <line class="ny__needle" x1="39.8" y1="84.3" x2="49.1" y2="91.2"/>
+      <line class="ny__needle" x1="39.8" y1="84.3" x2="29.9" y2="92.7"/>
+      <line class="ny__twig" x1="42.3" y1="117.0" x2="40.2" y2="104.9"/>
+      <line class="ny__needle" x1="41.8" y1="114.0" x2="29.6" y2="107.3"/>
+      <line class="ny__needle" x1="41.8" y1="114.0" x2="48.5" y2="106.5"/>
+      <line class="ny__needle" x1="41.3" y1="110.9" x2="33.0" y2="106.4"/>
+      <line class="ny__needle" x1="41.3" y1="110.9" x2="47.6" y2="103.8"/>
+      <line class="ny__needle" x1="40.7" y1="107.9" x2="30.1" y2="102.1"/>
+      <line class="ny__needle" x1="40.7" y1="107.9" x2="47.3" y2="100.6"/>
+      <line class="ny__needle" x1="40.2" y1="104.9" x2="31.7" y2="100.2"/>
+      <line class="ny__needle" x1="40.2" y1="104.9" x2="49.5" y2="94.6"/>
+      <line class="ny__twig" x1="42.3" y1="117.0" x2="42.9" y2="131.8"/>
+      <line class="ny__needle" x1="42.4" y1="120.7" x2="50.7" y2="126.7"/>
+      <line class="ny__needle" x1="42.4" y1="120.7" x2="34.6" y2="127.5"/>
+      <line class="ny__needle" x1="42.6" y1="124.4" x2="53.0" y2="132.0"/>
+      <line class="ny__needle" x1="42.6" y1="124.4" x2="34.7" y2="131.2"/>
+      <line class="ny__needle" x1="42.7" y1="128.1" x2="50.7" y2="133.9"/>
+      <line class="ny__needle" x1="42.7" y1="128.1" x2="32.3" y2="137.1"/>
+      <line class="ny__needle" x1="42.9" y1="131.8" x2="54.1" y2="140.0"/>
+      <line class="ny__needle" x1="42.9" y1="131.8" x2="33.9" y2="139.6"/>
+      <line class="ny__twig" x1="41.4" y1="162.0" x2="46.8" y2="146.7"/>
+      <line class="ny__needle" x1="42.8" y1="158.2" x2="36.6" y2="148.5"/>
+      <line class="ny__needle" x1="42.8" y1="158.2" x2="54.2" y2="154.2"/>
+      <line class="ny__needle" x1="44.1" y1="154.3" x2="37.8" y2="144.4"/>
+      <line class="ny__needle" x1="44.1" y1="154.3" x2="54.3" y2="150.8"/>
+      <line class="ny__needle" x1="45.4" y1="150.5" x2="39.1" y2="140.5"/>
+      <line class="ny__needle" x1="45.4" y1="150.5" x2="56.4" y2="146.7"/>
+      <line class="ny__needle" x1="46.8" y1="146.7" x2="40.4" y2="136.7"/>
+      <line class="ny__needle" x1="46.8" y1="146.7" x2="56.9" y2="143.2"/>
+      <line class="ny__twig" x1="41.4" y1="162.0" x2="35.9" y2="174.2"/>
+      <line class="ny__needle" x1="40.1" y1="165.1" x2="45.6" y2="175.8"/>
+      <line class="ny__needle" x1="40.1" y1="165.1" x2="27.7" y2="168.2"/>
+      <line class="ny__needle" x1="38.7" y1="168.1" x2="44.4" y2="179.2"/>
+      <line class="ny__needle" x1="38.7" y1="168.1" x2="29.1" y2="170.5"/>
+      <line class="ny__needle" x1="37.3" y1="171.2" x2="43.3" y2="182.7"/>
+      <line class="ny__needle" x1="37.3" y1="171.2" x2="27.8" y2="173.6"/>
+      <line class="ny__needle" x1="35.9" y1="174.2" x2="40.7" y2="183.3"/>
+      <line class="ny__needle" x1="35.9" y1="174.2" x2="24.1" y2="177.2"/>
+      <line class="ny__twig" x1="37.5" y1="207.0" x2="34.5" y2="194.8"/>
+      <line class="ny__needle" x1="36.7" y1="203.9" x2="26.1" y2="199.0"/>
+      <line class="ny__needle" x1="36.7" y1="203.9" x2="45.1" y2="193.3"/>
+      <line class="ny__needle" x1="36.0" y1="200.9" x2="27.1" y2="196.7"/>
+      <line class="ny__needle" x1="36.0" y1="200.9" x2="42.9" y2="192.1"/>
+      <line class="ny__needle" x1="35.3" y1="197.8" x2="26.7" y2="193.8"/>
+      <line class="ny__needle" x1="35.3" y1="197.8" x2="42.3" y2="188.9"/>
+      <line class="ny__needle" x1="34.5" y1="194.8" x2="26.4" y2="191.0"/>
+      <line class="ny__needle" x1="34.5" y1="194.8" x2="43.0" y2="184.0"/>
+      <line class="ny__twig" x1="37.5" y1="207.0" x2="37.5" y2="224.2"/>
+      <line class="ny__needle" x1="37.5" y1="211.3" x2="44.7" y2="217.0"/>
+      <line class="ny__needle" x1="37.5" y1="211.3" x2="28.7" y2="218.3"/>
+      <line class="ny__needle" x1="37.5" y1="215.6" x2="45.4" y2="221.8"/>
+      <line class="ny__needle" x1="37.5" y1="215.6" x2="28.0" y2="223.1"/>
+      <line class="ny__needle" x1="37.5" y1="219.9" x2="48.3" y2="228.4"/>
+      <line class="ny__needle" x1="37.5" y1="219.9" x2="29.5" y2="226.2"/>
+      <line class="ny__needle" x1="37.5" y1="224.2" x2="47.3" y2="232.0"/>
+      <line class="ny__needle" x1="37.5" y1="224.2" x2="27.8" y2="231.9"/>
+      <line class="ny__twig" x1="31.8" y1="252.0" x2="31.5" y2="239.8"/>
+      <line class="ny__needle" x1="31.7" y1="248.9" x2="21.7" y2="241.4"/>
+      <line class="ny__needle" x1="31.7" y1="248.9" x2="39.9" y2="242.1"/>
+      <line class="ny__needle" x1="31.6" y1="245.9" x2="23.2" y2="239.6"/>
+      <line class="ny__needle" x1="31.6" y1="245.9" x2="38.8" y2="239.9"/>
+      <line class="ny__needle" x1="31.5" y1="242.8" x2="21.2" y2="235.1"/>
+      <line class="ny__needle" x1="31.5" y1="242.8" x2="41.7" y2="234.3"/>
+      <line class="ny__needle" x1="31.5" y1="239.8" x2="21.9" y2="232.6"/>
+      <line class="ny__needle" x1="31.5" y1="239.8" x2="39.5" y2="233.1"/>
+      <line class="ny__twig" x1="31.8" y1="252.0" x2="34.0" y2="264.8"/>
+      <line class="ny__needle" x1="32.3" y1="255.2" x2="41.3" y2="260.1"/>
+      <line class="ny__needle" x1="32.3" y1="255.2" x2="25.5" y2="262.9"/>
+      <line class="ny__needle" x1="32.9" y1="258.4" x2="45.1" y2="265.0"/>
+      <line class="ny__needle" x1="32.9" y1="258.4" x2="24.8" y2="267.4"/>
+      <line class="ny__needle" x1="33.4" y1="261.6" x2="45.7" y2="268.3"/>
+      <line class="ny__needle" x1="33.4" y1="261.6" x2="24.9" y2="271.2"/>
+      <line class="ny__needle" x1="34.0" y1="264.8" x2="44.2" y2="270.3"/>
+      <line class="ny__needle" x1="34.0" y1="264.8" x2="25.0" y2="274.9"/>
+      <line class="ny__twig" x1="26.1" y1="297.0" x2="29.8" y2="283.0"/>
+      <line class="ny__needle" x1="27.0" y1="293.5" x2="19.7" y2="283.7"/>
+      <line class="ny__needle" x1="27.0" y1="293.5" x2="38.8" y2="288.3"/>
+      <line class="ny__needle" x1="27.9" y1="290.0" x2="20.1" y2="279.6"/>
+      <line class="ny__needle" x1="27.9" y1="290.0" x2="40.4" y2="284.5"/>
+      <line class="ny__needle" x1="28.8" y1="286.5" x2="21.1" y2="276.0"/>
+      <line class="ny__needle" x1="28.8" y1="286.5" x2="40.6" y2="281.3"/>
+      <line class="ny__needle" x1="29.8" y1="283.0" x2="23.7" y2="274.8"/>
+      <line class="ny__needle" x1="29.8" y1="283.0" x2="38.3" y2="279.2"/>
+      <line class="ny__twig" x1="26.1" y1="297.0" x2="18.6" y2="313.1"/>
+      <line class="ny__needle" x1="24.2" y1="301.0" x2="29.0" y2="310.5"/>
+      <line class="ny__needle" x1="24.2" y1="301.0" x2="12.2" y2="303.9"/>
+      <line class="ny__needle" x1="22.3" y1="305.0" x2="28.6" y2="317.4"/>
+      <line class="ny__needle" x1="22.3" y1="305.0" x2="10.5" y2="307.9"/>
+      <line class="ny__needle" x1="20.5" y1="309.0" x2="25.0" y2="318.0"/>
+      <line class="ny__needle" x1="20.5" y1="309.0" x2="10.2" y2="311.6"/>
+      <line class="ny__needle" x1="18.6" y1="313.1" x2="23.4" y2="322.4"/>
+      <line class="ny__needle" x1="18.6" y1="313.1" x2="6.3" y2="316.1"/>
+      <line class="ny__twig" x1="21.8" y1="342.0" x2="18.1" y2="324.5"/>
+      <line class="ny__needle" x1="20.8" y1="337.6" x2="10.2" y2="332.3"/>
+      <line class="ny__needle" x1="20.8" y1="337.6" x2="27.3" y2="329.9"/>
+      <line class="ny__needle" x1="19.9" y1="333.2" x2="11.3" y2="328.9"/>
+      <line class="ny__needle" x1="19.9" y1="333.2" x2="25.8" y2="326.2"/>
+      <line class="ny__needle" x1="19.0" y1="328.9" x2="8.2" y2="323.4"/>
+      <line class="ny__needle" x1="19.0" y1="328.9" x2="25.1" y2="321.6"/>
+      <line class="ny__needle" x1="18.1" y1="324.5" x2="8.3" y2="319.5"/>
+      <line class="ny__needle" x1="18.1" y1="324.5" x2="24.1" y2="317.3"/>
+      <line class="ny__twig" x1="21.8" y1="342.0" x2="27.7" y2="355.0"/>
+      <line class="ny__needle" x1="23.2" y1="345.3" x2="34.2" y2="348.0"/>
+      <line class="ny__needle" x1="23.2" y1="345.3" x2="17.9" y2="355.7"/>
+      <line class="ny__needle" x1="24.7" y1="348.5" x2="36.1" y2="351.4"/>
+      <line class="ny__needle" x1="24.7" y1="348.5" x2="18.8" y2="360.1"/>
+      <line class="ny__needle" x1="26.2" y1="351.8" x2="35.6" y2="354.1"/>
+      <line class="ny__needle" x1="26.2" y1="351.8" x2="20.8" y2="362.2"/>
+      <line class="ny__needle" x1="27.7" y1="355.0" x2="37.5" y2="357.5"/>
+      <line class="ny__needle" x1="27.7" y1="355.0" x2="23.3" y2="363.6"/>
+      <line class="ny__twig" x1="19.5" y1="387.0" x2="12.6" y2="371.1"/>
+      <line class="ny__needle" x1="17.8" y1="383.0" x2="9.0" y2="380.7"/>
+      <line class="ny__needle" x1="17.8" y1="383.0" x2="24.3" y2="370.8"/>
+      <line class="ny__needle" x1="16.0" y1="379.1" x2="6.7" y2="376.6"/>
+      <line class="ny__needle" x1="16.0" y1="379.1" x2="22.4" y2="367.0"/>
+      <line class="ny__needle" x1="14.3" y1="375.1" x2="4.5" y2="372.5"/>
+      <line class="ny__needle" x1="14.3" y1="375.1" x2="20.3" y2="363.7"/>
+      <line class="ny__needle" x1="12.6" y1="371.1" x2="0.8" y2="368.0"/>
+      <line class="ny__needle" x1="12.6" y1="371.1" x2="18.5" y2="359.9"/>
+      <line class="ny__twig" x1="19.5" y1="387.0" x2="18.9" y2="401.1"/>
+      <line class="ny__needle" x1="19.4" y1="390.5" x2="27.0" y2="397.1"/>
+      <line class="ny__needle" x1="19.4" y1="390.5" x2="10.0" y2="397.3"/>
+      <line class="ny__needle" x1="19.2" y1="394.0" x2="26.8" y2="400.6"/>
+      <line class="ny__needle" x1="19.2" y1="394.0" x2="9.0" y2="401.5"/>
+      <line class="ny__needle" x1="19.1" y1="397.6" x2="29.4" y2="406.5"/>
+      <line class="ny__needle" x1="19.1" y1="397.6" x2="10.7" y2="403.6"/>
+      <line class="ny__needle" x1="18.9" y1="401.1" x2="26.7" y2="407.8"/>
+      <line class="ny__needle" x1="18.9" y1="401.1" x2="10.6" y2="407.1"/>
+      <line class="ny__twig" x1="19.0" y1="432.0" x2="21.9" y2="419.8"/>
+      <line class="ny__needle" x1="19.7" y1="429.0" x2="13.1" y2="420.6"/>
+      <line class="ny__needle" x1="19.7" y1="429.0" x2="30.9" y2="423.7"/>
+      <line class="ny__needle" x1="20.5" y1="425.9" x2="13.3" y2="416.8"/>
+      <line class="ny__needle" x1="20.5" y1="425.9" x2="29.3" y2="421.8"/>
+      <line class="ny__needle" x1="21.2" y1="422.9" x2="12.7" y2="412.1"/>
+      <line class="ny__needle" x1="21.2" y1="422.9" x2="31.8" y2="417.9"/>
+      <line class="ny__needle" x1="21.9" y1="419.8" x2="15.1" y2="411.3"/>
+      <line class="ny__needle" x1="21.9" y1="419.8" x2="30.5" y2="415.8"/>
+      <line class="ny__twig" x1="19.0" y1="432.0" x2="25.9" y2="448.5"/>
+      <line class="ny__needle" x1="20.8" y1="436.1" x2="31.5" y2="439.2"/>
+      <line class="ny__needle" x1="20.8" y1="436.1" x2="14.1" y2="448.2"/>
+      <line class="ny__needle" x1="22.5" y1="440.3" x2="34.9" y2="443.8"/>
+      <line class="ny__needle" x1="22.5" y1="440.3" x2="16.5" y2="451.1"/>
+      <line class="ny__needle" x1="24.2" y1="444.4" x2="37.7" y2="448.2"/>
+      <line class="ny__needle" x1="24.2" y1="444.4" x2="19.6" y2="452.8"/>
+      <line class="ny__needle" x1="25.9" y1="448.5" x2="38.0" y2="451.9"/>
+      <line class="ny__needle" x1="25.9" y1="448.5" x2="20.0" y2="459.3"/>
+      <line class="ny__twig" x1="19.2" y1="477.0" x2="24.0" y2="460.3"/>
+      <line class="ny__needle" x1="20.4" y1="472.8" x2="14.1" y2="464.1"/>
+      <line class="ny__needle" x1="20.4" y1="472.8" x2="31.5" y2="468.2"/>
+      <line class="ny__needle" x1="21.6" y1="468.6" x2="14.7" y2="459.0"/>
+      <line class="ny__needle" x1="21.6" y1="468.6" x2="34.3" y2="463.4"/>
+      <line class="ny__needle" x1="22.8" y1="464.4" x2="17.2" y2="456.6"/>
+      <line class="ny__needle" x1="22.8" y1="464.4" x2="35.4" y2="459.3"/>
+      <line class="ny__needle" x1="24.0" y1="460.3" x2="17.9" y2="451.8"/>
+      <line class="ny__needle" x1="24.0" y1="460.3" x2="36.0" y2="455.3"/>
+      <line class="ny__twig" x1="19.2" y1="477.0" x2="15.9" y2="490.1"/>
+      <line class="ny__needle" x1="18.4" y1="480.3" x2="26.1" y2="490.4"/>
+      <line class="ny__needle" x1="18.4" y1="480.3" x2="9.4" y2="484.3"/>
+      <line class="ny__needle" x1="17.6" y1="483.5" x2="25.4" y2="493.9"/>
+      <line class="ny__needle" x1="17.6" y1="483.5" x2="5.1" y2="489.1"/>
+      <line class="ny__needle" x1="16.7" y1="486.8" x2="24.4" y2="496.9"/>
+      <line class="ny__needle" x1="16.7" y1="486.8" x2="8.0" y2="490.7"/>
+      <line class="ny__needle" x1="15.9" y1="490.1" x2="23.4" y2="500.0"/>
+      <line class="ny__needle" x1="15.9" y1="490.1" x2="4.1" y2="495.4"/>
+      <line class="ny__twig" x1="18.7" y1="522.0" x2="18.3" y2="508.1"/>
+      <line class="ny__needle" x1="18.6" y1="518.5" x2="7.4" y2="510.2"/>
+      <line class="ny__needle" x1="18.6" y1="518.5" x2="28.7" y2="510.0"/>
+      <line class="ny__needle" x1="18.5" y1="515.0" x2="10.3" y2="509.0"/>
+      <line class="ny__needle" x1="18.5" y1="515.0" x2="26.2" y2="508.5"/>
+      <line class="ny__needle" x1="18.4" y1="511.5" x2="10.1" y2="505.5"/>
+      <line class="ny__needle" x1="18.4" y1="511.5" x2="29.0" y2="502.5"/>
+      <line class="ny__needle" x1="18.3" y1="508.1" x2="8.9" y2="501.2"/>
+      <line class="ny__needle" x1="18.3" y1="508.1" x2="25.6" y2="501.8"/>
+      <line class="ny__twig" x1="18.7" y1="522.0" x2="14.1" y2="533.8"/>
+      <line class="ny__needle" x1="17.6" y1="524.9" x2="24.2" y2="536.3"/>
+      <line class="ny__needle" x1="17.6" y1="524.9" x2="6.5" y2="528.3"/>
+      <line class="ny__needle" x1="16.4" y1="527.9" x2="22.0" y2="537.4"/>
+      <line class="ny__needle" x1="16.4" y1="527.9" x2="4.6" y2="531.5"/>
+      <line class="ny__needle" x1="15.3" y1="530.8" x2="21.5" y2="541.6"/>
+      <line class="ny__needle" x1="15.3" y1="530.8" x2="4.0" y2="534.2"/>
+      <line class="ny__needle" x1="14.1" y1="533.8" x2="20.9" y2="545.4"/>
+      <line class="ny__needle" x1="14.1" y1="533.8" x2="5.0" y2="536.5"/>
+      <line class="ny__twig" x1="16.5" y1="567.0" x2="18.2" y2="554.7"/>
+      <line class="ny__needle" x1="17.0" y1="563.9" x2="7.8" y2="554.4"/>
+      <line class="ny__needle" x1="17.0" y1="563.9" x2="28.3" y2="557.2"/>
+      <line class="ny__needle" x1="17.4" y1="560.8" x2="9.2" y2="552.3"/>
+      <line class="ny__needle" x1="17.4" y1="560.8" x2="28.4" y2="554.3"/>
+      <line class="ny__needle" x1="17.8" y1="557.7" x2="8.8" y2="548.4"/>
+      <line class="ny__needle" x1="17.8" y1="557.7" x2="26.6" y2="552.6"/>
+      <line class="ny__needle" x1="18.2" y1="554.7" x2="10.5" y2="546.5"/>
+      <line class="ny__needle" x1="18.2" y1="554.7" x2="30.2" y2="547.6"/>
+      <line class="ny__twig" x1="16.5" y1="567.0" x2="13.5" y2="581.8"/>
+      <line class="ny__needle" x1="15.8" y1="570.7" x2="23.3" y2="579.6"/>
+      <line class="ny__needle" x1="15.8" y1="570.7" x2="5.1" y2="576.1"/>
+      <line class="ny__needle" x1="15.0" y1="574.4" x2="24.0" y2="585.1"/>
+      <line class="ny__needle" x1="15.0" y1="574.4" x2="6.0" y2="579.0"/>
+      <line class="ny__needle" x1="14.3" y1="578.1" x2="22.2" y2="587.6"/>
+      <line class="ny__needle" x1="14.3" y1="578.1" x2="6.1" y2="582.3"/>
+      <line class="ny__needle" x1="13.5" y1="581.8" x2="21.7" y2="591.6"/>
+      <line class="ny__needle" x1="13.5" y1="581.8" x2="3.8" y2="586.7"/>
+      <line class="ny__twig" x1="12.4" y1="612.0" x2="19.2" y2="597.9"/>
+      <line class="ny__needle" x1="14.1" y1="608.5" x2="9.5" y2="599.0"/>
+      <line class="ny__needle" x1="14.1" y1="608.5" x2="22.9" y2="606.5"/>
+      <line class="ny__needle" x1="15.8" y1="605.0" x2="9.8" y2="592.5"/>
+      <line class="ny__needle" x1="15.8" y1="605.0" x2="26.0" y2="602.7"/>
+      <line class="ny__needle" x1="17.5" y1="601.5" x2="12.3" y2="590.8"/>
+      <line class="ny__needle" x1="17.5" y1="601.5" x2="28.2" y2="599.1"/>
+      <line class="ny__needle" x1="19.2" y1="597.9" x2="14.3" y2="587.9"/>
+      <line class="ny__needle" x1="19.2" y1="597.9" x2="31.6" y2="595.2"/>
+      <line class="ny__twig" x1="12.4" y1="612.0" x2="16.4" y2="623.8"/>
+      <line class="ny__needle" x1="13.4" y1="615.0" x2="24.4" y2="618.9"/>
+      <line class="ny__needle" x1="13.4" y1="615.0" x2="5.8" y2="626.7"/>
+      <line class="ny__needle" x1="14.4" y1="617.9" x2="24.2" y2="621.4"/>
+      <line class="ny__needle" x1="14.4" y1="617.9" x2="7.5" y2="628.6"/>
+      <line class="ny__needle" x1="15.4" y1="620.9" x2="28.3" y2="625.5"/>
+      <line class="ny__needle" x1="15.4" y1="620.9" x2="10.1" y2="629.1"/>
+      <line class="ny__needle" x1="16.4" y1="623.8" x2="25.5" y2="627.1"/>
+      <line class="ny__needle" x1="16.4" y1="623.8" x2="9.9" y2="633.9"/>
+      <line class="ny__twig" x1="7.0" y1="657.0" x2="6.2" y2="641.8"/>
+      <line class="ny__needle" x1="6.8" y1="653.2" x2="-1.5" y2="647.3"/>
+      <line class="ny__needle" x1="6.8" y1="653.2" x2="17.2" y2="644.0"/>
+      <line class="ny__needle" x1="6.6" y1="649.4" x2="-2.0" y2="643.3"/>
+      <line class="ny__needle" x1="6.6" y1="649.4" x2="13.7" y2="643.1"/>
+      <line class="ny__needle" x1="6.4" y1="645.6" x2="-2.8" y2="639.1"/>
+      <line class="ny__needle" x1="6.4" y1="645.6" x2="16.4" y2="636.8"/>
+      <line class="ny__needle" x1="6.2" y1="641.8" x2="-2.1" y2="636.0"/>
+      <line class="ny__needle" x1="6.2" y1="641.8" x2="15.2" y2="633.9"/>
+      <line class="ny__twig" x1="7.0" y1="657.0" x2="8.1" y2="673.4"/>
+      <line class="ny__needle" x1="7.3" y1="661.1" x2="15.8" y2="667.0"/>
+      <line class="ny__needle" x1="7.3" y1="661.1" x2="0.6" y2="667.2"/>
+      <line class="ny__needle" x1="7.5" y1="665.2" x2="16.1" y2="671.1"/>
+      <line class="ny__needle" x1="7.5" y1="665.2" x2="-1.1" y2="673.1"/>
+      <line class="ny__needle" x1="7.8" y1="669.3" x2="15.3" y2="674.4"/>
+      <line class="ny__needle" x1="7.8" y1="669.3" x2="0.1" y2="676.4"/>
+      <line class="ny__needle" x1="8.1" y1="673.4" x2="17.9" y2="680.2"/>
+      <line class="ny__needle" x1="8.1" y1="673.4" x2="0.3" y2="680.5"/>
+      <line class="ny__twig" x1="1.8" y1="702.0" x2="-3.3" y2="688.5"/>
+      <line class="ny__needle" x1="0.5" y1="698.6" x2="-11.0" y2="694.9"/>
+      <line class="ny__needle" x1="0.5" y1="698.6" x2="5.5" y2="690.4"/>
+      <line class="ny__needle" x1="-0.7" y1="695.2" x2="-9.4" y2="692.4"/>
+      <line class="ny__needle" x1="-0.7" y1="695.2" x2="5.4" y2="685.1"/>
+      <line class="ny__needle" x1="-2.0" y1="691.9" x2="-13.5" y2="688.2"/>
+      <line class="ny__needle" x1="-2.0" y1="691.9" x2="2.7" y2="684.1"/>
+      <line class="ny__needle" x1="-3.3" y1="688.5" x2="-15.8" y2="684.5"/>
+      <line class="ny__needle" x1="-3.3" y1="688.5" x2="3.4" y2="677.3"/>
+      <line class="ny__twig" x1="1.8" y1="702.0" x2="2.9" y2="716.6"/>
+      <line class="ny__needle" x1="2.1" y1="705.7" x2="13.4" y2="713.3"/>
+      <line class="ny__needle" x1="2.1" y1="705.7" x2="-7.5" y2="714.5"/>
+      <line class="ny__needle" x1="2.4" y1="709.3" x2="10.1" y2="714.5"/>
+      <line class="ny__needle" x1="2.4" y1="709.3" x2="-5.1" y2="716.3"/>
+      <line class="ny__needle" x1="2.6" y1="713.0" x2="11.5" y2="719.0"/>
+      <line class="ny__needle" x1="2.6" y1="713.0" x2="-4.5" y2="719.6"/>
+      <line class="ny__needle" x1="2.9" y1="716.6" x2="13.7" y2="724.0"/>
+      <line class="ny__needle" x1="2.9" y1="716.6" x2="-3.9" y2="722.9"/>
+      <line class="ny__twig" x1="-1.4" y1="747.0" x2="-7.6" y2="733.3"/>
+      <line class="ny__needle" x1="-3.0" y1="743.6" x2="-15.6" y2="740.3"/>
+      <line class="ny__needle" x1="-3.0" y1="743.6" x2="1.6" y2="734.7"/>
+      <line class="ny__needle" x1="-4.5" y1="740.1" x2="-13.8" y2="737.7"/>
+      <line class="ny__needle" x1="-4.5" y1="740.1" x2="1.8" y2="728.1"/>
+      <line class="ny__needle" x1="-6.0" y1="736.7" x2="-15.5" y2="734.3"/>
+      <line class="ny__needle" x1="-6.0" y1="736.7" x2="-0.7" y2="726.5"/>
+      <line class="ny__needle" x1="-7.6" y1="733.3" x2="-20.5" y2="729.9"/>
+      <line class="ny__needle" x1="-7.6" y1="733.3" x2="-2.0" y2="722.6"/>
+      <line class="ny__twig" x1="-1.4" y1="747.0" x2="0.5" y2="761.4"/>
+      <line class="ny__needle" x1="-1.0" y1="750.6" x2="10.8" y2="757.6"/>
+      <line class="ny__needle" x1="-1.0" y1="750.6" x2="-9.4" y2="759.4"/>
+      <line class="ny__needle" x1="-0.5" y1="754.2" x2="10.6" y2="760.7"/>
+      <line class="ny__needle" x1="-0.5" y1="754.2" x2="-9.2" y2="763.3"/>
+      <line class="ny__needle" x1="0.0" y1="757.8" x2="8.3" y2="762.7"/>
+      <line class="ny__needle" x1="0.0" y1="757.8" x2="-9.0" y2="767.2"/>
+      <line class="ny__needle" x1="0.5" y1="761.4" x2="9.4" y2="766.6"/>
+      <line class="ny__needle" x1="0.5" y1="761.4" x2="-8.9" y2="771.2"/>
+      <line class="ny__twig" x1="-1.5" y1="792.0" x2="-1.3" y2="778.6"/>
+      <line class="ny__needle" x1="-1.5" y1="788.7" x2="-9.2" y2="782.3"/>
+      <line class="ny__needle" x1="-1.5" y1="788.7" x2="8.6" y2="780.9"/>
+      <line class="ny__needle" x1="-1.4" y1="785.3" x2="-11.1" y2="777.4"/>
+      <line class="ny__needle" x1="-1.4" y1="785.3" x2="7.6" y2="778.4"/>
+      <line class="ny__needle" x1="-1.4" y1="782.0" x2="-10.7" y2="774.4"/>
+      <line class="ny__needle" x1="-1.4" y1="782.0" x2="7.2" y2="775.4"/>
+      <line class="ny__needle" x1="-1.3" y1="778.6" x2="-11.8" y2="770.1"/>
+      <line class="ny__needle" x1="-1.3" y1="778.6" x2="7.9" y2="771.5"/>
+      <line class="ny__twig" x1="-1.5" y1="792.0" x2="4.2" y2="804.7"/>
+      <line class="ny__needle" x1="-0.1" y1="795.2" x2="9.4" y2="797.6"/>
+      <line class="ny__needle" x1="-0.1" y1="795.2" x2="-6.4" y2="807.3"/>
+      <line class="ny__needle" x1="1.3" y1="798.3" x2="11.6" y2="801.0"/>
+      <line class="ny__needle" x1="1.3" y1="798.3" x2="-3.3" y2="807.3"/>
+      <line class="ny__needle" x1="2.7" y1="801.5" x2="14.7" y2="804.5"/>
+      <line class="ny__needle" x1="2.7" y1="801.5" x2="-2.7" y2="812.0"/>
+      <line class="ny__needle" x1="4.2" y1="804.7" x2="14.2" y2="807.2"/>
+      <line class="ny__needle" x1="4.2" y1="804.7" x2="-1.2" y2="815.0"/>
+      <line class="ny__twig" x1="2.0" y1="837.0" x2="9.0" y2="823.8"/>
+      <line class="ny__needle" x1="3.8" y1="833.7" x2="-0.0" y2="825.0"/>
+      <line class="ny__needle" x1="3.8" y1="833.7" x2="13.0" y2="832.0"/>
+      <line class="ny__needle" x1="5.5" y1="830.4" x2="0.5" y2="818.9"/>
+      <line class="ny__needle" x1="5.5" y1="830.4" x2="16.5" y2="828.4"/>
+      <line class="ny__needle" x1="7.3" y1="827.1" x2="3.5" y2="818.6"/>
+      <line class="ny__needle" x1="7.3" y1="827.1" x2="17.4" y2="825.2"/>
+      <line class="ny__needle" x1="9.0" y1="823.8" x2="3.7" y2="811.7"/>
+      <line class="ny__needle" x1="9.0" y1="823.8" x2="18.6" y2="822.0"/>
+      <line class="ny__twig" x1="2.0" y1="837.0" x2="1.3" y2="854.3"/>
+      <line class="ny__needle" x1="1.8" y1="841.3" x2="11.5" y2="849.7"/>
+      <line class="ny__needle" x1="1.8" y1="841.3" x2="-8.8" y2="849.0"/>
+      <line class="ny__needle" x1="1.6" y1="845.7" x2="9.8" y2="852.8"/>
+      <line class="ny__needle" x1="1.6" y1="845.7" x2="-7.6" y2="852.4"/>
+      <line class="ny__needle" x1="1.5" y1="850.0" x2="8.4" y2="856.0"/>
+      <line class="ny__needle" x1="1.5" y1="850.0" x2="-8.6" y2="857.3"/>
+      <line class="ny__needle" x1="1.3" y1="854.3" x2="11.6" y2="863.3"/>
+      <line class="ny__needle" x1="1.3" y1="854.3" x2="-8.1" y2="861.1"/>
+      <line class="ny__twig" x1="8.5" y1="882.0" x2="3.6" y2="869.7"/>
+      <line class="ny__needle" x1="7.3" y1="878.9" x2="-5.4" y2="875.2"/>
+      <line class="ny__needle" x1="7.3" y1="878.9" x2="13.0" y2="868.8"/>
+      <line class="ny__needle" x1="6.0" y1="875.9" x2="-5.1" y2="872.6"/>
+      <line class="ny__needle" x1="6.0" y1="875.9" x2="11.4" y2="866.5"/>
+      <line class="ny__needle" x1="4.8" y1="872.8" x2="-4.2" y2="870.1"/>
+      <line class="ny__needle" x1="4.8" y1="872.8" x2="10.7" y2="862.4"/>
+      <line class="ny__needle" x1="3.6" y1="869.7" x2="-9.2" y2="866.0"/>
+      <line class="ny__needle" x1="3.6" y1="869.7" x2="9.7" y2="858.9"/>
+      <line class="ny__twig" x1="8.5" y1="882.0" x2="3.8" y2="896.3"/>
+      <line class="ny__needle" x1="7.3" y1="885.6" x2="12.7" y2="893.8"/>
+      <line class="ny__needle" x1="7.3" y1="885.6" x2="-2.9" y2="889.3"/>
+      <line class="ny__needle" x1="6.1" y1="889.1" x2="12.6" y2="899.0"/>
+      <line class="ny__needle" x1="6.1" y1="889.1" x2="-4.7" y2="893.1"/>
+      <line class="ny__needle" x1="5.0" y1="892.7" x2="12.6" y2="904.4"/>
+      <line class="ny__needle" x1="5.0" y1="892.7" x2="-8.0" y2="897.4"/>
+      <line class="ny__needle" x1="3.8" y1="896.3" x2="10.5" y2="906.6"/>
+      <line class="ny__needle" x1="3.8" y1="896.3" x2="-5.7" y2="899.7"/>
+      <line class="ny__twig" x1="16.5" y1="927.0" x2="21.2" y2="912.4"/>
+      <line class="ny__needle" x1="17.6" y1="923.4" x2="10.2" y2="912.1"/>
+      <line class="ny__needle" x1="17.6" y1="923.4" x2="28.8" y2="919.2"/>
+      <line class="ny__needle" x1="18.8" y1="919.7" x2="13.7" y2="912.0"/>
+      <line class="ny__needle" x1="18.8" y1="919.7" x2="30.2" y2="915.5"/>
+      <line class="ny__needle" x1="20.0" y1="916.1" x2="14.6" y2="907.9"/>
+      <line class="ny__needle" x1="20.0" y1="916.1" x2="29.8" y2="912.4"/>
+      <line class="ny__needle" x1="21.2" y1="912.4" x2="14.4" y2="902.1"/>
+      <line class="ny__needle" x1="21.2" y1="912.4" x2="33.2" y2="907.9"/>
+      <line class="ny__twig" x1="16.5" y1="927.0" x2="19.3" y2="940.8"/>
+      <line class="ny__needle" x1="17.2" y1="930.5" x2="27.4" y2="935.6"/>
+      <line class="ny__needle" x1="17.2" y1="930.5" x2="9.8" y2="939.4"/>
+      <line class="ny__needle" x1="17.9" y1="933.9" x2="28.8" y2="939.4"/>
+      <line class="ny__needle" x1="17.9" y1="933.9" x2="11.4" y2="941.7"/>
+      <line class="ny__needle" x1="18.6" y1="937.4" x2="29.4" y2="942.8"/>
+      <line class="ny__needle" x1="18.6" y1="937.4" x2="10.0" y2="947.7"/>
+      <line class="ny__needle" x1="19.3" y1="940.8" x2="27.9" y2="945.2"/>
+      <line class="ny__needle" x1="19.3" y1="940.8" x2="11.5" y2="950.2"/>
+      <line class="ny__twig" x1="24.0" y1="972.0" x2="31.5" y2="956.1"/>
+      <line class="ny__needle" x1="25.8" y1="968.0" x2="20.4" y2="957.0"/>
+      <line class="ny__needle" x1="25.8" y1="968.0" x2="38.7" y2="965.0"/>
+      <line class="ny__needle" x1="27.7" y1="964.0" x2="21.6" y2="951.8"/>
+      <line class="ny__needle" x1="27.7" y1="964.0" x2="40.8" y2="961.0"/>
+      <line class="ny__needle" x1="29.6" y1="960.1" x2="23.5" y2="947.7"/>
+      <line class="ny__needle" x1="29.6" y1="960.1" x2="41.4" y2="957.3"/>
+      <line class="ny__needle" x1="31.5" y1="956.1" x2="26.7" y2="946.5"/>
+      <line class="ny__needle" x1="31.5" y1="956.1" x2="42.8" y2="953.4"/>
+      <line class="ny__twig" x1="24.0" y1="972.0" x2="31.7" y2="986.6"/>
+      <line class="ny__needle" x1="25.9" y1="975.6" x2="38.0" y2="977.9"/>
+      <line class="ny__needle" x1="25.9" y1="975.6" x2="21.5" y2="985.8"/>
+      <line class="ny__needle" x1="27.9" y1="979.3" x2="37.0" y2="981.0"/>
+      <line class="ny__needle" x1="27.9" y1="979.3" x2="24.3" y2="987.6"/>
+      <line class="ny__needle" x1="29.8" y1="982.9" x2="38.7" y2="984.6"/>
+      <line class="ny__needle" x1="29.8" y1="982.9" x2="25.9" y2="991.8"/>
+      <line class="ny__needle" x1="31.7" y1="986.6" x2="42.7" y2="988.6"/>
+      <line class="ny__needle" x1="31.7" y1="986.6" x2="27.9" y2="995.4"/>
+      <line class="ny__twig" x1="29.5" y1="1017.0" x2="30.2" y2="1004.0"/>
+      <line class="ny__needle" x1="29.6" y1="1013.7" x2="20.9" y2="1006.0"/>
+      <line class="ny__needle" x1="29.6" y1="1013.7" x2="39.5" y2="1006.7"/>
+      <line class="ny__needle" x1="29.8" y1="1010.5" x2="19.7" y2="1001.5"/>
+      <line class="ny__needle" x1="29.8" y1="1010.5" x2="41.2" y2="1002.4"/>
+      <line class="ny__needle" x1="30.0" y1="1007.2" x2="19.8" y2="998.2"/>
+      <line class="ny__needle" x1="30.0" y1="1007.2" x2="38.9" y2="1000.9"/>
+      <line class="ny__needle" x1="30.2" y1="1004.0" x2="19.8" y2="994.9"/>
+      <line class="ny__needle" x1="30.2" y1="1004.0" x2="40.8" y2="996.4"/>
+      <line class="ny__twig" x1="29.5" y1="1017.0" x2="31.6" y2="1029.0"/>
+      <line class="ny__needle" x1="30.0" y1="1020.0" x2="42.2" y2="1026.6"/>
+      <line class="ny__needle" x1="30.0" y1="1020.0" x2="23.3" y2="1027.5"/>
+      <line class="ny__needle" x1="30.5" y1="1023.0" x2="42.0" y2="1029.2"/>
+      <line class="ny__needle" x1="30.5" y1="1023.0" x2="23.3" y2="1031.1"/>
+      <line class="ny__needle" x1="31.1" y1="1026.0" x2="43.2" y2="1032.6"/>
+      <line class="ny__needle" x1="31.1" y1="1026.0" x2="23.1" y2="1035.0"/>
+      <line class="ny__needle" x1="31.6" y1="1029.0" x2="42.6" y2="1035.0"/>
+      <line class="ny__needle" x1="31.6" y1="1029.0" x2="25.4" y2="1036.0"/>
+      <line class="ny__twig" x1="32.2" y1="1062.0" x2="32.1" y2="1044.9"/>
+      <line class="ny__needle" x1="32.1" y1="1057.7" x2="22.5" y2="1050.1"/>
+      <line class="ny__needle" x1="32.1" y1="1057.7" x2="40.8" y2="1050.9"/>
+      <line class="ny__needle" x1="32.1" y1="1053.5" x2="22.4" y2="1045.8"/>
+      <line class="ny__needle" x1="32.1" y1="1053.5" x2="42.7" y2="1045.0"/>
+      <line class="ny__needle" x1="32.1" y1="1049.2" x2="22.4" y2="1041.5"/>
+      <line class="ny__needle" x1="32.1" y1="1049.2" x2="42.1" y2="1041.2"/>
+      <line class="ny__needle" x1="32.1" y1="1044.9" x2="24.7" y2="1039.1"/>
+      <line class="ny__needle" x1="32.1" y1="1044.9" x2="40.3" y2="1038.4"/>
+      <line class="ny__twig" x1="32.2" y1="1062.0" x2="35.6" y2="1077.9"/>
+      <line class="ny__needle" x1="33.0" y1="1066.0" x2="44.5" y2="1071.6"/>
+      <line class="ny__needle" x1="33.0" y1="1066.0" x2="24.9" y2="1075.8"/>
+      <line class="ny__needle" x1="33.9" y1="1069.9" x2="46.2" y2="1076.0"/>
+      <line class="ny__needle" x1="33.9" y1="1069.9" x2="26.3" y2="1079.1"/>
+      <line class="ny__needle" x1="34.7" y1="1073.9" x2="43.0" y2="1078.0"/>
+      <line class="ny__needle" x1="34.7" y1="1073.9" x2="27.5" y2="1082.6"/>
+      <line class="ny__needle" x1="35.6" y1="1077.9" x2="46.4" y2="1083.2"/>
+      <line class="ny__needle" x1="35.6" y1="1077.9" x2="29.5" y2="1085.2"/>
+      <line class="ny__bhang" x1="39.8" y1="75.6" x2="20.4" y2="78.2"/>
+      <circle class="ny__bauble" cx="20.4" cy="78.2" r="4.6" fill="#E0B23C"/>
+      <circle class="ny__shine" cx="18.4" cy="76.2" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="38.8" y1="194.4" x2="24.0" y2="202.0"/>
+      <circle class="ny__bauble" cx="24.0" cy="202.0" r="4.6" fill="#7A1F7A"/>
+      <circle class="ny__shine" cx="22.0" cy="200.0" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="22.3" y1="334.8" x2="8.8" y2="345.4"/>
+      <circle class="ny__bauble" cx="8.8" cy="345.4" r="4.6" fill="#2FA8FF"/>
+      <circle class="ny__shine" cx="6.8" cy="343.4" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="19.2" y1="475.2" x2="3.5" y2="481.4"/>
+      <circle class="ny__bauble" cx="3.5" cy="481.4" r="4.6" fill="#FF3FA4"/>
+      <circle class="ny__shine" cx="1.5" cy="479.4" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="12.0" y1="615.6" x2="-7.1" y2="611.8"/>
+      <circle class="ny__bauble" cx="-7.1" cy="611.8" r="4.6" fill="#C91E18"/>
+      <circle class="ny__shine" cx="-9.1" cy="609.8" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="-1.4" y1="745.2" x2="-18.9" y2="739.3"/>
+      <circle class="ny__bauble" cx="-18.9" cy="739.3" r="4.6" fill="#7A1F7A"/>
+      <circle class="ny__shine" cx="-20.9" cy="737.3" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="5.7" y1="864.0" x2="-9.2" y2="875.9"/>
+      <circle class="ny__bauble" cx="-9.2" cy="875.9" r="4.6" fill="#2FA8FF"/>
+      <circle class="ny__shine" cx="-11.2" cy="873.9" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="24.0" y1="972.0" x2="7.6" y2="972.6"/>
+      <circle class="ny__bauble" cx="7.6" cy="972.6" r="4.6" fill="#FF3FA4"/>
+      <circle class="ny__shine" cx="5.6" cy="970.6" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="31.6" y1="1047.6" x2="17.9" y2="1053.6"/>
+      <circle class="ny__bauble" cx="17.9" cy="1053.6" r="4.6" fill="#FF3FA4"/>
+      <circle class="ny__shine" cx="15.9" cy="1051.6" r="1.8" fill="#fff" opacity=".7"/>
+      <path class="ny__bstem" d="M 1891.0,0.0 L 1889.4,9.0 L 1887.9,18.0 L 1886.5,27.0 L 1885.1,36.0 L 1883.8,45.0 L 1882.6,54.0 L 1881.5,63.0 L 1880.5,72.0 L 1879.7,81.0 L 1879.0,90.0 L 1878.4,99.0 L 1878.0,108.0 L 1877.7,117.0 L 1877.6,126.0 L 1877.6,135.0 L 1877.8,144.0 L 1878.1,153.0 L 1878.6,162.0 L 1879.1,171.0 L 1879.8,180.0 L 1880.6,189.0 L 1881.5,198.0 L 1882.5,207.0 L 1883.6,216.0 L 1884.7,225.0 L 1885.9,234.0 L 1887.0,243.0 L 1888.2,252.0 L 1889.4,261.0 L 1890.6,270.0 L 1891.8,279.0 L 1892.9,288.0 L 1893.9,297.0 L 1895.0,306.0 L 1895.9,315.0 L 1896.8,324.0 L 1897.5,333.0 L 1898.2,342.0 L 1898.9,351.0 L 1899.4,360.0 L 1899.8,369.0 L 1900.2,378.0 L 1900.5,387.0 L 1900.7,396.0 L 1900.8,405.0 L 1900.9,414.0 L 1901.0,423.0 L 1901.0,432.0 L 1900.9,441.0 L 1900.9,450.0 L 1900.9,459.0 L 1900.8,468.0 L 1900.8,477.0 L 1900.8,486.0 L 1900.8,495.0 L 1900.9,504.0 L 1901.1,513.0 L 1901.3,522.0 L 1901.6,531.0 L 1901.9,540.0 L 1902.3,549.0 L 1902.9,558.0 L 1903.5,567.0 L 1904.2,576.0 L 1904.9,585.0 L 1905.8,594.0 L 1906.7,603.0 L 1907.6,612.0 L 1908.6,621.0 L 1909.7,630.0 L 1910.8,639.0 L 1911.9,648.0 L 1913.0,657.0 L 1914.1,666.0 L 1915.2,675.0 L 1916.3,684.0 L 1917.2,693.0 L 1918.2,702.0 L 1919.0,711.0 L 1919.8,720.0 L 1920.5,729.0 L 1921.0,738.0 L 1921.4,747.0 L 1921.7,756.0 L 1921.9,765.0 L 1921.9,774.0 L 1921.8,783.0 L 1921.5,792.0 L 1921.1,801.0 L 1920.5,810.0 L 1919.8,819.0 L 1919.0,828.0 L 1918.0,837.0 L 1916.9,846.0 L 1915.7,855.0 L 1914.3,864.0 L 1912.9,873.0 L 1911.5,882.0 L 1909.9,891.0 L 1908.4,900.0 L 1906.8,909.0 L 1905.1,918.0 L 1903.5,927.0 L 1901.9,936.0 L 1900.4,945.0 L 1898.9,954.0 L 1897.4,963.0 L 1896.0,972.0 L 1894.7,981.0 L 1893.5,990.0 L 1892.4,999.0 L 1891.4,1008.0 L 1890.5,1017.0 L 1889.8,1026.0 L 1889.1,1035.0 L 1888.6,1044.0 L 1888.2,1053.0 L 1887.8,1062.0 L 1887.6,1071.0 L 1887.5,1080.0"/>
+      <line class="ny__needle" x1="1887.9" y1="18.0" x2="1870.2" y2="0.0"/>
+      <line class="ny__needle" x1="1887.9" y1="18.0" x2="1912.7" y2="3.2"/>
+      <line class="ny__needle" x1="1886.5" y1="27.0" x2="1863.3" y2="2.3"/>
+      <line class="ny__needle" x1="1886.5" y1="27.0" x2="1912.7" y2="10.0"/>
+      <line class="ny__needle" x1="1885.1" y1="36.0" x2="1868.4" y2="15.3"/>
+      <line class="ny__needle" x1="1885.1" y1="36.0" x2="1911.2" y2="25.7"/>
+      <line class="ny__needle" x1="1883.8" y1="45.0" x2="1858.9" y2="28.4"/>
+      <line class="ny__needle" x1="1883.8" y1="45.0" x2="1909.7" y2="26.5"/>
+      <line class="ny__needle" x1="1882.6" y1="54.0" x2="1862.2" y2="39.7"/>
+      <line class="ny__needle" x1="1882.6" y1="54.0" x2="1910.5" y2="35.6"/>
+      <line class="ny__needle" x1="1881.5" y1="63.0" x2="1861.5" y2="48.8"/>
+      <line class="ny__needle" x1="1881.5" y1="63.0" x2="1909.4" y2="44.1"/>
+      <line class="ny__needle" x1="1880.5" y1="72.0" x2="1852.2" y2="51.0"/>
+      <line class="ny__needle" x1="1880.5" y1="72.0" x2="1905.6" y2="52.7"/>
+      <line class="ny__needle" x1="1879.7" y1="81.0" x2="1860.0" y2="58.6"/>
+      <line class="ny__needle" x1="1879.7" y1="81.0" x2="1908.0" y2="64.1"/>
+      <line class="ny__needle" x1="1879.0" y1="90.0" x2="1852.8" y2="66.8"/>
+      <line class="ny__needle" x1="1879.0" y1="90.0" x2="1901.1" y2="72.9"/>
+      <line class="ny__needle" x1="1878.4" y1="99.0" x2="1853.9" y2="81.1"/>
+      <line class="ny__needle" x1="1878.4" y1="99.0" x2="1908.6" y2="84.9"/>
+      <line class="ny__needle" x1="1878.0" y1="108.0" x2="1853.9" y2="84.5"/>
+      <line class="ny__needle" x1="1878.0" y1="108.0" x2="1906.3" y2="89.4"/>
+      <line class="ny__needle" x1="1877.7" y1="117.0" x2="1858.3" y2="96.5"/>
+      <line class="ny__needle" x1="1877.7" y1="117.0" x2="1902.8" y2="91.9"/>
+      <line class="ny__needle" x1="1877.6" y1="126.0" x2="1849.7" y2="107.4"/>
+      <line class="ny__needle" x1="1877.6" y1="126.0" x2="1900.0" y2="109.0"/>
+      <line class="ny__needle" x1="1877.6" y1="135.0" x2="1852.3" y2="115.6"/>
+      <line class="ny__needle" x1="1877.6" y1="135.0" x2="1904.1" y2="115.1"/>
+      <line class="ny__needle" x1="1877.8" y1="144.0" x2="1848.8" y2="122.8"/>
+      <line class="ny__needle" x1="1877.8" y1="144.0" x2="1904.1" y2="126.3"/>
+      <line class="ny__needle" x1="1878.1" y1="153.0" x2="1856.1" y2="141.0"/>
+      <line class="ny__needle" x1="1878.1" y1="153.0" x2="1900.0" y2="133.1"/>
+      <line class="ny__needle" x1="1878.6" y1="162.0" x2="1848.8" y2="146.3"/>
+      <line class="ny__needle" x1="1878.6" y1="162.0" x2="1902.3" y2="149.1"/>
+      <line class="ny__needle" x1="1879.1" y1="171.0" x2="1853.1" y2="150.8"/>
+      <line class="ny__needle" x1="1879.1" y1="171.0" x2="1908.0" y2="150.5"/>
+      <line class="ny__needle" x1="1879.8" y1="180.0" x2="1854.8" y2="158.1"/>
+      <line class="ny__needle" x1="1879.8" y1="180.0" x2="1907.2" y2="157.4"/>
+      <line class="ny__needle" x1="1880.6" y1="189.0" x2="1848.2" y2="174.5"/>
+      <line class="ny__needle" x1="1880.6" y1="189.0" x2="1901.8" y2="169.5"/>
+      <line class="ny__needle" x1="1881.5" y1="198.0" x2="1858.2" y2="185.3"/>
+      <line class="ny__needle" x1="1881.5" y1="198.0" x2="1900.3" y2="179.0"/>
+      <line class="ny__needle" x1="1882.5" y1="207.0" x2="1852.1" y2="190.3"/>
+      <line class="ny__needle" x1="1882.5" y1="207.0" x2="1903.4" y2="193.7"/>
+      <line class="ny__needle" x1="1883.6" y1="216.0" x2="1853.6" y2="198.5"/>
+      <line class="ny__needle" x1="1883.6" y1="216.0" x2="1906.3" y2="199.1"/>
+      <line class="ny__needle" x1="1884.7" y1="225.0" x2="1855.1" y2="211.9"/>
+      <line class="ny__needle" x1="1884.7" y1="225.0" x2="1904.3" y2="209.5"/>
+      <line class="ny__needle" x1="1885.9" y1="234.0" x2="1858.3" y2="211.7"/>
+      <line class="ny__needle" x1="1885.9" y1="234.0" x2="1907.5" y2="215.1"/>
+      <line class="ny__needle" x1="1887.0" y1="243.0" x2="1857.9" y2="229.5"/>
+      <line class="ny__needle" x1="1887.0" y1="243.0" x2="1907.4" y2="228.7"/>
+      <line class="ny__needle" x1="1888.2" y1="252.0" x2="1860.0" y2="231.2"/>
+      <line class="ny__needle" x1="1888.2" y1="252.0" x2="1911.7" y2="232.4"/>
+      <line class="ny__needle" x1="1889.4" y1="261.0" x2="1866.0" y2="248.4"/>
+      <line class="ny__needle" x1="1889.4" y1="261.0" x2="1909.7" y2="247.2"/>
+      <line class="ny__needle" x1="1890.6" y1="270.0" x2="1866.9" y2="261.0"/>
+      <line class="ny__needle" x1="1890.6" y1="270.0" x2="1908.8" y2="245.7"/>
+      <line class="ny__needle" x1="1891.8" y1="279.0" x2="1871.3" y2="266.1"/>
+      <line class="ny__needle" x1="1891.8" y1="279.0" x2="1912.3" y2="251.6"/>
+      <line class="ny__needle" x1="1892.9" y1="288.0" x2="1862.3" y2="273.3"/>
+      <line class="ny__needle" x1="1892.9" y1="288.0" x2="1919.2" y2="271.4"/>
+      <line class="ny__needle" x1="1893.9" y1="297.0" x2="1874.1" y2="283.2"/>
+      <line class="ny__needle" x1="1893.9" y1="297.0" x2="1920.9" y2="278.0"/>
+      <line class="ny__needle" x1="1895.0" y1="306.0" x2="1872.5" y2="294.4"/>
+      <line class="ny__needle" x1="1895.0" y1="306.0" x2="1922.2" y2="287.1"/>
+      <line class="ny__needle" x1="1895.9" y1="315.0" x2="1868.2" y2="300.7"/>
+      <line class="ny__needle" x1="1895.9" y1="315.0" x2="1919.8" y2="296.9"/>
+      <line class="ny__needle" x1="1896.8" y1="324.0" x2="1871.3" y2="313.9"/>
+      <line class="ny__needle" x1="1896.8" y1="324.0" x2="1915.8" y2="299.7"/>
+      <line class="ny__needle" x1="1897.5" y1="333.0" x2="1866.3" y2="315.2"/>
+      <line class="ny__needle" x1="1897.5" y1="333.0" x2="1921.3" y2="314.8"/>
+      <line class="ny__needle" x1="1898.2" y1="342.0" x2="1867.8" y2="325.4"/>
+      <line class="ny__needle" x1="1898.2" y1="342.0" x2="1921.8" y2="326.4"/>
+      <line class="ny__needle" x1="1898.9" y1="351.0" x2="1873.3" y2="341.0"/>
+      <line class="ny__needle" x1="1898.9" y1="351.0" x2="1923.3" y2="333.3"/>
+      <line class="ny__needle" x1="1899.4" y1="360.0" x2="1869.7" y2="347.0"/>
+      <line class="ny__needle" x1="1899.4" y1="360.0" x2="1920.4" y2="346.0"/>
+      <line class="ny__needle" x1="1899.8" y1="369.0" x2="1870.0" y2="356.1"/>
+      <line class="ny__needle" x1="1899.8" y1="369.0" x2="1920.5" y2="353.8"/>
+      <line class="ny__needle" x1="1900.2" y1="378.0" x2="1876.6" y2="357.1"/>
+      <line class="ny__needle" x1="1900.2" y1="378.0" x2="1925.9" y2="360.5"/>
+      <line class="ny__needle" x1="1900.5" y1="387.0" x2="1878.1" y2="365.7"/>
+      <line class="ny__needle" x1="1900.5" y1="387.0" x2="1928.1" y2="371.7"/>
+      <line class="ny__needle" x1="1900.7" y1="396.0" x2="1873.8" y2="383.6"/>
+      <line class="ny__needle" x1="1900.7" y1="396.0" x2="1926.5" y2="374.7"/>
+      <line class="ny__needle" x1="1900.8" y1="405.0" x2="1876.5" y2="392.2"/>
+      <line class="ny__needle" x1="1900.8" y1="405.0" x2="1921.5" y2="391.0"/>
+      <line class="ny__needle" x1="1900.9" y1="414.0" x2="1874.1" y2="394.9"/>
+      <line class="ny__needle" x1="1900.9" y1="414.0" x2="1929.1" y2="394.4"/>
+      <line class="ny__needle" x1="1901.0" y1="423.0" x2="1876.2" y2="398.3"/>
+      <line class="ny__needle" x1="1901.0" y1="423.0" x2="1926.4" y2="410.1"/>
+      <line class="ny__needle" x1="1901.0" y1="432.0" x2="1879.6" y2="420.5"/>
+      <line class="ny__needle" x1="1901.0" y1="432.0" x2="1922.5" y2="417.6"/>
+      <line class="ny__needle" x1="1900.9" y1="441.0" x2="1875.2" y2="429.0"/>
+      <line class="ny__needle" x1="1900.9" y1="441.0" x2="1931.9" y2="424.0"/>
+      <line class="ny__needle" x1="1900.9" y1="450.0" x2="1879.3" y2="428.1"/>
+      <line class="ny__needle" x1="1900.9" y1="450.0" x2="1922.7" y2="435.8"/>
+      <line class="ny__needle" x1="1900.9" y1="459.0" x2="1879.6" y2="444.3"/>
+      <line class="ny__needle" x1="1900.9" y1="459.0" x2="1920.1" y2="443.4"/>
+      <line class="ny__needle" x1="1900.8" y1="468.0" x2="1871.0" y2="448.9"/>
+      <line class="ny__needle" x1="1900.8" y1="468.0" x2="1921.4" y2="454.3"/>
+      <line class="ny__needle" x1="1900.8" y1="477.0" x2="1876.0" y2="455.1"/>
+      <line class="ny__needle" x1="1900.8" y1="477.0" x2="1929.1" y2="458.9"/>
+      <line class="ny__needle" x1="1900.8" y1="486.0" x2="1874.3" y2="473.3"/>
+      <line class="ny__needle" x1="1900.8" y1="486.0" x2="1924.8" y2="473.7"/>
+      <line class="ny__needle" x1="1900.8" y1="495.0" x2="1876.7" y2="471.9"/>
+      <line class="ny__needle" x1="1900.8" y1="495.0" x2="1926.6" y2="470.5"/>
+      <line class="ny__needle" x1="1900.9" y1="504.0" x2="1877.9" y2="492.4"/>
+      <line class="ny__needle" x1="1900.9" y1="504.0" x2="1921.2" y2="485.4"/>
+      <line class="ny__needle" x1="1901.1" y1="513.0" x2="1877.4" y2="494.7"/>
+      <line class="ny__needle" x1="1901.1" y1="513.0" x2="1921.8" y2="491.9"/>
+      <line class="ny__needle" x1="1901.3" y1="522.0" x2="1876.2" y2="510.4"/>
+      <line class="ny__needle" x1="1901.3" y1="522.0" x2="1922.1" y2="504.0"/>
+      <line class="ny__needle" x1="1901.6" y1="531.0" x2="1875.7" y2="513.8"/>
+      <line class="ny__needle" x1="1901.6" y1="531.0" x2="1919.8" y2="513.3"/>
+      <line class="ny__needle" x1="1901.9" y1="540.0" x2="1869.9" y2="523.7"/>
+      <line class="ny__needle" x1="1901.9" y1="540.0" x2="1929.6" y2="520.2"/>
+      <line class="ny__needle" x1="1902.3" y1="549.0" x2="1880.3" y2="538.5"/>
+      <line class="ny__needle" x1="1902.3" y1="549.0" x2="1925.9" y2="524.7"/>
+      <line class="ny__needle" x1="1902.9" y1="558.0" x2="1874.5" y2="543.6"/>
+      <line class="ny__needle" x1="1902.9" y1="558.0" x2="1922.9" y2="534.6"/>
+      <line class="ny__needle" x1="1903.5" y1="567.0" x2="1875.5" y2="555.7"/>
+      <line class="ny__needle" x1="1903.5" y1="567.0" x2="1923.8" y2="548.9"/>
+      <line class="ny__needle" x1="1904.2" y1="576.0" x2="1879.5" y2="567.1"/>
+      <line class="ny__needle" x1="1904.2" y1="576.0" x2="1930.8" y2="557.5"/>
+      <line class="ny__needle" x1="1904.9" y1="585.0" x2="1879.3" y2="575.4"/>
+      <line class="ny__needle" x1="1904.9" y1="585.0" x2="1926.9" y2="572.7"/>
+      <line class="ny__needle" x1="1905.8" y1="594.0" x2="1877.5" y2="577.7"/>
+      <line class="ny__needle" x1="1905.8" y1="594.0" x2="1924.3" y2="578.3"/>
+      <line class="ny__needle" x1="1906.7" y1="603.0" x2="1887.7" y2="586.9"/>
+      <line class="ny__needle" x1="1906.7" y1="603.0" x2="1935.3" y2="586.2"/>
+      <line class="ny__needle" x1="1907.6" y1="612.0" x2="1885.6" y2="598.2"/>
+      <line class="ny__needle" x1="1907.6" y1="612.0" x2="1923.6" y2="591.6"/>
+      <line class="ny__needle" x1="1908.6" y1="621.0" x2="1888.6" y2="604.6"/>
+      <line class="ny__needle" x1="1908.6" y1="621.0" x2="1926.1" y2="597.6"/>
+      <line class="ny__needle" x1="1909.7" y1="630.0" x2="1887.4" y2="612.4"/>
+      <line class="ny__needle" x1="1909.7" y1="630.0" x2="1931.6" y2="603.2"/>
+      <line class="ny__needle" x1="1910.8" y1="639.0" x2="1882.0" y2="620.1"/>
+      <line class="ny__needle" x1="1910.8" y1="639.0" x2="1928.6" y2="620.5"/>
+      <line class="ny__needle" x1="1911.9" y1="648.0" x2="1884.8" y2="638.7"/>
+      <line class="ny__needle" x1="1911.9" y1="648.0" x2="1935.5" y2="627.7"/>
+      <line class="ny__needle" x1="1913.0" y1="657.0" x2="1888.2" y2="645.3"/>
+      <line class="ny__needle" x1="1913.0" y1="657.0" x2="1930.0" y2="633.9"/>
+      <line class="ny__needle" x1="1914.1" y1="666.0" x2="1889.8" y2="654.9"/>
+      <line class="ny__needle" x1="1914.1" y1="666.0" x2="1942.6" y2="648.5"/>
+      <line class="ny__needle" x1="1915.2" y1="675.0" x2="1892.0" y2="660.1"/>
+      <line class="ny__needle" x1="1915.2" y1="675.0" x2="1944.1" y2="653.7"/>
+      <line class="ny__needle" x1="1916.3" y1="684.0" x2="1893.4" y2="667.9"/>
+      <line class="ny__needle" x1="1916.3" y1="684.0" x2="1940.9" y2="660.6"/>
+      <line class="ny__needle" x1="1917.2" y1="693.0" x2="1897.5" y2="676.6"/>
+      <line class="ny__needle" x1="1917.2" y1="693.0" x2="1939.7" y2="673.5"/>
+      <line class="ny__needle" x1="1918.2" y1="702.0" x2="1898.6" y2="686.0"/>
+      <line class="ny__needle" x1="1918.2" y1="702.0" x2="1941.5" y2="686.2"/>
+      <line class="ny__needle" x1="1919.0" y1="711.0" x2="1890.8" y2="697.3"/>
+      <line class="ny__needle" x1="1919.0" y1="711.0" x2="1941.2" y2="698.2"/>
+      <line class="ny__needle" x1="1919.8" y1="720.0" x2="1900.0" y2="704.5"/>
+      <line class="ny__needle" x1="1919.8" y1="720.0" x2="1936.7" y2="701.4"/>
+      <line class="ny__needle" x1="1920.5" y1="729.0" x2="1895.1" y2="709.9"/>
+      <line class="ny__needle" x1="1920.5" y1="729.0" x2="1949.3" y2="713.3"/>
+      <line class="ny__needle" x1="1921.0" y1="738.0" x2="1890.7" y2="719.0"/>
+      <line class="ny__needle" x1="1921.0" y1="738.0" x2="1942.9" y2="723.8"/>
+      <line class="ny__needle" x1="1921.4" y1="747.0" x2="1898.7" y2="734.1"/>
+      <line class="ny__needle" x1="1921.4" y1="747.0" x2="1938.7" y2="727.8"/>
+      <line class="ny__needle" x1="1921.7" y1="756.0" x2="1892.7" y2="739.4"/>
+      <line class="ny__needle" x1="1921.7" y1="756.0" x2="1943.9" y2="737.2"/>
+      <line class="ny__needle" x1="1921.9" y1="765.0" x2="1895.3" y2="746.6"/>
+      <line class="ny__needle" x1="1921.9" y1="765.0" x2="1949.4" y2="751.5"/>
+      <line class="ny__needle" x1="1921.9" y1="774.0" x2="1891.3" y2="755.6"/>
+      <line class="ny__needle" x1="1921.9" y1="774.0" x2="1946.4" y2="759.4"/>
+      <line class="ny__needle" x1="1921.8" y1="783.0" x2="1900.2" y2="771.7"/>
+      <line class="ny__needle" x1="1921.8" y1="783.0" x2="1945.7" y2="762.5"/>
+      <line class="ny__needle" x1="1921.5" y1="792.0" x2="1894.0" y2="774.2"/>
+      <line class="ny__needle" x1="1921.5" y1="792.0" x2="1943.2" y2="775.0"/>
+      <line class="ny__needle" x1="1921.1" y1="801.0" x2="1893.6" y2="780.0"/>
+      <line class="ny__needle" x1="1921.1" y1="801.0" x2="1943.9" y2="780.4"/>
+      <line class="ny__needle" x1="1920.5" y1="810.0" x2="1895.8" y2="791.1"/>
+      <line class="ny__needle" x1="1920.5" y1="810.0" x2="1941.4" y2="798.1"/>
+      <line class="ny__needle" x1="1919.8" y1="819.0" x2="1891.2" y2="803.0"/>
+      <line class="ny__needle" x1="1919.8" y1="819.0" x2="1949.6" y2="804.7"/>
+      <line class="ny__needle" x1="1919.0" y1="828.0" x2="1897.7" y2="806.7"/>
+      <line class="ny__needle" x1="1919.0" y1="828.0" x2="1946.4" y2="812.6"/>
+      <line class="ny__needle" x1="1918.0" y1="837.0" x2="1898.2" y2="821.3"/>
+      <line class="ny__needle" x1="1918.0" y1="837.0" x2="1947.3" y2="819.1"/>
+      <line class="ny__needle" x1="1916.9" y1="846.0" x2="1893.6" y2="820.0"/>
+      <line class="ny__needle" x1="1916.9" y1="846.0" x2="1941.4" y2="832.3"/>
+      <line class="ny__needle" x1="1915.7" y1="855.0" x2="1896.3" y2="832.9"/>
+      <line class="ny__needle" x1="1915.7" y1="855.0" x2="1946.2" y2="843.3"/>
+      <line class="ny__needle" x1="1914.3" y1="864.0" x2="1896.9" y2="840.9"/>
+      <line class="ny__needle" x1="1914.3" y1="864.0" x2="1941.5" y2="852.0"/>
+      <line class="ny__needle" x1="1912.9" y1="873.0" x2="1888.6" y2="851.4"/>
+      <line class="ny__needle" x1="1912.9" y1="873.0" x2="1936.8" y2="862.8"/>
+      <line class="ny__needle" x1="1911.5" y1="882.0" x2="1890.3" y2="865.7"/>
+      <line class="ny__needle" x1="1911.5" y1="882.0" x2="1940.9" y2="867.8"/>
+      <line class="ny__needle" x1="1909.9" y1="891.0" x2="1889.4" y2="873.2"/>
+      <line class="ny__needle" x1="1909.9" y1="891.0" x2="1936.8" y2="870.8"/>
+      <line class="ny__needle" x1="1908.4" y1="900.0" x2="1882.5" y2="881.6"/>
+      <line class="ny__needle" x1="1908.4" y1="900.0" x2="1934.7" y2="881.8"/>
+      <line class="ny__needle" x1="1906.8" y1="909.0" x2="1890.9" y2="885.0"/>
+      <line class="ny__needle" x1="1906.8" y1="909.0" x2="1936.4" y2="896.0"/>
+      <line class="ny__needle" x1="1905.1" y1="918.0" x2="1882.9" y2="901.4"/>
+      <line class="ny__needle" x1="1905.1" y1="918.0" x2="1926.5" y2="906.0"/>
+      <line class="ny__needle" x1="1903.5" y1="927.0" x2="1884.0" y2="907.9"/>
+      <line class="ny__needle" x1="1903.5" y1="927.0" x2="1928.5" y2="912.5"/>
+      <line class="ny__needle" x1="1901.9" y1="936.0" x2="1875.7" y2="912.5"/>
+      <line class="ny__needle" x1="1901.9" y1="936.0" x2="1927.4" y2="927.7"/>
+      <line class="ny__needle" x1="1900.4" y1="945.0" x2="1880.8" y2="919.1"/>
+      <line class="ny__needle" x1="1900.4" y1="945.0" x2="1924.9" y2="930.1"/>
+      <line class="ny__needle" x1="1898.9" y1="954.0" x2="1875.6" y2="927.0"/>
+      <line class="ny__needle" x1="1898.9" y1="954.0" x2="1926.7" y2="932.9"/>
+      <line class="ny__needle" x1="1897.4" y1="963.0" x2="1875.7" y2="935.0"/>
+      <line class="ny__needle" x1="1897.4" y1="963.0" x2="1922.9" y2="954.6"/>
+      <line class="ny__needle" x1="1896.0" y1="972.0" x2="1872.9" y2="954.0"/>
+      <line class="ny__needle" x1="1896.0" y1="972.0" x2="1921.8" y2="961.2"/>
+      <line class="ny__needle" x1="1894.7" y1="981.0" x2="1876.4" y2="962.7"/>
+      <line class="ny__needle" x1="1894.7" y1="981.0" x2="1919.1" y2="961.8"/>
+      <line class="ny__needle" x1="1893.5" y1="990.0" x2="1877.8" y2="970.7"/>
+      <line class="ny__needle" x1="1893.5" y1="990.0" x2="1923.6" y2="974.4"/>
+      <line class="ny__needle" x1="1892.4" y1="999.0" x2="1871.4" y2="982.2"/>
+      <line class="ny__needle" x1="1892.4" y1="999.0" x2="1917.1" y2="983.8"/>
+      <line class="ny__needle" x1="1891.4" y1="1008.0" x2="1870.1" y2="986.1"/>
+      <line class="ny__needle" x1="1891.4" y1="1008.0" x2="1916.5" y2="995.4"/>
+      <line class="ny__needle" x1="1890.5" y1="1017.0" x2="1870.2" y2="995.6"/>
+      <line class="ny__needle" x1="1890.5" y1="1017.0" x2="1919.6" y2="1007.0"/>
+      <line class="ny__needle" x1="1889.8" y1="1026.0" x2="1864.8" y2="1009.2"/>
+      <line class="ny__needle" x1="1889.8" y1="1026.0" x2="1913.4" y2="1016.6"/>
+      <line class="ny__needle" x1="1889.1" y1="1035.0" x2="1864.4" y2="1013.0"/>
+      <line class="ny__needle" x1="1889.1" y1="1035.0" x2="1909.8" y2="1015.9"/>
+      <line class="ny__needle" x1="1888.6" y1="1044.0" x2="1868.7" y2="1021.8"/>
+      <line class="ny__needle" x1="1888.6" y1="1044.0" x2="1906.9" y2="1027.7"/>
+      <line class="ny__needle" x1="1888.2" y1="1053.0" x2="1859.7" y2="1033.7"/>
+      <line class="ny__needle" x1="1888.2" y1="1053.0" x2="1909.5" y2="1041.3"/>
+      <line class="ny__needle" x1="1887.8" y1="1062.0" x2="1870.7" y2="1045.2"/>
+      <line class="ny__needle" x1="1887.8" y1="1062.0" x2="1914.8" y2="1046.8"/>
+      <line class="ny__needle" x1="1887.6" y1="1071.0" x2="1867.7" y2="1049.0"/>
+      <line class="ny__needle" x1="1887.6" y1="1071.0" x2="1911.3" y2="1053.5"/>
+      <line class="ny__twig" x1="1886.5" y1="27.0" x2="1890.9" y2="9.6"/>
+      <line class="ny__needle" x1="1887.6" y1="22.7" x2="1880.0" y2="12.6"/>
+      <line class="ny__needle" x1="1887.6" y1="22.7" x2="1900.3" y2="17.0"/>
+      <line class="ny__needle" x1="1888.7" y1="18.3" x2="1880.3" y2="7.2"/>
+      <line class="ny__needle" x1="1888.7" y1="18.3" x2="1897.6" y2="14.3"/>
+      <line class="ny__needle" x1="1889.8" y1="14.0" x2="1882.5" y2="4.3"/>
+      <line class="ny__needle" x1="1889.8" y1="14.0" x2="1899.8" y2="9.5"/>
+      <line class="ny__needle" x1="1890.9" y1="9.6" x2="1885.0" y2="1.8"/>
+      <line class="ny__needle" x1="1890.9" y1="9.6" x2="1900.3" y2="5.4"/>
+      <line class="ny__twig" x1="1886.5" y1="27.0" x2="1890.2" y2="40.8"/>
+      <line class="ny__needle" x1="1887.4" y1="30.4" x2="1898.0" y2="35.0"/>
+      <line class="ny__needle" x1="1887.4" y1="30.4" x2="1881.4" y2="38.5"/>
+      <line class="ny__needle" x1="1888.3" y1="33.9" x2="1898.0" y2="38.1"/>
+      <line class="ny__needle" x1="1888.3" y1="33.9" x2="1880.9" y2="43.9"/>
+      <line class="ny__needle" x1="1889.3" y1="37.3" x2="1899.2" y2="41.6"/>
+      <line class="ny__needle" x1="1889.3" y1="37.3" x2="1881.4" y2="48.0"/>
+      <line class="ny__needle" x1="1890.2" y1="40.8" x2="1902.0" y2="45.9"/>
+      <line class="ny__needle" x1="1890.2" y1="40.8" x2="1883.7" y2="49.6"/>
+      <line class="ny__twig" x1="1880.5" y1="72.0" x2="1874.6" y2="59.2"/>
+      <line class="ny__needle" x1="1879.0" y1="68.8" x2="1868.9" y2="66.4"/>
+      <line class="ny__needle" x1="1879.0" y1="68.8" x2="1883.6" y2="59.7"/>
+      <line class="ny__needle" x1="1877.5" y1="65.6" x2="1865.0" y2="62.6"/>
+      <line class="ny__needle" x1="1877.5" y1="65.6" x2="1883.5" y2="53.8"/>
+      <line class="ny__needle" x1="1876.0" y1="62.4" x2="1867.1" y2="60.2"/>
+      <line class="ny__needle" x1="1876.0" y1="62.4" x2="1881.2" y2="52.2"/>
+      <line class="ny__needle" x1="1874.6" y1="59.2" x2="1864.0" y2="56.6"/>
+      <line class="ny__needle" x1="1874.6" y1="59.2" x2="1879.6" y2="49.2"/>
+      <line class="ny__twig" x1="1880.5" y1="72.0" x2="1880.9" y2="84.3"/>
+      <line class="ny__needle" x1="1880.6" y1="75.1" x2="1890.6" y2="82.5"/>
+      <line class="ny__needle" x1="1880.6" y1="75.1" x2="1872.6" y2="81.8"/>
+      <line class="ny__needle" x1="1880.7" y1="78.2" x2="1888.7" y2="84.1"/>
+      <line class="ny__needle" x1="1880.7" y1="78.2" x2="1870.2" y2="87.0"/>
+      <line class="ny__needle" x1="1880.8" y1="81.2" x2="1889.8" y2="87.9"/>
+      <line class="ny__needle" x1="1880.8" y1="81.2" x2="1873.8" y2="87.1"/>
+      <line class="ny__needle" x1="1880.9" y1="84.3" x2="1890.1" y2="91.2"/>
+      <line class="ny__needle" x1="1880.9" y1="84.3" x2="1870.9" y2="92.7"/>
+      <line class="ny__twig" x1="1877.7" y1="117.0" x2="1875.7" y2="104.9"/>
+      <line class="ny__needle" x1="1877.2" y1="114.0" x2="1865.0" y2="107.3"/>
+      <line class="ny__needle" x1="1877.2" y1="114.0" x2="1883.9" y2="106.5"/>
+      <line class="ny__needle" x1="1876.7" y1="110.9" x2="1868.5" y2="106.4"/>
+      <line class="ny__needle" x1="1876.7" y1="110.9" x2="1883.1" y2="103.8"/>
+      <line class="ny__needle" x1="1876.2" y1="107.9" x2="1865.5" y2="102.1"/>
+      <line class="ny__needle" x1="1876.2" y1="107.9" x2="1882.8" y2="100.6"/>
+      <line class="ny__needle" x1="1875.7" y1="104.9" x2="1867.1" y2="100.2"/>
+      <line class="ny__needle" x1="1875.7" y1="104.9" x2="1884.9" y2="94.6"/>
+      <line class="ny__twig" x1="1877.7" y1="117.0" x2="1878.3" y2="131.8"/>
+      <line class="ny__needle" x1="1877.9" y1="120.7" x2="1886.1" y2="126.7"/>
+      <line class="ny__needle" x1="1877.9" y1="120.7" x2="1870.0" y2="127.5"/>
+      <line class="ny__needle" x1="1878.0" y1="124.4" x2="1888.4" y2="132.0"/>
+      <line class="ny__needle" x1="1878.0" y1="124.4" x2="1870.1" y2="131.2"/>
+      <line class="ny__needle" x1="1878.2" y1="128.1" x2="1886.1" y2="133.9"/>
+      <line class="ny__needle" x1="1878.2" y1="128.1" x2="1867.7" y2="137.1"/>
+      <line class="ny__needle" x1="1878.3" y1="131.8" x2="1889.6" y2="140.0"/>
+      <line class="ny__needle" x1="1878.3" y1="131.8" x2="1869.3" y2="139.6"/>
+      <line class="ny__twig" x1="1878.6" y1="162.0" x2="1883.9" y2="146.7"/>
+      <line class="ny__needle" x1="1879.9" y1="158.2" x2="1873.8" y2="148.5"/>
+      <line class="ny__needle" x1="1879.9" y1="158.2" x2="1891.3" y2="154.2"/>
+      <line class="ny__needle" x1="1881.2" y1="154.3" x2="1875.0" y2="144.4"/>
+      <line class="ny__needle" x1="1881.2" y1="154.3" x2="1891.4" y2="150.8"/>
+      <line class="ny__needle" x1="1882.6" y1="150.5" x2="1876.3" y2="140.5"/>
+      <line class="ny__needle" x1="1882.6" y1="150.5" x2="1893.5" y2="146.7"/>
+      <line class="ny__needle" x1="1883.9" y1="146.7" x2="1877.6" y2="136.7"/>
+      <line class="ny__needle" x1="1883.9" y1="146.7" x2="1894.0" y2="143.2"/>
+      <line class="ny__twig" x1="1878.6" y1="162.0" x2="1873.1" y2="174.2"/>
+      <line class="ny__needle" x1="1877.2" y1="165.1" x2="1882.8" y2="175.8"/>
+      <line class="ny__needle" x1="1877.2" y1="165.1" x2="1864.8" y2="168.2"/>
+      <line class="ny__needle" x1="1875.8" y1="168.1" x2="1881.6" y2="179.2"/>
+      <line class="ny__needle" x1="1875.8" y1="168.1" x2="1866.3" y2="170.5"/>
+      <line class="ny__needle" x1="1874.5" y1="171.2" x2="1880.4" y2="182.7"/>
+      <line class="ny__needle" x1="1874.5" y1="171.2" x2="1865.0" y2="173.6"/>
+      <line class="ny__needle" x1="1873.1" y1="174.2" x2="1877.8" y2="183.3"/>
+      <line class="ny__needle" x1="1873.1" y1="174.2" x2="1861.2" y2="177.2"/>
+      <line class="ny__twig" x1="1882.5" y1="207.0" x2="1879.6" y2="194.8"/>
+      <line class="ny__needle" x1="1881.8" y1="203.9" x2="1871.1" y2="199.0"/>
+      <line class="ny__needle" x1="1881.8" y1="203.9" x2="1890.2" y2="193.3"/>
+      <line class="ny__needle" x1="1881.1" y1="200.9" x2="1872.1" y2="196.7"/>
+      <line class="ny__needle" x1="1881.1" y1="200.9" x2="1888.0" y2="192.1"/>
+      <line class="ny__needle" x1="1880.3" y1="197.8" x2="1871.7" y2="193.8"/>
+      <line class="ny__needle" x1="1880.3" y1="197.8" x2="1887.4" y2="188.9"/>
+      <line class="ny__needle" x1="1879.6" y1="194.8" x2="1871.4" y2="191.0"/>
+      <line class="ny__needle" x1="1879.6" y1="194.8" x2="1888.0" y2="184.0"/>
+      <line class="ny__twig" x1="1882.5" y1="207.0" x2="1882.6" y2="224.2"/>
+      <line class="ny__needle" x1="1882.5" y1="211.3" x2="1889.8" y2="217.0"/>
+      <line class="ny__needle" x1="1882.5" y1="211.3" x2="1873.8" y2="218.3"/>
+      <line class="ny__needle" x1="1882.6" y1="215.6" x2="1890.5" y2="221.8"/>
+      <line class="ny__needle" x1="1882.6" y1="215.6" x2="1873.1" y2="223.1"/>
+      <line class="ny__needle" x1="1882.6" y1="219.9" x2="1893.3" y2="228.4"/>
+      <line class="ny__needle" x1="1882.6" y1="219.9" x2="1874.6" y2="226.2"/>
+      <line class="ny__needle" x1="1882.6" y1="224.2" x2="1892.4" y2="232.0"/>
+      <line class="ny__needle" x1="1882.6" y1="224.2" x2="1872.9" y2="231.9"/>
+      <line class="ny__twig" x1="1888.2" y1="252.0" x2="1887.9" y2="239.8"/>
+      <line class="ny__needle" x1="1888.2" y1="248.9" x2="1878.2" y2="241.4"/>
+      <line class="ny__needle" x1="1888.2" y1="248.9" x2="1896.3" y2="242.1"/>
+      <line class="ny__needle" x1="1888.1" y1="245.9" x2="1879.7" y2="239.6"/>
+      <line class="ny__needle" x1="1888.1" y1="245.9" x2="1895.2" y2="239.9"/>
+      <line class="ny__needle" x1="1888.0" y1="242.8" x2="1877.7" y2="235.1"/>
+      <line class="ny__needle" x1="1888.0" y1="242.8" x2="1898.2" y2="234.3"/>
+      <line class="ny__needle" x1="1887.9" y1="239.8" x2="1878.4" y2="232.6"/>
+      <line class="ny__needle" x1="1887.9" y1="239.8" x2="1895.9" y2="233.1"/>
+      <line class="ny__twig" x1="1888.2" y1="252.0" x2="1890.5" y2="264.8"/>
+      <line class="ny__needle" x1="1888.8" y1="255.2" x2="1897.7" y2="260.1"/>
+      <line class="ny__needle" x1="1888.8" y1="255.2" x2="1881.9" y2="262.9"/>
+      <line class="ny__needle" x1="1889.3" y1="258.4" x2="1901.6" y2="265.0"/>
+      <line class="ny__needle" x1="1889.3" y1="258.4" x2="1881.3" y2="267.4"/>
+      <line class="ny__needle" x1="1889.9" y1="261.6" x2="1902.2" y2="268.3"/>
+      <line class="ny__needle" x1="1889.9" y1="261.6" x2="1881.3" y2="271.2"/>
+      <line class="ny__needle" x1="1890.5" y1="264.8" x2="1900.6" y2="270.3"/>
+      <line class="ny__needle" x1="1890.5" y1="264.8" x2="1881.5" y2="274.9"/>
+      <line class="ny__twig" x1="1893.9" y1="297.0" x2="1897.7" y2="283.0"/>
+      <line class="ny__needle" x1="1894.9" y1="293.5" x2="1887.6" y2="283.7"/>
+      <line class="ny__needle" x1="1894.9" y1="293.5" x2="1906.7" y2="288.3"/>
+      <line class="ny__needle" x1="1895.8" y1="290.0" x2="1888.0" y2="279.6"/>
+      <line class="ny__needle" x1="1895.8" y1="290.0" x2="1908.3" y2="284.5"/>
+      <line class="ny__needle" x1="1896.7" y1="286.5" x2="1889.0" y2="276.0"/>
+      <line class="ny__needle" x1="1896.7" y1="286.5" x2="1908.5" y2="281.3"/>
+      <line class="ny__needle" x1="1897.7" y1="283.0" x2="1891.6" y2="274.8"/>
+      <line class="ny__needle" x1="1897.7" y1="283.0" x2="1906.2" y2="279.2"/>
+      <line class="ny__twig" x1="1893.9" y1="297.0" x2="1886.5" y2="313.1"/>
+      <line class="ny__needle" x1="1892.1" y1="301.0" x2="1896.9" y2="310.5"/>
+      <line class="ny__needle" x1="1892.1" y1="301.0" x2="1880.1" y2="303.9"/>
+      <line class="ny__needle" x1="1890.2" y1="305.0" x2="1896.5" y2="317.4"/>
+      <line class="ny__needle" x1="1890.2" y1="305.0" x2="1878.4" y2="307.9"/>
+      <line class="ny__needle" x1="1888.4" y1="309.0" x2="1892.9" y2="318.0"/>
+      <line class="ny__needle" x1="1888.4" y1="309.0" x2="1878.1" y2="311.6"/>
+      <line class="ny__needle" x1="1886.5" y1="313.1" x2="1891.3" y2="322.4"/>
+      <line class="ny__needle" x1="1886.5" y1="313.1" x2="1874.2" y2="316.1"/>
+      <line class="ny__twig" x1="1898.2" y1="342.0" x2="1894.6" y2="324.5"/>
+      <line class="ny__needle" x1="1897.3" y1="337.6" x2="1886.7" y2="332.3"/>
+      <line class="ny__needle" x1="1897.3" y1="337.6" x2="1903.8" y2="329.9"/>
+      <line class="ny__needle" x1="1896.4" y1="333.2" x2="1887.8" y2="328.9"/>
+      <line class="ny__needle" x1="1896.4" y1="333.2" x2="1902.3" y2="326.2"/>
+      <line class="ny__needle" x1="1895.5" y1="328.9" x2="1884.7" y2="323.4"/>
+      <line class="ny__needle" x1="1895.5" y1="328.9" x2="1901.6" y2="321.6"/>
+      <line class="ny__needle" x1="1894.6" y1="324.5" x2="1884.8" y2="319.5"/>
+      <line class="ny__needle" x1="1894.6" y1="324.5" x2="1900.6" y2="317.3"/>
+      <line class="ny__twig" x1="1898.2" y1="342.0" x2="1904.2" y2="355.0"/>
+      <line class="ny__needle" x1="1899.7" y1="345.3" x2="1910.7" y2="348.0"/>
+      <line class="ny__needle" x1="1899.7" y1="345.3" x2="1894.4" y2="355.7"/>
+      <line class="ny__needle" x1="1901.2" y1="348.5" x2="1912.6" y2="351.4"/>
+      <line class="ny__needle" x1="1901.2" y1="348.5" x2="1895.3" y2="360.1"/>
+      <line class="ny__needle" x1="1902.7" y1="351.8" x2="1912.1" y2="354.1"/>
+      <line class="ny__needle" x1="1902.7" y1="351.8" x2="1897.3" y2="362.2"/>
+      <line class="ny__needle" x1="1904.2" y1="355.0" x2="1914.0" y2="357.5"/>
+      <line class="ny__needle" x1="1904.2" y1="355.0" x2="1899.8" y2="363.6"/>
+      <line class="ny__twig" x1="1900.5" y1="387.0" x2="1893.5" y2="371.1"/>
+      <line class="ny__needle" x1="1898.7" y1="383.0" x2="1890.0" y2="380.7"/>
+      <line class="ny__needle" x1="1898.7" y1="383.0" x2="1905.2" y2="370.8"/>
+      <line class="ny__needle" x1="1897.0" y1="379.1" x2="1887.7" y2="376.6"/>
+      <line class="ny__needle" x1="1897.0" y1="379.1" x2="1903.4" y2="367.0"/>
+      <line class="ny__needle" x1="1895.3" y1="375.1" x2="1885.4" y2="372.5"/>
+      <line class="ny__needle" x1="1895.3" y1="375.1" x2="1901.3" y2="363.7"/>
+      <line class="ny__needle" x1="1893.5" y1="371.1" x2="1881.8" y2="368.0"/>
+      <line class="ny__needle" x1="1893.5" y1="371.1" x2="1899.5" y2="359.9"/>
+      <line class="ny__twig" x1="1900.5" y1="387.0" x2="1899.9" y2="401.1"/>
+      <line class="ny__needle" x1="1900.3" y1="390.5" x2="1907.9" y2="397.1"/>
+      <line class="ny__needle" x1="1900.3" y1="390.5" x2="1890.9" y2="397.3"/>
+      <line class="ny__needle" x1="1900.2" y1="394.0" x2="1907.8" y2="400.6"/>
+      <line class="ny__needle" x1="1900.2" y1="394.0" x2="1890.0" y2="401.5"/>
+      <line class="ny__needle" x1="1900.0" y1="397.6" x2="1910.3" y2="406.5"/>
+      <line class="ny__needle" x1="1900.0" y1="397.6" x2="1891.7" y2="403.6"/>
+      <line class="ny__needle" x1="1899.9" y1="401.1" x2="1907.6" y2="407.8"/>
+      <line class="ny__needle" x1="1899.9" y1="401.1" x2="1891.6" y2="407.1"/>
+      <line class="ny__twig" x1="1901.0" y1="432.0" x2="1903.8" y2="419.8"/>
+      <line class="ny__needle" x1="1901.7" y1="429.0" x2="1895.0" y2="420.6"/>
+      <line class="ny__needle" x1="1901.7" y1="429.0" x2="1912.8" y2="423.7"/>
+      <line class="ny__needle" x1="1902.4" y1="425.9" x2="1895.2" y2="416.8"/>
+      <line class="ny__needle" x1="1902.4" y1="425.9" x2="1911.2" y2="421.8"/>
+      <line class="ny__needle" x1="1903.1" y1="422.9" x2="1894.6" y2="412.1"/>
+      <line class="ny__needle" x1="1903.1" y1="422.9" x2="1913.7" y2="417.9"/>
+      <line class="ny__needle" x1="1903.8" y1="419.8" x2="1897.1" y2="411.3"/>
+      <line class="ny__needle" x1="1903.8" y1="419.8" x2="1912.4" y2="415.8"/>
+      <line class="ny__twig" x1="1901.0" y1="432.0" x2="1907.9" y2="448.5"/>
+      <line class="ny__needle" x1="1902.7" y1="436.1" x2="1913.4" y2="439.2"/>
+      <line class="ny__needle" x1="1902.7" y1="436.1" x2="1896.0" y2="448.2"/>
+      <line class="ny__needle" x1="1904.4" y1="440.3" x2="1916.8" y2="443.8"/>
+      <line class="ny__needle" x1="1904.4" y1="440.3" x2="1898.4" y2="451.1"/>
+      <line class="ny__needle" x1="1906.1" y1="444.4" x2="1919.6" y2="448.2"/>
+      <line class="ny__needle" x1="1906.1" y1="444.4" x2="1901.5" y2="452.8"/>
+      <line class="ny__needle" x1="1907.9" y1="448.5" x2="1920.0" y2="451.9"/>
+      <line class="ny__needle" x1="1907.9" y1="448.5" x2="1901.9" y2="459.3"/>
+      <line class="ny__twig" x1="1900.8" y1="477.0" x2="1905.6" y2="460.3"/>
+      <line class="ny__needle" x1="1902.0" y1="472.8" x2="1895.7" y2="464.1"/>
+      <line class="ny__needle" x1="1902.0" y1="472.8" x2="1913.1" y2="468.2"/>
+      <line class="ny__needle" x1="1903.2" y1="468.6" x2="1896.3" y2="459.0"/>
+      <line class="ny__needle" x1="1903.2" y1="468.6" x2="1915.8" y2="463.4"/>
+      <line class="ny__needle" x1="1904.4" y1="464.4" x2="1898.7" y2="456.6"/>
+      <line class="ny__needle" x1="1904.4" y1="464.4" x2="1916.9" y2="459.3"/>
+      <line class="ny__needle" x1="1905.6" y1="460.3" x2="1899.5" y2="451.8"/>
+      <line class="ny__needle" x1="1905.6" y1="460.3" x2="1917.6" y2="455.3"/>
+      <line class="ny__twig" x1="1900.8" y1="477.0" x2="1897.5" y2="490.1"/>
+      <line class="ny__needle" x1="1899.9" y1="480.3" x2="1907.7" y2="490.4"/>
+      <line class="ny__needle" x1="1899.9" y1="480.3" x2="1891.0" y2="484.3"/>
+      <line class="ny__needle" x1="1899.1" y1="483.5" x2="1907.0" y2="493.9"/>
+      <line class="ny__needle" x1="1899.1" y1="483.5" x2="1886.6" y2="489.1"/>
+      <line class="ny__needle" x1="1898.3" y1="486.8" x2="1906.0" y2="496.9"/>
+      <line class="ny__needle" x1="1898.3" y1="486.8" x2="1889.5" y2="490.7"/>
+      <line class="ny__needle" x1="1897.5" y1="490.1" x2="1905.0" y2="500.0"/>
+      <line class="ny__needle" x1="1897.5" y1="490.1" x2="1885.7" y2="495.4"/>
+      <line class="ny__twig" x1="1901.3" y1="522.0" x2="1900.8" y2="508.1"/>
+      <line class="ny__needle" x1="1901.2" y1="518.5" x2="1890.0" y2="510.2"/>
+      <line class="ny__needle" x1="1901.2" y1="518.5" x2="1911.2" y2="510.0"/>
+      <line class="ny__needle" x1="1901.0" y1="515.0" x2="1892.9" y2="509.0"/>
+      <line class="ny__needle" x1="1901.0" y1="515.0" x2="1908.8" y2="508.5"/>
+      <line class="ny__needle" x1="1900.9" y1="511.5" x2="1892.7" y2="505.5"/>
+      <line class="ny__needle" x1="1900.9" y1="511.5" x2="1911.6" y2="502.5"/>
+      <line class="ny__needle" x1="1900.8" y1="508.1" x2="1891.5" y2="501.2"/>
+      <line class="ny__needle" x1="1900.8" y1="508.1" x2="1908.1" y2="501.8"/>
+      <line class="ny__twig" x1="1901.3" y1="522.0" x2="1896.7" y2="533.8"/>
+      <line class="ny__needle" x1="1900.1" y1="524.9" x2="1906.7" y2="536.3"/>
+      <line class="ny__needle" x1="1900.1" y1="524.9" x2="1889.1" y2="528.3"/>
+      <line class="ny__needle" x1="1899.0" y1="527.9" x2="1904.5" y2="537.4"/>
+      <line class="ny__needle" x1="1899.0" y1="527.9" x2="1887.2" y2="531.5"/>
+      <line class="ny__needle" x1="1897.8" y1="530.8" x2="1904.1" y2="541.6"/>
+      <line class="ny__needle" x1="1897.8" y1="530.8" x2="1886.6" y2="534.2"/>
+      <line class="ny__needle" x1="1896.7" y1="533.8" x2="1903.4" y2="545.4"/>
+      <line class="ny__needle" x1="1896.7" y1="533.8" x2="1887.6" y2="536.5"/>
+      <line class="ny__twig" x1="1903.5" y1="567.0" x2="1905.2" y2="554.7"/>
+      <line class="ny__needle" x1="1903.9" y1="563.9" x2="1894.8" y2="554.4"/>
+      <line class="ny__needle" x1="1903.9" y1="563.9" x2="1915.2" y2="557.2"/>
+      <line class="ny__needle" x1="1904.3" y1="560.8" x2="1896.2" y2="552.3"/>
+      <line class="ny__needle" x1="1904.3" y1="560.8" x2="1915.4" y2="554.3"/>
+      <line class="ny__needle" x1="1904.7" y1="557.7" x2="1895.8" y2="548.4"/>
+      <line class="ny__needle" x1="1904.7" y1="557.7" x2="1913.5" y2="552.6"/>
+      <line class="ny__needle" x1="1905.2" y1="554.7" x2="1897.4" y2="546.5"/>
+      <line class="ny__needle" x1="1905.2" y1="554.7" x2="1917.2" y2="547.6"/>
+      <line class="ny__twig" x1="1903.5" y1="567.0" x2="1900.5" y2="581.8"/>
+      <line class="ny__needle" x1="1902.7" y1="570.7" x2="1910.2" y2="579.6"/>
+      <line class="ny__needle" x1="1902.7" y1="570.7" x2="1892.1" y2="576.1"/>
+      <line class="ny__needle" x1="1902.0" y1="574.4" x2="1911.0" y2="585.1"/>
+      <line class="ny__needle" x1="1902.0" y1="574.4" x2="1892.9" y2="579.0"/>
+      <line class="ny__needle" x1="1901.2" y1="578.1" x2="1909.2" y2="587.6"/>
+      <line class="ny__needle" x1="1901.2" y1="578.1" x2="1893.0" y2="582.3"/>
+      <line class="ny__needle" x1="1900.5" y1="581.8" x2="1908.7" y2="591.6"/>
+      <line class="ny__needle" x1="1900.5" y1="581.8" x2="1890.7" y2="586.7"/>
+      <line class="ny__twig" x1="1907.6" y1="612.0" x2="1914.4" y2="597.9"/>
+      <line class="ny__needle" x1="1909.3" y1="608.5" x2="1904.7" y2="599.0"/>
+      <line class="ny__needle" x1="1909.3" y1="608.5" x2="1918.2" y2="606.5"/>
+      <line class="ny__needle" x1="1911.0" y1="605.0" x2="1905.0" y2="592.5"/>
+      <line class="ny__needle" x1="1911.0" y1="605.0" x2="1921.3" y2="602.7"/>
+      <line class="ny__needle" x1="1912.7" y1="601.5" x2="1907.6" y2="590.8"/>
+      <line class="ny__needle" x1="1912.7" y1="601.5" x2="1923.4" y2="599.1"/>
+      <line class="ny__needle" x1="1914.4" y1="597.9" x2="1909.6" y2="587.9"/>
+      <line class="ny__needle" x1="1914.4" y1="597.9" x2="1926.8" y2="595.2"/>
+      <line class="ny__twig" x1="1907.6" y1="612.0" x2="1911.6" y2="623.8"/>
+      <line class="ny__needle" x1="1908.6" y1="615.0" x2="1919.6" y2="618.9"/>
+      <line class="ny__needle" x1="1908.6" y1="615.0" x2="1901.1" y2="626.7"/>
+      <line class="ny__needle" x1="1909.6" y1="617.9" x2="1919.4" y2="621.4"/>
+      <line class="ny__needle" x1="1909.6" y1="617.9" x2="1902.7" y2="628.6"/>
+      <line class="ny__needle" x1="1910.6" y1="620.9" x2="1923.5" y2="625.5"/>
+      <line class="ny__needle" x1="1910.6" y1="620.9" x2="1905.3" y2="629.1"/>
+      <line class="ny__needle" x1="1911.6" y1="623.8" x2="1920.8" y2="627.1"/>
+      <line class="ny__needle" x1="1911.6" y1="623.8" x2="1905.1" y2="633.9"/>
+      <line class="ny__twig" x1="1913.0" y1="657.0" x2="1912.2" y2="641.8"/>
+      <line class="ny__needle" x1="1912.8" y1="653.2" x2="1904.5" y2="647.3"/>
+      <line class="ny__needle" x1="1912.8" y1="653.2" x2="1923.2" y2="644.0"/>
+      <line class="ny__needle" x1="1912.6" y1="649.4" x2="1904.1" y2="643.3"/>
+      <line class="ny__needle" x1="1912.6" y1="649.4" x2="1919.8" y2="643.1"/>
+      <line class="ny__needle" x1="1912.4" y1="645.6" x2="1903.2" y2="639.1"/>
+      <line class="ny__needle" x1="1912.4" y1="645.6" x2="1922.5" y2="636.8"/>
+      <line class="ny__needle" x1="1912.2" y1="641.8" x2="1904.0" y2="636.0"/>
+      <line class="ny__needle" x1="1912.2" y1="641.8" x2="1921.2" y2="633.9"/>
+      <line class="ny__twig" x1="1913.0" y1="657.0" x2="1914.1" y2="673.4"/>
+      <line class="ny__needle" x1="1913.3" y1="661.1" x2="1921.8" y2="667.0"/>
+      <line class="ny__needle" x1="1913.3" y1="661.1" x2="1906.6" y2="667.2"/>
+      <line class="ny__needle" x1="1913.6" y1="665.2" x2="1922.1" y2="671.1"/>
+      <line class="ny__needle" x1="1913.6" y1="665.2" x2="1904.9" y2="673.1"/>
+      <line class="ny__needle" x1="1913.8" y1="669.3" x2="1921.3" y2="674.4"/>
+      <line class="ny__needle" x1="1913.8" y1="669.3" x2="1906.1" y2="676.4"/>
+      <line class="ny__needle" x1="1914.1" y1="673.4" x2="1923.9" y2="680.2"/>
+      <line class="ny__needle" x1="1914.1" y1="673.4" x2="1906.4" y2="680.5"/>
+      <line class="ny__twig" x1="1918.2" y1="702.0" x2="1913.1" y2="688.5"/>
+      <line class="ny__needle" x1="1916.9" y1="698.6" x2="1905.4" y2="694.9"/>
+      <line class="ny__needle" x1="1916.9" y1="698.6" x2="1921.9" y2="690.4"/>
+      <line class="ny__needle" x1="1915.6" y1="695.2" x2="1906.9" y2="692.4"/>
+      <line class="ny__needle" x1="1915.6" y1="695.2" x2="1921.7" y2="685.1"/>
+      <line class="ny__needle" x1="1914.4" y1="691.9" x2="1902.9" y2="688.2"/>
+      <line class="ny__needle" x1="1914.4" y1="691.9" x2="1919.0" y2="684.1"/>
+      <line class="ny__needle" x1="1913.1" y1="688.5" x2="1900.6" y2="684.5"/>
+      <line class="ny__needle" x1="1913.1" y1="688.5" x2="1919.8" y2="677.3"/>
+      <line class="ny__twig" x1="1918.2" y1="702.0" x2="1919.3" y2="716.6"/>
+      <line class="ny__needle" x1="1918.5" y1="705.7" x2="1929.8" y2="713.3"/>
+      <line class="ny__needle" x1="1918.5" y1="705.7" x2="1908.8" y2="714.5"/>
+      <line class="ny__needle" x1="1918.7" y1="709.3" x2="1926.4" y2="714.5"/>
+      <line class="ny__needle" x1="1918.7" y1="709.3" x2="1911.2" y2="716.3"/>
+      <line class="ny__needle" x1="1919.0" y1="713.0" x2="1927.9" y2="719.0"/>
+      <line class="ny__needle" x1="1919.0" y1="713.0" x2="1911.9" y2="719.6"/>
+      <line class="ny__needle" x1="1919.3" y1="716.6" x2="1930.1" y2="724.0"/>
+      <line class="ny__needle" x1="1919.3" y1="716.6" x2="1912.5" y2="722.9"/>
+      <line class="ny__twig" x1="1921.4" y1="747.0" x2="1915.3" y2="733.3"/>
+      <line class="ny__needle" x1="1919.9" y1="743.6" x2="1907.3" y2="740.3"/>
+      <line class="ny__needle" x1="1919.9" y1="743.6" x2="1924.5" y2="734.7"/>
+      <line class="ny__needle" x1="1918.4" y1="740.1" x2="1909.1" y2="737.7"/>
+      <line class="ny__needle" x1="1918.4" y1="740.1" x2="1924.7" y2="728.1"/>
+      <line class="ny__needle" x1="1916.9" y1="736.7" x2="1907.4" y2="734.3"/>
+      <line class="ny__needle" x1="1916.9" y1="736.7" x2="1922.2" y2="726.5"/>
+      <line class="ny__needle" x1="1915.3" y1="733.3" x2="1902.4" y2="729.9"/>
+      <line class="ny__needle" x1="1915.3" y1="733.3" x2="1920.9" y2="722.6"/>
+      <line class="ny__twig" x1="1921.4" y1="747.0" x2="1923.4" y2="761.4"/>
+      <line class="ny__needle" x1="1921.9" y1="750.6" x2="1933.7" y2="757.6"/>
+      <line class="ny__needle" x1="1921.9" y1="750.6" x2="1913.5" y2="759.4"/>
+      <line class="ny__needle" x1="1922.4" y1="754.2" x2="1933.5" y2="760.7"/>
+      <line class="ny__needle" x1="1922.4" y1="754.2" x2="1913.7" y2="763.3"/>
+      <line class="ny__needle" x1="1922.9" y1="757.8" x2="1931.2" y2="762.7"/>
+      <line class="ny__needle" x1="1922.9" y1="757.8" x2="1913.9" y2="767.2"/>
+      <line class="ny__needle" x1="1923.4" y1="761.4" x2="1932.3" y2="766.6"/>
+      <line class="ny__needle" x1="1923.4" y1="761.4" x2="1913.9" y2="771.2"/>
+      <line class="ny__twig" x1="1921.5" y1="792.0" x2="1921.7" y2="778.6"/>
+      <line class="ny__needle" x1="1921.6" y1="788.7" x2="1913.8" y2="782.3"/>
+      <line class="ny__needle" x1="1921.6" y1="788.7" x2="1931.6" y2="780.9"/>
+      <line class="ny__needle" x1="1921.6" y1="785.3" x2="1911.9" y2="777.4"/>
+      <line class="ny__needle" x1="1921.6" y1="785.3" x2="1930.7" y2="778.4"/>
+      <line class="ny__needle" x1="1921.7" y1="782.0" x2="1912.4" y2="774.4"/>
+      <line class="ny__needle" x1="1921.7" y1="782.0" x2="1930.2" y2="775.4"/>
+      <line class="ny__needle" x1="1921.7" y1="778.6" x2="1911.3" y2="770.1"/>
+      <line class="ny__needle" x1="1921.7" y1="778.6" x2="1930.9" y2="771.5"/>
+      <line class="ny__twig" x1="1921.5" y1="792.0" x2="1927.2" y2="804.7"/>
+      <line class="ny__needle" x1="1922.9" y1="795.2" x2="1932.4" y2="797.6"/>
+      <line class="ny__needle" x1="1922.9" y1="795.2" x2="1916.6" y2="807.3"/>
+      <line class="ny__needle" x1="1924.4" y1="798.3" x2="1934.7" y2="801.0"/>
+      <line class="ny__needle" x1="1924.4" y1="798.3" x2="1919.7" y2="807.3"/>
+      <line class="ny__needle" x1="1925.8" y1="801.5" x2="1937.7" y2="804.5"/>
+      <line class="ny__needle" x1="1925.8" y1="801.5" x2="1920.3" y2="812.0"/>
+      <line class="ny__needle" x1="1927.2" y1="804.7" x2="1937.2" y2="807.2"/>
+      <line class="ny__needle" x1="1927.2" y1="804.7" x2="1921.8" y2="815.0"/>
+      <line class="ny__twig" x1="1918.0" y1="837.0" x2="1925.0" y2="823.8"/>
+      <line class="ny__needle" x1="1919.7" y1="833.7" x2="1915.9" y2="825.0"/>
+      <line class="ny__needle" x1="1919.7" y1="833.7" x2="1928.9" y2="832.0"/>
+      <line class="ny__needle" x1="1921.5" y1="830.4" x2="1916.4" y2="818.9"/>
+      <line class="ny__needle" x1="1921.5" y1="830.4" x2="1932.4" y2="828.4"/>
+      <line class="ny__needle" x1="1923.2" y1="827.1" x2="1919.5" y2="818.6"/>
+      <line class="ny__needle" x1="1923.2" y1="827.1" x2="1933.4" y2="825.2"/>
+      <line class="ny__needle" x1="1925.0" y1="823.8" x2="1919.7" y2="811.7"/>
+      <line class="ny__needle" x1="1925.0" y1="823.8" x2="1934.5" y2="822.0"/>
+      <line class="ny__twig" x1="1918.0" y1="837.0" x2="1917.2" y2="854.3"/>
+      <line class="ny__needle" x1="1917.8" y1="841.3" x2="1927.4" y2="849.7"/>
+      <line class="ny__needle" x1="1917.8" y1="841.3" x2="1907.1" y2="849.0"/>
+      <line class="ny__needle" x1="1917.6" y1="845.7" x2="1925.8" y2="852.8"/>
+      <line class="ny__needle" x1="1917.6" y1="845.7" x2="1908.3" y2="852.4"/>
+      <line class="ny__needle" x1="1917.4" y1="850.0" x2="1924.4" y2="856.0"/>
+      <line class="ny__needle" x1="1917.4" y1="850.0" x2="1907.4" y2="857.3"/>
+      <line class="ny__needle" x1="1917.2" y1="854.3" x2="1927.6" y2="863.3"/>
+      <line class="ny__needle" x1="1917.2" y1="854.3" x2="1907.9" y2="861.1"/>
+      <line class="ny__twig" x1="1911.5" y1="882.0" x2="1906.5" y2="869.7"/>
+      <line class="ny__needle" x1="1910.2" y1="878.9" x2="1897.5" y2="875.2"/>
+      <line class="ny__needle" x1="1910.2" y1="878.9" x2="1916.0" y2="868.8"/>
+      <line class="ny__needle" x1="1909.0" y1="875.9" x2="1897.9" y2="872.6"/>
+      <line class="ny__needle" x1="1909.0" y1="875.9" x2="1914.3" y2="866.5"/>
+      <line class="ny__needle" x1="1907.7" y1="872.8" x2="1898.7" y2="870.1"/>
+      <line class="ny__needle" x1="1907.7" y1="872.8" x2="1913.6" y2="862.4"/>
+      <line class="ny__needle" x1="1906.5" y1="869.7" x2="1893.8" y2="866.0"/>
+      <line class="ny__needle" x1="1906.5" y1="869.7" x2="1912.6" y2="858.9"/>
+      <line class="ny__twig" x1="1911.5" y1="882.0" x2="1906.7" y2="896.3"/>
+      <line class="ny__needle" x1="1910.3" y1="885.6" x2="1915.6" y2="893.8"/>
+      <line class="ny__needle" x1="1910.3" y1="885.6" x2="1900.1" y2="889.3"/>
+      <line class="ny__needle" x1="1909.1" y1="889.1" x2="1915.5" y2="899.0"/>
+      <line class="ny__needle" x1="1909.1" y1="889.1" x2="1898.3" y2="893.1"/>
+      <line class="ny__needle" x1="1907.9" y1="892.7" x2="1915.5" y2="904.4"/>
+      <line class="ny__needle" x1="1907.9" y1="892.7" x2="1894.9" y2="897.4"/>
+      <line class="ny__needle" x1="1906.7" y1="896.3" x2="1913.5" y2="906.6"/>
+      <line class="ny__needle" x1="1906.7" y1="896.3" x2="1897.2" y2="899.7"/>
+      <line class="ny__twig" x1="1903.5" y1="927.0" x2="1908.3" y2="912.4"/>
+      <line class="ny__needle" x1="1904.7" y1="923.4" x2="1897.2" y2="912.1"/>
+      <line class="ny__needle" x1="1904.7" y1="923.4" x2="1915.8" y2="919.2"/>
+      <line class="ny__needle" x1="1905.9" y1="919.7" x2="1900.8" y2="912.0"/>
+      <line class="ny__needle" x1="1905.9" y1="919.7" x2="1917.2" y2="915.5"/>
+      <line class="ny__needle" x1="1907.1" y1="916.1" x2="1901.7" y2="907.9"/>
+      <line class="ny__needle" x1="1907.1" y1="916.1" x2="1916.9" y2="912.4"/>
+      <line class="ny__needle" x1="1908.3" y1="912.4" x2="1901.4" y2="902.1"/>
+      <line class="ny__needle" x1="1908.3" y1="912.4" x2="1920.2" y2="907.9"/>
+      <line class="ny__twig" x1="1903.5" y1="927.0" x2="1906.4" y2="940.8"/>
+      <line class="ny__needle" x1="1904.2" y1="930.5" x2="1914.5" y2="935.6"/>
+      <line class="ny__needle" x1="1904.2" y1="930.5" x2="1896.8" y2="939.4"/>
+      <line class="ny__needle" x1="1905.0" y1="933.9" x2="1915.8" y2="939.4"/>
+      <line class="ny__needle" x1="1905.0" y1="933.9" x2="1898.5" y2="941.7"/>
+      <line class="ny__needle" x1="1905.7" y1="937.4" x2="1916.4" y2="942.8"/>
+      <line class="ny__needle" x1="1905.7" y1="937.4" x2="1897.0" y2="947.7"/>
+      <line class="ny__needle" x1="1906.4" y1="940.8" x2="1915.0" y2="945.2"/>
+      <line class="ny__needle" x1="1906.4" y1="940.8" x2="1898.6" y2="950.2"/>
+      <line class="ny__twig" x1="1896.0" y1="972.0" x2="1903.5" y2="956.1"/>
+      <line class="ny__needle" x1="1897.9" y1="968.0" x2="1892.4" y2="957.0"/>
+      <line class="ny__needle" x1="1897.9" y1="968.0" x2="1910.8" y2="965.0"/>
+      <line class="ny__needle" x1="1899.8" y1="964.0" x2="1893.7" y2="951.8"/>
+      <line class="ny__needle" x1="1899.8" y1="964.0" x2="1912.9" y2="961.0"/>
+      <line class="ny__needle" x1="1901.6" y1="960.1" x2="1895.5" y2="947.7"/>
+      <line class="ny__needle" x1="1901.6" y1="960.1" x2="1913.4" y2="957.3"/>
+      <line class="ny__needle" x1="1903.5" y1="956.1" x2="1898.7" y2="946.5"/>
+      <line class="ny__needle" x1="1903.5" y1="956.1" x2="1914.8" y2="953.4"/>
+      <line class="ny__twig" x1="1896.0" y1="972.0" x2="1903.8" y2="986.6"/>
+      <line class="ny__needle" x1="1898.0" y1="975.6" x2="1910.1" y2="977.9"/>
+      <line class="ny__needle" x1="1898.0" y1="975.6" x2="1893.5" y2="985.8"/>
+      <line class="ny__needle" x1="1899.9" y1="979.3" x2="1909.1" y2="981.0"/>
+      <line class="ny__needle" x1="1899.9" y1="979.3" x2="1896.3" y2="987.6"/>
+      <line class="ny__needle" x1="1901.8" y1="982.9" x2="1910.7" y2="984.6"/>
+      <line class="ny__needle" x1="1901.8" y1="982.9" x2="1898.0" y2="991.8"/>
+      <line class="ny__needle" x1="1903.8" y1="986.6" x2="1914.7" y2="988.6"/>
+      <line class="ny__needle" x1="1903.8" y1="986.6" x2="1900.0" y2="995.4"/>
+      <line class="ny__twig" x1="1890.5" y1="1017.0" x2="1891.2" y2="1004.0"/>
+      <line class="ny__needle" x1="1890.7" y1="1013.7" x2="1881.9" y2="1006.0"/>
+      <line class="ny__needle" x1="1890.7" y1="1013.7" x2="1900.6" y2="1006.7"/>
+      <line class="ny__needle" x1="1890.9" y1="1010.5" x2="1880.7" y2="1001.5"/>
+      <line class="ny__needle" x1="1890.9" y1="1010.5" x2="1902.2" y2="1002.4"/>
+      <line class="ny__needle" x1="1891.0" y1="1007.2" x2="1880.8" y2="998.2"/>
+      <line class="ny__needle" x1="1891.0" y1="1007.2" x2="1900.0" y2="1000.9"/>
+      <line class="ny__needle" x1="1891.2" y1="1004.0" x2="1880.9" y2="994.9"/>
+      <line class="ny__needle" x1="1891.2" y1="1004.0" x2="1901.8" y2="996.4"/>
+      <line class="ny__twig" x1="1890.5" y1="1017.0" x2="1892.6" y2="1029.0"/>
+      <line class="ny__needle" x1="1891.1" y1="1020.0" x2="1903.3" y2="1026.6"/>
+      <line class="ny__needle" x1="1891.1" y1="1020.0" x2="1884.4" y2="1027.5"/>
+      <line class="ny__needle" x1="1891.6" y1="1023.0" x2="1903.0" y2="1029.2"/>
+      <line class="ny__needle" x1="1891.6" y1="1023.0" x2="1884.4" y2="1031.1"/>
+      <line class="ny__needle" x1="1892.1" y1="1026.0" x2="1904.2" y2="1032.6"/>
+      <line class="ny__needle" x1="1892.1" y1="1026.0" x2="1884.1" y2="1035.0"/>
+      <line class="ny__needle" x1="1892.6" y1="1029.0" x2="1903.7" y2="1035.0"/>
+      <line class="ny__needle" x1="1892.6" y1="1029.0" x2="1886.4" y2="1036.0"/>
+      <line class="ny__twig" x1="1887.8" y1="1062.0" x2="1887.8" y2="1044.9"/>
+      <line class="ny__needle" x1="1887.8" y1="1057.7" x2="1878.1" y2="1050.1"/>
+      <line class="ny__needle" x1="1887.8" y1="1057.7" x2="1896.4" y2="1050.9"/>
+      <line class="ny__needle" x1="1887.8" y1="1053.5" x2="1878.1" y2="1045.8"/>
+      <line class="ny__needle" x1="1887.8" y1="1053.5" x2="1898.4" y2="1045.0"/>
+      <line class="ny__needle" x1="1887.8" y1="1049.2" x2="1878.1" y2="1041.5"/>
+      <line class="ny__needle" x1="1887.8" y1="1049.2" x2="1897.8" y2="1041.2"/>
+      <line class="ny__needle" x1="1887.8" y1="1044.9" x2="1880.3" y2="1039.1"/>
+      <line class="ny__needle" x1="1887.8" y1="1044.9" x2="1896.0" y2="1038.4"/>
+      <line class="ny__twig" x1="1887.8" y1="1062.0" x2="1891.3" y2="1077.9"/>
+      <line class="ny__needle" x1="1888.7" y1="1066.0" x2="1900.2" y2="1071.6"/>
+      <line class="ny__needle" x1="1888.7" y1="1066.0" x2="1880.6" y2="1075.8"/>
+      <line class="ny__needle" x1="1889.6" y1="1069.9" x2="1901.8" y2="1076.0"/>
+      <line class="ny__needle" x1="1889.6" y1="1069.9" x2="1882.0" y2="1079.1"/>
+      <line class="ny__needle" x1="1890.4" y1="1073.9" x2="1898.7" y2="1078.0"/>
+      <line class="ny__needle" x1="1890.4" y1="1073.9" x2="1883.2" y2="1082.6"/>
+      <line class="ny__needle" x1="1891.3" y1="1077.9" x2="1902.0" y2="1083.2"/>
+      <line class="ny__needle" x1="1891.3" y1="1077.9" x2="1885.2" y2="1085.2"/>
+      <line class="ny__bhang" x1="1880.2" y1="75.6" x2="1899.6" y2="78.2"/>
+      <circle class="ny__bauble" cx="1899.6" cy="78.2" r="4.6" fill="#E0B23C"/>
+      <circle class="ny__shine" cx="1897.6" cy="76.2" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="1881.2" y1="194.4" x2="1896.0" y2="202.0"/>
+      <circle class="ny__bauble" cx="1896.0" cy="202.0" r="4.6" fill="#7A1F7A"/>
+      <circle class="ny__shine" cx="1894.0" cy="200.0" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="1897.7" y1="334.8" x2="1911.2" y2="345.4"/>
+      <circle class="ny__bauble" cx="1911.2" cy="345.4" r="4.6" fill="#2FA8FF"/>
+      <circle class="ny__shine" cx="1909.2" cy="343.4" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="1900.8" y1="475.2" x2="1916.5" y2="481.4"/>
+      <circle class="ny__bauble" cx="1916.5" cy="481.4" r="4.6" fill="#FF3FA4"/>
+      <circle class="ny__shine" cx="1914.5" cy="479.4" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="1908.0" y1="615.6" x2="1927.1" y2="611.8"/>
+      <circle class="ny__bauble" cx="1927.1" cy="611.8" r="4.6" fill="#C91E18"/>
+      <circle class="ny__shine" cx="1925.1" cy="609.8" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="1921.4" y1="745.2" x2="1938.9" y2="739.3"/>
+      <circle class="ny__bauble" cx="1938.9" cy="739.3" r="4.6" fill="#7A1F7A"/>
+      <circle class="ny__shine" cx="1936.9" cy="737.3" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="1914.3" y1="864.0" x2="1929.2" y2="875.9"/>
+      <circle class="ny__bauble" cx="1929.2" cy="875.9" r="4.6" fill="#2FA8FF"/>
+      <circle class="ny__shine" cx="1927.2" cy="873.9" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="1896.0" y1="972.0" x2="1912.4" y2="972.6"/>
+      <circle class="ny__bauble" cx="1912.4" cy="972.6" r="4.6" fill="#FF3FA4"/>
+      <circle class="ny__shine" cx="1910.4" cy="970.6" r="1.8" fill="#fff" opacity=".7"/>
+      <line class="ny__bhang" x1="1888.4" y1="1047.6" x2="1902.1" y2="1053.6"/>
+      <circle class="ny__bauble" cx="1902.1" cy="1053.6" r="4.6" fill="#FF3FA4"/>
+      <circle class="ny__shine" cx="1900.1" cy="1051.6" r="1.8" fill="#fff" opacity=".7"/>
+    </svg>
+    
+    <svg class="ny__garland" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+      <polyline class="ny__wire" points="0.0,16.0 73.8,18.3 147.7,22.0 221.5,21.0 295.4,16.9 369.2,12.7 443.1,9.8 516.9,11.5 590.8,13.3 664.6,17.9 738.5,20.6 812.3,21.3 886.2,20.3 960.0,16.0 1033.8,11.2 1107.7,7.8 1181.5,10.9 1255.4,14.7 1329.2,18.5 1403.1,22.8 1476.9,22.4 1550.8,19.2 1624.6,15.0 1698.5,11.8 1772.3,11.7 1846.2,13.9 1920.0,16.0"/>
+      <line class="ny__hang" x1="73.8" y1="18.3" x2="73.8" y2="37.7"/>
+      <g transform="rotate(3.6 73.8 37.7)"><ellipse class="ny__bulb" cx="73.8" cy="37.7" rx="6.1" ry="7.1" fill="#E8352B"/><rect x="72.1" y="26.6" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <polygon class="ny__spark" points="90.7,31.9 84.8,33.9 82.8,39.8 80.8,33.9 75.0,31.9 80.8,29.9 82.8,24.1 84.8,29.9" fill="#B45CFF" opacity=".95"/>
+      <line class="ny__hang" x1="73.8" y1="18.3" x2="73.8" y2="37.9"/>
+      <g transform="rotate(26.7 73.8 37.9)"><ellipse class="ny__bulb" cx="73.8" cy="37.9" rx="6.1" ry="6.8" fill="#2FA8FF"/><rect x="72.1" y="27.0" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="73.8" y1="18.3" x2="73.8" y2="28.2"/>
+      <g transform="rotate(-15.3 73.8 28.2)"><ellipse class="ny__bulb" cx="73.8" cy="28.2" rx="5.7" ry="7.0" fill="#3FD13F"/><rect x="72.1" y="17.3" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="147.7" y1="22.0" x2="147.7" y2="30.9"/>
+      <g transform="rotate(22.8 147.7 30.9)"><ellipse class="ny__bulb" cx="147.7" cy="30.9" rx="5.7" ry="7.7" fill="#B45CFF"/><rect x="146.0" y="19.2" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="147.7" y1="22.0" x2="147.7" y2="36.4"/>
+      <g transform="rotate(-13.1 147.7 36.4)"><ellipse class="ny__bulb" cx="147.7" cy="36.4" rx="6.5" ry="7.2" fill="#FFD21E"/><rect x="146.0" y="25.2" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="221.5" y1="21.0" x2="221.5" y2="37.8"/>
+      <g transform="rotate(19.0 221.5 37.8)"><ellipse class="ny__bulb" cx="221.5" cy="37.8" rx="6.7" ry="7.5" fill="#FF8A1E"/><rect x="219.8" y="26.3" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <polygon class="ny__spark" points="218.5,33.4 211.4,35.9 209.0,42.9 206.6,35.9 199.5,33.4 206.6,31.0 209.0,24.0 211.4,31.0" fill="#E8352B" opacity=".95"/>
+      <line class="ny__hang" x1="295.4" y1="16.9" x2="295.4" y2="26.6"/>
+      <g transform="rotate(15.2 295.4 26.6)"><ellipse class="ny__bulb" cx="295.4" cy="26.6" rx="5.8" ry="7.2" fill="#FF3FA4"/><rect x="293.7" y="15.4" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="295.4" y1="16.9" x2="295.4" y2="34.6"/>
+      <g transform="rotate(-3.8 295.4 34.6)"><ellipse class="ny__bulb" cx="295.4" cy="34.6" rx="6.8" ry="7.9" fill="#22E0D6"/><rect x="293.7" y="22.7" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="369.2" y1="12.7" x2="369.2" y2="32.1"/>
+      <g transform="rotate(20.8 369.2 32.1)"><ellipse class="ny__bulb" cx="369.2" cy="32.1" rx="6.0" ry="8.1" fill="#E8352B"/><rect x="367.5" y="19.9" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <polygon class="ny__spark" points="383.7,41.3 376.9,43.6 374.6,50.4 372.3,43.6 365.5,41.3 372.3,39.0 374.6,32.2 376.9,39.0" fill="#B45CFF" opacity=".95"/>
+      <line class="ny__hang" x1="369.2" y1="12.7" x2="369.2" y2="23.8"/>
+      <g transform="rotate(-28.5 369.2 23.8)"><ellipse class="ny__bulb" cx="369.2" cy="23.8" rx="6.2" ry="7.0" fill="#2FA8FF"/><rect x="367.5" y="12.8" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="443.1" y1="9.8" x2="443.1" y2="18.7"/>
+      <g transform="rotate(-25.9 443.1 18.7)"><ellipse class="ny__bulb" cx="443.1" cy="18.7" rx="6.4" ry="7.0" fill="#3FD13F"/><rect x="441.4" y="7.8" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="516.9" y1="11.5" x2="516.9" y2="28.9"/>
+      <g transform="rotate(-6.6 516.9 28.9)"><ellipse class="ny__bulb" cx="516.9" cy="28.9" rx="6.9" ry="7.8" fill="#B45CFF"/><rect x="515.2" y="17.1" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="590.8" y1="13.3" x2="590.8" y2="33.1"/>
+      <g transform="rotate(13.8 590.8 33.1)"><ellipse class="ny__bulb" cx="590.8" cy="33.1" rx="6.8" ry="6.9" fill="#FFD21E"/><rect x="589.1" y="22.2" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="590.8" y1="13.3" x2="590.8" y2="24.1"/>
+      <g transform="rotate(23.3 590.8 24.1)"><ellipse class="ny__bulb" cx="590.8" cy="24.1" rx="6.3" ry="7.9" fill="#FF8A1E"/><rect x="589.1" y="12.2" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <polygon class="ny__spark" points="597.9,17.8 589.5,20.7 586.6,29.0 583.8,20.7 575.4,17.8 583.8,15.0 586.6,6.6 589.5,15.0" fill="#E8352B" opacity=".95"/>
+      <line class="ny__hang" x1="590.8" y1="13.3" x2="590.8" y2="21.1"/>
+      <g transform="rotate(-24.1 590.8 21.1)"><ellipse class="ny__bulb" cx="590.8" cy="21.1" rx="6.7" ry="7.5" fill="#FF3FA4"/><rect x="589.1" y="9.6" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="738.5" y1="20.6" x2="738.5" y2="29.6"/>
+      <g transform="rotate(-16.4 738.5 29.6)"><ellipse class="ny__bulb" cx="738.5" cy="29.6" rx="6.8" ry="8.2" fill="#22E0D6"/><rect x="736.8" y="17.5" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="738.5" y1="20.6" x2="738.5" y2="32.8"/>
+      <g transform="rotate(24.3 738.5 32.8)"><ellipse class="ny__bulb" cx="738.5" cy="32.8" rx="6.6" ry="7.5" fill="#E8352B"/><rect x="736.8" y="21.4" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="812.3" y1="21.3" x2="812.3" y2="39.2"/>
+      <g transform="rotate(0.2 812.3 39.2)"><ellipse class="ny__bulb" cx="812.3" cy="39.2" rx="6.7" ry="7.3" fill="#2FA8FF"/><rect x="810.6" y="27.9" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="812.3" y1="21.3" x2="812.3" y2="35.5"/>
+      <g transform="rotate(-13.8 812.3 35.5)"><ellipse class="ny__bulb" cx="812.3" cy="35.5" rx="5.8" ry="8.3" fill="#3FD13F"/><rect x="810.6" y="23.3" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="886.2" y1="20.3" x2="886.2" y2="31.4"/>
+      <g transform="rotate(-13.3 886.2 31.4)"><ellipse class="ny__bulb" cx="886.2" cy="31.4" rx="6.6" ry="7.0" fill="#B45CFF"/><rect x="884.5" y="20.4" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <polygon class="ny__spark" points="892.7,30.0 884.3,32.9 881.4,41.4 878.5,32.9 870.0,30.0 878.5,27.1 881.4,18.6 884.3,27.1" fill="#FF3FA4" opacity=".95"/>
+      <line class="ny__hang" x1="886.2" y1="20.3" x2="886.2" y2="36.2"/>
+      <g transform="rotate(-6.3 886.2 36.2)"><ellipse class="ny__bulb" cx="886.2" cy="36.2" rx="6.2" ry="8.2" fill="#FFD21E"/><rect x="884.5" y="24.0" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="960.0" y1="16.0" x2="960.0" y2="30.4"/>
+      <g transform="rotate(18.6 960.0 30.4)"><ellipse class="ny__bulb" cx="960.0" cy="30.4" rx="6.0" ry="7.3" fill="#FF8A1E"/><rect x="958.3" y="19.1" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1033.8" y1="11.2" x2="1033.8" y2="29.2"/>
+      <g transform="rotate(-3.9 1033.8 29.2)"><ellipse class="ny__bulb" cx="1033.8" cy="29.2" rx="6.1" ry="7.2" fill="#FF3FA4"/><rect x="1032.1" y="18.1" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1107.7" y1="7.8" x2="1107.7" y2="15.9"/>
+      <g transform="rotate(17.1 1107.7 15.9)"><ellipse class="ny__bulb" cx="1107.7" cy="15.9" rx="5.9" ry="8.1" fill="#22E0D6"/><rect x="1106.0" y="3.8" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1107.7" y1="7.8" x2="1107.7" y2="16.6"/>
+      <g transform="rotate(-22.2 1107.7 16.6)"><ellipse class="ny__bulb" cx="1107.7" cy="16.6" rx="5.9" ry="7.8" fill="#E8352B"/><rect x="1106.0" y="4.8" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1181.5" y1="10.9" x2="1181.5" y2="25.4"/>
+      <g transform="rotate(-8.5 1181.5 25.4)"><ellipse class="ny__bulb" cx="1181.5" cy="25.4" rx="6.7" ry="7.9" fill="#2FA8FF"/><rect x="1179.8" y="13.5" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <polygon class="ny__spark" points="1198.4,13.4 1190.5,16.0 1187.9,23.9 1185.2,16.0 1177.4,13.4 1185.2,10.7 1187.9,2.9 1190.5,10.7" fill="#FFD21E" opacity=".95"/>
+      <line class="ny__hang" x1="1181.5" y1="10.9" x2="1181.5" y2="28.4"/>
+      <g transform="rotate(-25.2 1181.5 28.4)"><ellipse class="ny__bulb" cx="1181.5" cy="28.4" rx="6.3" ry="6.8" fill="#3FD13F"/><rect x="1179.8" y="17.6" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1255.4" y1="14.7" x2="1255.4" y2="21.9"/>
+      <g transform="rotate(-3.9 1255.4 21.9)"><ellipse class="ny__bulb" cx="1255.4" cy="21.9" rx="6.8" ry="8.0" fill="#B45CFF"/><rect x="1253.7" y="9.9" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1255.4" y1="14.7" x2="1255.4" y2="27.5"/>
+      <g transform="rotate(-7.9 1255.4 27.5)"><ellipse class="ny__bulb" cx="1255.4" cy="27.5" rx="6.9" ry="8.1" fill="#FFD21E"/><rect x="1253.7" y="15.4" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1329.2" y1="18.5" x2="1329.2" y2="34.9"/>
+      <g transform="rotate(0.3 1329.2 34.9)"><ellipse class="ny__bulb" cx="1329.2" cy="34.9" rx="6.1" ry="8.1" fill="#FF8A1E"/><rect x="1327.5" y="22.8" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1403.1" y1="22.8" x2="1403.1" y2="42.0"/>
+      <g transform="rotate(-1.2 1403.1 42.0)"><ellipse class="ny__bulb" cx="1403.1" cy="42.0" rx="6.9" ry="7.4" fill="#FF3FA4"/><rect x="1401.4" y="30.6" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1403.1" y1="22.8" x2="1403.1" y2="36.8"/>
+      <g transform="rotate(25.8 1403.1 36.8)"><ellipse class="ny__bulb" cx="1403.1" cy="36.8" rx="6.4" ry="7.4" fill="#22E0D6"/><rect x="1401.4" y="25.4" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1476.9" y1="22.4" x2="1476.9" y2="30.5"/>
+      <g transform="rotate(-13.6 1476.9 30.5)"><ellipse class="ny__bulb" cx="1476.9" cy="30.5" rx="6.3" ry="7.0" fill="#E8352B"/><rect x="1475.2" y="19.5" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1550.8" y1="19.2" x2="1550.8" y2="26.3"/>
+      <g transform="rotate(19.9 1550.8 26.3)"><ellipse class="ny__bulb" cx="1550.8" cy="26.3" rx="6.1" ry="7.6" fill="#2FA8FF"/><rect x="1549.1" y="14.7" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1550.8" y1="19.2" x2="1550.8" y2="30.1"/>
+      <g transform="rotate(-28.5 1550.8 30.1)"><ellipse class="ny__bulb" cx="1550.8" cy="30.1" rx="6.6" ry="7.3" fill="#3FD13F"/><rect x="1549.1" y="18.8" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1624.6" y1="15.0" x2="1624.6" y2="22.8"/>
+      <g transform="rotate(-23.5 1624.6 22.8)"><ellipse class="ny__bulb" cx="1624.6" cy="22.8" rx="6.9" ry="6.9" fill="#B45CFF"/><rect x="1622.9" y="11.9" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1698.5" y1="11.8" x2="1698.5" y2="26.7"/>
+      <g transform="rotate(9.0 1698.5 26.7)"><ellipse class="ny__bulb" cx="1698.5" cy="26.7" rx="6.1" ry="7.5" fill="#FFD21E"/><rect x="1696.8" y="15.2" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1772.3" y1="11.7" x2="1772.3" y2="22.4"/>
+      <g transform="rotate(-8.1 1772.3 22.4)"><ellipse class="ny__bulb" cx="1772.3" cy="22.4" rx="6.9" ry="8.2" fill="#FF8A1E"/><rect x="1770.6" y="10.2" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1772.3" y1="11.7" x2="1772.3" y2="21.1"/>
+      <g transform="rotate(7.7 1772.3 21.1)"><ellipse class="ny__bulb" cx="1772.3" cy="21.1" rx="6.8" ry="6.9" fill="#FF3FA4"/><rect x="1770.6" y="10.2" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1772.3" y1="11.7" x2="1772.3" y2="23.4"/>
+      <g transform="rotate(12.8 1772.3 23.4)"><ellipse class="ny__bulb" cx="1772.3" cy="23.4" rx="6.8" ry="7.4" fill="#22E0D6"/><rect x="1770.6" y="12.0" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1846.2" y1="13.9" x2="1846.2" y2="33.9"/>
+      <g transform="rotate(-17.2 1846.2 33.9)"><ellipse class="ny__bulb" cx="1846.2" cy="33.9" rx="6.3" ry="7.6" fill="#E8352B"/><rect x="1844.5" y="22.3" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <polygon class="ny__spark" points="1848.2,27.6 1842.9,29.3 1841.2,34.6 1839.4,29.3 1834.2,27.6 1839.4,25.8 1841.2,20.6 1842.9,25.8" fill="#B45CFF" opacity=".95"/>
+      <polyline class="ny__wire" points="0.0,1066.0 73.8,1064.0 147.7,1062.3 221.5,1062.7 295.4,1065.0 369.2,1068.7 443.1,1069.3 516.9,1070.7 590.8,1068.7 664.6,1064.6 738.5,1060.1 812.3,1061.3 886.2,1062.4 960.0,1066.0 1033.8,1070.4 1107.7,1072.6 1181.5,1071.5 1255.4,1067.3 1329.2,1063.2 1403.1,1060.6 1476.9,1060.7 1550.8,1064.5 1624.6,1066.9 1698.5,1068.8 1772.3,1069.0 1846.2,1068.9 1920.0,1066.0"/>
+      <line class="ny__hang" x1="73.8" y1="1064.0" x2="73.8" y2="1051.9"/>
+      <g transform="rotate(21.4 73.8 1051.9)"><ellipse class="ny__bulb" cx="73.8" cy="1051.9" rx="6.5" ry="8.2" fill="#2FA8FF"/><rect x="72.1" y="1039.7" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="73.8" y1="1064.0" x2="73.8" y2="1051.6"/>
+      <g transform="rotate(11.3 73.8 1051.6)"><ellipse class="ny__bulb" cx="73.8" cy="1051.6" rx="6.0" ry="7.6" fill="#3FD13F"/><rect x="72.1" y="1040.0" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="73.8" y1="1064.0" x2="73.8" y2="1054.9"/>
+      <g transform="rotate(-26.0 73.8 1054.9)"><ellipse class="ny__bulb" cx="73.8" cy="1054.9" rx="5.9" ry="8.0" fill="#B45CFF"/><rect x="72.1" y="1043.0" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <polygon class="ny__spark" points="78.0,1064.3 70.5,1066.8 68.0,1074.3 65.4,1066.8 57.9,1064.3 65.4,1061.7 68.0,1054.2 70.5,1061.7" fill="#FF3FA4" opacity=".95"/>
+      <line class="ny__hang" x1="73.8" y1="1064.0" x2="73.8" y2="1050.0"/>
+      <g transform="rotate(-0.1 73.8 1050.0)"><ellipse class="ny__bulb" cx="73.8" cy="1050.0" rx="7.0" ry="8.2" fill="#FFD21E"/><rect x="72.1" y="1037.7" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="221.5" y1="1062.7" x2="221.5" y2="1051.3"/>
+      <g transform="rotate(-3.8 221.5 1051.3)"><ellipse class="ny__bulb" cx="221.5" cy="1051.3" rx="6.1" ry="7.1" fill="#FF8A1E"/><rect x="219.8" y="1040.2" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="221.5" y1="1062.7" x2="221.5" y2="1046.5"/>
+      <g transform="rotate(1.9 221.5 1046.5)"><ellipse class="ny__bulb" cx="221.5" cy="1046.5" rx="6.0" ry="7.8" fill="#FF3FA4"/><rect x="219.8" y="1034.6" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="295.4" y1="1065.0" x2="295.4" y2="1057.5"/>
+      <g transform="rotate(3.8 295.4 1057.5)"><ellipse class="ny__bulb" cx="295.4" cy="1057.5" rx="6.1" ry="7.7" fill="#22E0D6"/><rect x="293.7" y="1045.8" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="369.2" y1="1068.7" x2="369.2" y2="1052.5"/>
+      <g transform="rotate(-4.5 369.2 1052.5)"><ellipse class="ny__bulb" cx="369.2" cy="1052.5" rx="5.7" ry="6.8" fill="#E8352B"/><rect x="367.5" y="1041.7" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="369.2" y1="1068.7" x2="369.2" y2="1050.9"/>
+      <g transform="rotate(-16.5 369.2 1050.9)"><ellipse class="ny__bulb" cx="369.2" cy="1050.9" rx="6.1" ry="7.1" fill="#2FA8FF"/><rect x="367.5" y="1039.8" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="369.2" y1="1068.7" x2="369.2" y2="1056.0"/>
+      <g transform="rotate(-2.1 369.2 1056.0)"><ellipse class="ny__bulb" cx="369.2" cy="1056.0" rx="6.6" ry="7.7" fill="#3FD13F"/><rect x="367.5" y="1044.3" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="443.1" y1="1069.3" x2="443.1" y2="1056.6"/>
+      <g transform="rotate(-1.7 443.1 1056.6)"><ellipse class="ny__bulb" cx="443.1" cy="1056.6" rx="6.1" ry="8.3" fill="#B45CFF"/><rect x="441.4" y="1044.3" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="443.1" y1="1069.3" x2="443.1" y2="1060.7"/>
+      <g transform="rotate(-4.6 443.1 1060.7)"><ellipse class="ny__bulb" cx="443.1" cy="1060.7" rx="6.2" ry="8.2" fill="#FFD21E"/><rect x="441.4" y="1048.5" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="516.9" y1="1070.7" x2="516.9" y2="1056.5"/>
+      <g transform="rotate(27.9 516.9 1056.5)"><ellipse class="ny__bulb" cx="516.9" cy="1056.5" rx="6.3" ry="8.2" fill="#FF8A1E"/><rect x="515.2" y="1044.3" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="590.8" y1="1068.7" x2="590.8" y2="1050.6"/>
+      <g transform="rotate(-18.3 590.8 1050.6)"><ellipse class="ny__bulb" cx="590.8" cy="1050.6" rx="6.9" ry="6.9" fill="#FF3FA4"/><rect x="589.1" y="1039.7" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="664.6" y1="1064.6" x2="664.6" y2="1049.5"/>
+      <g transform="rotate(18.9 664.6 1049.5)"><ellipse class="ny__bulb" cx="664.6" cy="1049.5" rx="6.5" ry="6.9" fill="#22E0D6"/><rect x="662.9" y="1038.6" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="664.6" y1="1064.6" x2="664.6" y2="1045.0"/>
+      <g transform="rotate(-27.7 664.6 1045.0)"><ellipse class="ny__bulb" cx="664.6" cy="1045.0" rx="6.4" ry="7.3" fill="#E8352B"/><rect x="662.9" y="1033.7" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="738.5" y1="1060.1" x2="738.5" y2="1046.7"/>
+      <g transform="rotate(15.2 738.5 1046.7)"><ellipse class="ny__bulb" cx="738.5" cy="1046.7" rx="6.6" ry="6.9" fill="#2FA8FF"/><rect x="736.8" y="1035.8" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="812.3" y1="1061.3" x2="812.3" y2="1045.3"/>
+      <g transform="rotate(25.7 812.3 1045.3)"><ellipse class="ny__bulb" cx="812.3" cy="1045.3" rx="5.7" ry="7.5" fill="#3FD13F"/><rect x="810.6" y="1033.8" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="812.3" y1="1061.3" x2="812.3" y2="1044.4"/>
+      <g transform="rotate(26.8 812.3 1044.4)"><ellipse class="ny__bulb" cx="812.3" cy="1044.4" rx="5.8" ry="7.8" fill="#B45CFF"/><rect x="810.6" y="1032.6" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="886.2" y1="1062.4" x2="886.2" y2="1047.7"/>
+      <g transform="rotate(24.9 886.2 1047.7)"><ellipse class="ny__bulb" cx="886.2" cy="1047.7" rx="6.3" ry="7.0" fill="#FFD21E"/><rect x="884.5" y="1036.7" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="960.0" y1="1066.0" x2="960.0" y2="1052.3"/>
+      <g transform="rotate(-26.1 960.0 1052.3)"><ellipse class="ny__bulb" cx="960.0" cy="1052.3" rx="7.0" ry="7.9" fill="#FF8A1E"/><rect x="958.3" y="1040.4" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="960.0" y1="1066.0" x2="960.0" y2="1049.8"/>
+      <g transform="rotate(-15.5 960.0 1049.8)"><ellipse class="ny__bulb" cx="960.0" cy="1049.8" rx="6.5" ry="6.8" fill="#FF3FA4"/><rect x="958.3" y="1039.0" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1033.8" y1="1070.4" x2="1033.8" y2="1057.1"/>
+      <g transform="rotate(12.1 1033.8 1057.1)"><ellipse class="ny__bulb" cx="1033.8" cy="1057.1" rx="6.4" ry="7.0" fill="#22E0D6"/><rect x="1032.1" y="1046.0" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1107.7" y1="1072.6" x2="1107.7" y2="1056.9"/>
+      <g transform="rotate(15.1 1107.7 1056.9)"><ellipse class="ny__bulb" cx="1107.7" cy="1056.9" rx="6.2" ry="7.8" fill="#E8352B"/><rect x="1106.0" y="1045.0" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1107.7" y1="1072.6" x2="1107.7" y2="1053.2"/>
+      <g transform="rotate(-2.3 1107.7 1053.2)"><ellipse class="ny__bulb" cx="1107.7" cy="1053.2" rx="5.8" ry="7.8" fill="#2FA8FF"/><rect x="1106.0" y="1041.4" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1181.5" y1="1071.5" x2="1181.5" y2="1056.8"/>
+      <g transform="rotate(-24.9 1181.5 1056.8)"><ellipse class="ny__bulb" cx="1181.5" cy="1056.8" rx="5.9" ry="8.3" fill="#3FD13F"/><rect x="1179.8" y="1044.6" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1255.4" y1="1067.3" x2="1255.4" y2="1049.5"/>
+      <g transform="rotate(0.7 1255.4 1049.5)"><ellipse class="ny__bulb" cx="1255.4" cy="1049.5" rx="6.9" ry="7.6" fill="#B45CFF"/><rect x="1253.7" y="1037.9" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1255.4" y1="1067.3" x2="1255.4" y2="1049.2"/>
+      <g transform="rotate(-9.3 1255.4 1049.2)"><ellipse class="ny__bulb" cx="1255.4" cy="1049.2" rx="5.8" ry="7.6" fill="#FFD21E"/><rect x="1253.7" y="1037.6" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1329.2" y1="1063.2" x2="1329.2" y2="1052.6"/>
+      <g transform="rotate(8.0 1329.2 1052.6)"><ellipse class="ny__bulb" cx="1329.2" cy="1052.6" rx="6.9" ry="7.5" fill="#FF8A1E"/><rect x="1327.5" y="1041.1" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1329.2" y1="1063.2" x2="1329.2" y2="1051.6"/>
+      <g transform="rotate(-14.9 1329.2 1051.6)"><ellipse class="ny__bulb" cx="1329.2" cy="1051.6" rx="5.9" ry="7.7" fill="#FF3FA4"/><rect x="1327.5" y="1039.9" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1403.1" y1="1060.6" x2="1403.1" y2="1045.0"/>
+      <g transform="rotate(-18.1 1403.1 1045.0)"><ellipse class="ny__bulb" cx="1403.1" cy="1045.0" rx="6.3" ry="8.1" fill="#22E0D6"/><rect x="1401.4" y="1032.8" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1403.1" y1="1060.6" x2="1403.1" y2="1043.0"/>
+      <g transform="rotate(-19.4 1403.1 1043.0)"><ellipse class="ny__bulb" cx="1403.1" cy="1043.0" rx="5.8" ry="7.0" fill="#E8352B"/><rect x="1401.4" y="1032.0" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <polygon class="ny__spark" points="1401.1,1043.7 1394.9,1045.8 1392.8,1052.0 1390.7,1045.8 1384.5,1043.7 1390.7,1041.6 1392.8,1035.4 1394.9,1041.6" fill="#B45CFF" opacity=".95"/>
+      <line class="ny__hang" x1="1550.8" y1="1064.5" x2="1550.8" y2="1052.6"/>
+      <g transform="rotate(-4.1 1550.8 1052.6)"><ellipse class="ny__bulb" cx="1550.8" cy="1052.6" rx="6.6" ry="7.0" fill="#2FA8FF"/><rect x="1549.1" y="1041.6" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1550.8" y1="1064.5" x2="1550.8" y2="1049.9"/>
+      <g transform="rotate(-26.9 1550.8 1049.9)"><ellipse class="ny__bulb" cx="1550.8" cy="1049.9" rx="6.8" ry="7.5" fill="#3FD13F"/><rect x="1549.1" y="1038.4" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1550.8" y1="1064.5" x2="1550.8" y2="1053.9"/>
+      <g transform="rotate(-12.3 1550.8 1053.9)"><ellipse class="ny__bulb" cx="1550.8" cy="1053.9" rx="7.0" ry="7.8" fill="#B45CFF"/><rect x="1549.1" y="1042.1" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1624.6" y1="1066.9" x2="1624.6" y2="1049.2"/>
+      <g transform="rotate(22.2 1624.6 1049.2)"><ellipse class="ny__bulb" cx="1624.6" cy="1049.2" rx="7.0" ry="7.3" fill="#FFD21E"/><rect x="1622.9" y="1037.9" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1624.6" y1="1066.9" x2="1624.6" y2="1059.0"/>
+      <g transform="rotate(8.0 1624.6 1059.0)"><ellipse class="ny__bulb" cx="1624.6" cy="1059.0" rx="7.0" ry="7.6" fill="#FF8A1E"/><rect x="1622.9" y="1047.3" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1698.5" y1="1068.8" x2="1698.5" y2="1059.7"/>
+      <g transform="rotate(-12.4 1698.5 1059.7)"><ellipse class="ny__bulb" cx="1698.5" cy="1059.7" rx="6.5" ry="7.5" fill="#FF3FA4"/><rect x="1696.8" y="1048.2" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1772.3" y1="1069.0" x2="1772.3" y2="1059.4"/>
+      <g transform="rotate(-8.4 1772.3 1059.4)"><ellipse class="ny__bulb" cx="1772.3" cy="1059.4" rx="6.8" ry="8.0" fill="#22E0D6"/><rect x="1770.6" y="1047.4" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1846.2" y1="1068.9" x2="1846.2" y2="1049.8"/>
+      <g transform="rotate(-6.8 1846.2 1049.8)"><ellipse class="ny__bulb" cx="1846.2" cy="1049.8" rx="6.6" ry="8.3" fill="#E8352B"/><rect x="1844.5" y="1037.5" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <line class="ny__hang" x1="1846.2" y1="1068.9" x2="1846.2" y2="1052.1"/>
+      <g transform="rotate(17.6 1846.2 1052.1)"><ellipse class="ny__bulb" cx="1846.2" cy="1052.1" rx="6.6" ry="7.2" fill="#2FA8FF"/><rect x="1844.5" y="1040.9" width="3.4" height="4.4" rx="1" fill="#3A3630"/></g>
+      <polygon class="ny__spark" points="1849.5,1052.8 1842.9,1055.1 1840.6,1061.7 1838.3,1055.1 1831.7,1052.8 1838.3,1050.5 1840.6,1043.9 1842.9,1050.5" fill="#FFD21E" opacity=".95"/>
+    </svg>
+  </div>
+<div class="poster" id="poster">
+  <header class="ph">
+    <div class="ph__brand">
+      <div class="ph__mark"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></div>
+      <div class="ph__name">Кофейня</div>
+      <div class="ph__sub">меню</div>
+    </div>
+    <button class="ph__alarm" id="alarm" type="button" title="Нажмите, чтобы включить звук заказа"><span>заказов в работе: 0</span></button>
+    <div class="ph__right">
+      <div class="ph__time" id="clockTime">--:--</div>
+      <div class="ph__date" id="clockDate"></div>
+    </div>
+  </header>
+
+  <main class="cols">
+    <div class="col"><section class="sec sec--brush">
+        <h2 class="sec__title"><svg class="sec__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>КОФЕ</span></h2><span class="sec__count">8 позиций</span>
+        <ul class="items"><li class="it">
+        <div class="it__top"><span class="it__name">ЭСПРЕССО</span><span class="it__price">160 ₽</span></div>
+        <div class="it__desc">КРЕПКИЙ ОБЖАРЕННЫЙ КОФЕ, 30 МЛ</div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">АМЕРИКАНО</span><span class="it__price">от 170 ₽</span></div>
+        <div class="it__desc">ЭСПРЕССО С ГОРЯЧЕЙ ВОДОЙ</div><div class="it__opts"><span>200 мл<b>170 ₽</b></span><span>300 мл<b>210 ₽</b></span></div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">КАПУЧИНО</span><span class="hit">хит</span><span class="it__price">от 220 ₽</span></div>
+        <div class="it__desc">ЭСПРЕССО, МОЛОКО, МОЛОЧНАЯ ПЕНА</div><div class="it__opts"><span>200 мл<b>220 ₽</b></span><span>300 мл<b>260 ₽</b></span><span>400 мл<b>290 ₽</b></span></div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">ЛАТТЕ</span><span class="hit">хит</span><span class="it__price">от 260 ₽</span></div>
+        <div class="it__desc">ЭСПРЕССО И МОЛОКО С ГУСТОЙ ПЕНОЙ</div><div class="it__opts"><span>300 мл<b>260 ₽</b></span><span>400 мл<b>290 ₽</b></span></div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">РАФ</span><span class="it__price">от 290 ₽</span></div>
+        <div class="it__desc">СЛИВКИ, ЭСПРЕССО, ВАНИЛЬ</div><div class="it__opts"><span>300 мл<b>290 ₽</b></span><span>400 мл<b>330 ₽</b></span></div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">ФЛЭТ</span><span class="it__price">250 ₽</span></div>
+        <div class="it__desc">ДВОЙНОЙ ЭСПРЕССО И МОЛОЧНАЯ ПЕНА</div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">КАКАО</span><span class="hit">хит</span><span class="it__price">от 230 ₽</span></div>
+        <div class="it__desc">КАКАО, МОЛОКО</div><div class="it__opts"><span>200 мл<b>230 ₽</b></span><span>300 мл<b>260 ₽</b></span><span>400 мл<b>290 ₽</b></span></div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">МАТЧА ЛАТТЕ</span><span class="it__price">280 ₽</span></div>
+        <div class="it__desc">ЧАЙ МАТЧА, МОЛОКО</div>
+      </li></ul>
+      </section><div class="qrblock">
+        <img class="qrblock__img" src="img/qr.png" alt="QR" width="186" height="186">
+        <div class="qrblock__txt">
+          <div class="qrblock__t">Сканируй</div>
+          <div class="qrblock__d">Меню и заказ<br>в Telegram</div>
+        </div>
+      </div></div><div class="col"><section class="sec sec--brush">
+        <h2 class="sec__title"><svg class="sec__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M4 3h7"/><path d="M14 3c0-1.2.8-1.6.8-2.6"/></svg><span>ЧАЙ</span></h2><span class="sec__count">3 позиции</span>
+        <ul class="items"><li class="it">
+        <div class="it__top"><span class="it__name">ЧЁРНЫЙ</span><span class="it__price">от 80 ₽</span></div>
+        <div class="it__desc">ЧЁРНЫЙ ЧАЙ</div><div class="it__opts"><span>200 мл<b>80 ₽</b></span><span>300 мл<b>100 ₽</b></span></div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">ЗЕЛЁНЫЙ</span><span class="it__price">от 80 ₽</span></div>
+        <div class="it__desc">ЗЕЛЁНЫЙ ЧАЙ С ЖАСМИНОМ</div><div class="it__opts"><span>200 мл<b>80 ₽</b></span><span>300 мл<b>100 ₽</b></span></div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">ЛЕСНЫЕ ЯГОДЫ</span><span class="it__price">от 80 ₽</span></div>
+        <div class="it__desc">ЧАЙ С ЛЕСНЫМИ ЯГОДАМИ И МЯТОЙ</div><div class="it__opts"><span>200 мл<b>80 ₽</b></span><span>300 мл<b>100 ₽</b></span></div>
+      </li></ul>
+      </section><section class="sec sec--stamp">
+        <h2 class="sec__title"><svg class="sec__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.2 17.2a1.4 1.4 0 0 1-1.4 1.3H9.6a1.4 1.4 0 0 1-1.4-1.3L7 3z"/><path d="M8 8h8"/><path d="M11 3v7"/></svg><span>НЕ КОФЕ</span></h2><span class="sec__count">5 позиций</span>
+        <ul class="items"><li class="it">
+        <div class="it__top"><span class="it__name">МОЛОЧНЫЙ КОКТЕЙЛЬ</span><span class="hit">хит</span><span class="it__price">от 260 ₽</span></div>
+        <div class="it__desc">МОЛОКО, МОРОЖЕНОЕ</div><div class="it__opts"><span>300 мл<b>260 ₽</b></span><span>500 мл<b>330 ₽</b></span></div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">ЛИМОНАД МАНГО-МАРАКУЙЯ</span><span class="it__price">от 250 ₽</span></div>
+        <div class="it__desc">МАНГО, МАРАКУЙЯ, ЛЁД</div><div class="it__opts"><span>300 мл<b>250 ₽</b></span><span>500 мл<b>300 ₽</b></span></div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">ЛИМОНАД МОХИТО КЛУБНИЧНЫЙ</span><span class="it__price">от 250 ₽</span></div>
+        <div class="it__desc">КЛУБНИКА, МЯТА, ЛЁД</div><div class="it__opts"><span>300 мл<b>250 ₽</b></span><span>500 мл<b>300 ₽</b></span></div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">ЛИМОНАД КЛЮКВА-АПЕЛЬСИН</span><span class="it__price">от 250 ₽</span></div>
+        <div class="it__desc">КЛЮКВА, АПЕЛЬСИН</div><div class="it__opts"><span>300 мл<b>250 ₽</b></span><span>500 мл<b>300 ₽</b></span></div>
+      </li><li class="it it--out">
+        <div class="it__top"><span class="it__name">ГЛИНТВЕЙН</span><span class="hit">хит</span><span class="it__price"><span class="it__out">Закончилось</span></span></div>
+        <div class="it__desc">СОК, КОРИЦА, ГВОЗДИКА, АПЕЛЬСИН</div>
+      </li></ul>
+      </section><div class="hot">
+        <div class="hot__label">Хит недели</div>
+        <div class="hot__stage" id="hotStage"><div class="hot__card is-on">
+            <img class="hot__img" src="img/item-cappuccino.jpg" alt="" decoding="sync" fetchpriority="high">
+            <div class="hot__txt">
+              <div class="hot__name">КАПУЧИНО</div>
+              <div class="hot__price">от 220 ₽</div>
+            </div>
+          </div><div class="hot__card">
+            <img class="hot__img" src="img/item-latte.jpg" alt="" decoding="sync" fetchpriority="high">
+            <div class="hot__txt">
+              <div class="hot__name">ЛАТТЕ</div>
+              <div class="hot__price">от 260 ₽</div>
+            </div>
+          </div><div class="hot__card">
+            <img class="hot__img" src="img/item-fries.jpg" alt="" decoding="sync" fetchpriority="high">
+            <div class="hot__txt">
+              <div class="hot__name">КАРТОШКА ФРИ 150 Г</div>
+              <div class="hot__price">210 ₽</div>
+            </div>
+          </div></div>
+      </div></div><div class="col"><section class="sec sec--brush sec--loose">
+        <h2 class="sec__title"><svg class="sec__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c0-3.9 3.6-7 8-7s8 3.1 8 7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M8 11h8"/><path d="M9.5 7.5v4"/><path d="M14.5 7.5v4"/></svg><span>ЕДА</span></h2><span class="sec__count">7 позиций</span>
+        <ul class="items"><li class="it it--out">
+        <div class="it__top"><span class="it__name">НАГГЕТСЫ 5 ШТ</span><span class="it__price"><span class="it__out">Закончилось</span></span></div>
+        <div class="it__desc">ХРУСТЯЩИЕ КУРИНЫЕ КУСКИ</div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">КАРТОФЕЛЬ ПО-ДЕРЕВЕНСКИ 150 Г</span><span class="hit">хит</span><span class="it__price">220 ₽</span></div>
+        
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">КАРТОШКА ФРИ 150 Г</span><span class="hit">хит</span><span class="it__price">210 ₽</span></div>
+        <div class="it__desc">КАРТОФЕЛЬ ФРИ</div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">СЫРНЫЕ ШАРИКИ 5 ШТ</span><span class="it__price">280 ₽</span></div>
+        
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">ЛУКОВЫЕ КОЛЬЦА 6 ШТ</span><span class="it__price">220 ₽</span></div>
+        
+      </li><li class="it it--out">
+        <div class="it__top"><span class="it__name">БЛИНЧИКИ ВЕТЧИНА-СЫР</span><span class="it__price"><span class="it__out">Закончилось</span></span></div>
+        <div class="it__desc">МЯГКИЕ БЛИНЫ, ВЕТЧИНА, СЫР</div>
+      </li><li class="it it--out">
+        <div class="it__top"><span class="it__name">БЛИНЧИКИ СО СГУЩЁНКОЙ</span><span class="it__price"><span class="it__out">Закончилось</span></span></div>
+        <div class="it__desc">МЯГКИЕ БЛИНЫ, СГУЩЁННОЕ МОЛОКО</div>
+      </li></ul>
+      </section><section class="sec sec--frame">
+        <h2 class="sec__title"><svg class="sec__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 21V13a7 7 0 0 1 14 0v8"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/><circle cx="12" cy="4.5" r="1.5"/></svg><span>ДЕСЕРТЫ</span></h2><span class="sec__count">4 позиции</span>
+        <ul class="items"><li class="it it--out">
+        <div class="it__top"><span class="it__name">ТРУБОЧКА СО СГУЩЁНКОЙ</span><span class="hit">хит</span><span class="it__price"><span class="it__out">Закончилось</span></span></div>
+        <div class="it__desc">ВАФЕЛЬНЫЙ РУЛЕТ СО СГУЩЁНКОЙ</div>
+      </li><li class="it it--out">
+        <div class="it__top"><span class="it__name">ТРАЙФЛ</span><span class="it__price"><span class="it__out">Закончилось</span></span></div>
+        <div class="it__desc">БИСКВИТ, КРЕМ ЧИЗ</div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">МОРОЖЕНОЕ</span><span class="it__price">от 190 ₽</span></div>
+        <div class="it__desc">СЛИВОЧНОЕ МОРОЖЕНОЕ · ТОППИНГ ДОП. +50 ₽</div><div class="it__opts"><span>2 шарика<b>190 ₽</b></span><span>3 шарика<b>240 ₽</b></span></div>
+      </li><li class="it">
+        <div class="it__top"><span class="it__name">ОРЕШКИ</span><span class="hit">хит</span><span class="it__price">280 ₽</span></div>
+        <div class="it__desc">ОРЕШКИ С ВАРЕНОЙ СГУЩЕНКОЙ</div>
+      </li></ul>
+      </section><div class="dops">
+        <h2 class="dops__title">ДОПЫ</h2>
+        <ul class="dops__list"><li class="dop"><span class="dop__n">Соус</span><span class="dop__p">+59 ₽</span></li><li class="dop"><span class="dop__n">Сироп</span><span class="dop__p">+40 ₽</span></li><li class="dop"><span class="dop__n">Альтернативное молоко</span><span class="dop__p">+70 ₽</span></li></ul>
+      </div></div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__note">Заказы через @kofeynya_shtab_bot</div>
+    <div class="foot__tags">
+      <span class="tag">Самовывоз</span>
+      <span class="tag tag--dark">Наличные и карта</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var d = new Date();
+  function tick() {
+    var t = new Date();
+    var h = String(t.getHours()).padStart(2, "0");
+    var m = String(t.getMinutes()).padStart(2, "0");
+    document.getElementById("clockTime").innerHTML =
+      h + '<span class="ph__colon">:</span>' + m;
+    var days = ["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
+    var months = ["января","февраля","марта","апреля","мая","июня","июля","августа",
+                  "сентября","октября","ноября","декабря"];
+    document.getElementById("clockDate").textContent =
+      days[t.getDay()] + ", " + t.getDate() + " " + months[t.getMonth()];
+  }
+  tick();
+  setInterval(tick, 20000);
+})();
+
+/* --- сигнал нового заказа: опрашиваем сервер и подсвечиваем шапку --- */
+(function () {
+  var box = document.getElementById("alarm");
+  if (!box) return;
+  var span = box.querySelector("span");
+  var lastId = 0, first = true, fresh = false;
+
+  function paint() {
+    if (fresh) {
+      span.textContent = "НОВЫЙ ЗАКАЗ №" + lastId;
+      box.classList.add("is-new");
+    } else {
+      span.textContent = "заказов в работе: " + (window.__alarmCount || 0);
+      box.classList.remove("is-new");
+    }
+  }
+
+  /* Звук нового заказа: файл sound/new-order.mp3 (собран make-sound.sh).
+     Если файла нет — остаётся синтезированный «дзинь-дон», чтобы экран был
+     живым даже до того, как звук положили. */
+  var ac = null;
+  function audio() {
+    try {
+      if (!ac) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ac = new AC();
+      }
+      if (ac.state === "suspended") ac.resume();
+      return ac;
+    } catch (e) { return null; }
+  }
+
+  /* Синтезированный запасной вариант: ти-да квинтой, три повтора. */
+  /* Одно повторение: Константин попросил 23.10, до этого было три.
+     Информатор объявляет номер заказа — одного раза достаточно, а три
+     раза звучало как перебор. Пауза между повторами, если число вернуть
+     больше 1, берётся из реальной длительности файла плюс 250 мс. */
+  var BELL_REPEATS = 1;
+
+  /* Запасной сигнал, если файл не подхватился: ти-да квинтой, столько раз,
+     сколько задано BELL_REPEATS. */
+  function synthBell() {
+    window.__tvBell = { plays: (window.__tvBell ? window.__tvBell.plays : 0) + 1, src: "synth" };
+    var a = audio();
+    if (!a) return;
+    var t0 = a.currentTime + 0.05;
+    var notes = [[1046.5, 0], [783.99, 0.40]];
+    for (var rep = 0; rep < BELL_REPEATS; rep++) {
+      notes.forEach(function (n) {
+        var t = t0 + rep * 1.2 + n[1];
+        [[n[0], "square", 0.3], [n[0] * 2, "triangle", 0.12]].forEach(function (h) {
+          var o = a.createOscillator(), g = a.createGain();
+          o.type = h[1];
+          o.frequency.setValueAtTime(h[0], t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(Math.max(h[2], 0.001), t + 0.012);
+          g.gain.setValueAtTime(Math.max(h[2], 0.001), t + 0.16);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+          o.connect(g).connect(a.destination);
+          o.start(t);
+          o.stop(t + 0.4);
+        });
+      });
+    }
+  }
+
+  /* Свой звук: mp3 играем через <audio>. Файл короткий (около 3 с), повторяем
+     три раза подряд — как раньше повторялся звонок. */
+  var soundEl = null, soundUrl = "sound/new-order.mp3", soundReady = false, soundChecked = false;
+  function checkSound() {
+    if (soundChecked) return;
+    soundChecked = true;
+    fetch(soundUrl, { method: "HEAD" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("нет звука");
+        var a = new Audio(soundUrl);
+        a.preload = "auto";
+        a.volume = 1.0;
+        return new Promise(function (resolve, reject) {
+          /* Ждём готовые метаданные, а не сам факт создания элемента: сразу
+             после new Audio() длительность ещё NaN, и если поверить ей —
+             пауза между повторами посчиталась бы как 3 с вместо реальных 5,
+             то есть файл обрывался бы на середине. */
+          a.addEventListener("loadedmetadata", function () {
+            if (!a.duration || !isFinite(a.duration) || a.duration <= 0) {
+              reject(new Error("неизвестная длительность"));
+              return;
+            }
+            resolve();
+          });
+          a.addEventListener("error", function () { reject(new Error("файл не декодируется")); });
+          /* страховка: если метаданные так и не пришли — не блокируем экран */
+          setTimeout(function () { reject(new Error("метаданные не пришли")); }, 6000);
+        }).then(function () {
+          soundEl = a;
+          soundReady = true;
+          window.__tvSound = { ready: true, url: soundUrl, duration: a.duration };
+        });
+      })
+      .catch(function (e) {
+        window.__tvSound = { ready: false, url: soundUrl, reason: String(e && e.message || e) };
+      });
+  }
+
+  var playOnce = function () {
+    try {
+      soundEl.pause();
+      soundEl.currentTime = 0;
+      var pl = soundEl.play();
+      if (pl && pl.catch) pl.catch(function () { /* автозапуск заблокирован */ });
+      window.__tvBell = { plays: (window.__tvBell ? window.__tvBell.plays : 0) + 1, src: "file" };
+    } catch (e) {}
+  };
+  function bell() {
+    if (soundReady && soundEl) {
+      playOnce();
+      var step = function (rep) {
+        if (rep >= BELL_REPEATS) return;
+        var dur = (soundEl.duration && isFinite(soundEl.duration) ? soundEl.duration : 3) * 1000;
+        setTimeout(function () { playOnce(); step(rep + 1); }, dur + 250);
+      };
+      step(1);
+      return;
+    }
+    synthBell();
+  }
+
+  /* На телевизоре звук обычно заблокирован браузером: даём включить кликом.
+     Если прошлый раз файл не подхватился, клик пробует снова. */
+  checkSound();
+  box.addEventListener("click", function () {
+    if (!soundReady) { soundChecked = false; checkSound(); }
+    var a = audio();
+    if (a) bell();
+  });
+
+  /* Запрос не блокирует экран и никогда не показывает ошибок:
+     любой сбой молча проглатывается, меню продолжает работать. */
+  function poll() {
+    try {
+      fetch("https://espresso-coffee.spru.run/api/tv-alarm", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok) return;
+          window.__alarmCount = d.count || 0;
+          if (first) { first = false; lastId = d.lastId || 0; paint(); return; }
+          if ((d.lastId || 0) > lastId) {
+            lastId = d.lastId;
+            fresh = true;
+            paint();
+            bell();
+            setTimeout(function () { fresh = false; paint(); }, 22000);
+          } else {
+            paint();
+          }
+        })
+        .catch(function () { /* нет сети — экран молча живёт дальше */ });
+    } catch (e) { /* экран молча живёт дальше */ }
+  }
+
+  poll();
+  setInterval(poll, 3000);
+})();
+/* --- витрина хитов: карточки сменяют друг друга с мягким кроссфейдом --- */
+(function () {
+  var stage = document.getElementById("hotStage");
+  if (!stage) return;
+  var cards = stage.querySelectorAll(".hot__card");
+  if (cards.length < 2) return;
+  /* предзагружаем все фото витрины, чтобы при смене не мигало пустым пятном */
+  cards.forEach(function (c) {
+    var im = c.querySelector("img");
+    if (im) {
+      if (im.complete) return;
+      var pre = new Image();
+      pre.src = im.src;
+      if (pre.decode) pre.decode().catch(function () {});
+    }
+  });
+  var i = 0;
+  function nextHot() {
+    /* переключаем только когда следующая карточка уже готова к показу —
+       иначе на слабом ТВ-браузере кадр «мигает» пустым */
+    var next = (i + 1) % cards.length;
+    var im = cards[next].querySelector("img");
+    if (im && !im.complete) { setTimeout(nextHot, 400); return; }
+    cards[i].classList.remove("is-on");
+    i = next;
+    cards[i].classList.add("is-on");
+  }
+  setInterval(nextHot, 4500);
+})();
+
+/* --- fit the poster to any screen: scale the 1920x1080 canvas to the viewport,
+       and shrink the columns further if the menu outgrows the canvas --- */
+(function () {
+  var DESIGN_W = 1920, DESIGN_H = 1080;
+  var poster = document.getElementById("poster");
+  var cols = document.querySelector(".cols");
+  var html = document.documentElement;
+
+  /* natural height of a column in layout pixels: offsetHeight ignores the shrink
+     transform, so this is always the true content height */
+  function columnNatural(col) {
+    var gap = parseFloat(getComputedStyle(col).rowGap) || 0;
+    var kids = col.children, h = 0;
+    for (var i = 0; i < kids.length; i++) {
+      h += kids[i].offsetHeight;
+      /* внешние отступы тоже занимают место: без них нижний блок
+         (QR или видео) наезжал бы на подвал */
+      var ms = getComputedStyle(kids[i]);
+      h += parseFloat(ms.marginTop) || 0;
+      h += parseFloat(ms.marginBottom) || 0;
+      if (i) h += gap;
+    }
+    return h;
+  }
+
+  function fit() {
+    if (html.classList.contains("stack")) {
+      poster.style.transform = "";
+      cols.style.removeProperty("--fit");
+      return;
+    }
+    var k = Math.min(window.innerWidth / DESIGN_W, window.innerHeight / DESIGN_H) * 0.98;
+    poster.style.transform = "scale(" + k + ")";
+
+    cols.style.setProperty("--fit", 1);   /* measure the natural layout */
+    var avail = cols.clientHeight;
+    var need = 0;
+    var colsEls = cols.querySelectorAll(".col");
+    for (var i = 0; i < colsEls.length; i++) {
+      need = Math.max(need, columnNatural(colsEls[i]));
+    }
+    if (need > avail + 1) {
+      cols.style.setProperty("--fit", Math.max(0.55, avail / need));
+    }
+  }
+
+  fit();
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  /* the web font may land after the first paint: re-check whenever the text
+     metrics change, so the menu never stays squeezed against the wrong size */
+  if (window.ResizeObserver) {
+    var last = -1;
+    var ro = new ResizeObserver(function () {
+      var h = 0;
+      var secs = cols.querySelectorAll(".sec");
+      for (var i = 0; i < secs.length; i++) h += secs[i].offsetHeight;
+      if (Math.abs(h - last) > 1) { last = h; fit(); }
+    });
+    var secsEls = cols.querySelectorAll(".sec");
+    for (var i = 0; i < secsEls.length; i++) ro.observe(secsEls[i]);
+  }
+  setTimeout(fit, 400);
+  setTimeout(fit, 1500);
+})();
+
+
+/* Гирлянда: лампочки мигают волной — каждой свой сдвиг. */
+function nyStagger() {
+  var bulbs = document.querySelectorAll(".ny__bulb");
+  for (var i = 0; i < bulbs.length; i++) {
+    bulbs[i].style.animationDelay = (-(i % 14) * 0.17).toFixed(2) + "s";
+  }
+  var sparks = document.querySelectorAll(".ny__spark");
+  for (var j = 0; j < sparks.length; j++) {
+    sparks[j].style.animationDelay = (-(j % 7) * 0.6).toFixed(2) + "s";
+  }
+}
+
+function nyDecor() {
+  nyStagger();
+}
+
+if (document.readyState !== "loading") nyDecor();
+else document.addEventListener("DOMContentLoaded", nyDecor);
+/* экран ТВ перерисовывает меню сам — раз в пару секунд обновляем шапки */
+setInterval(nyDecor, 2000);
+
+</script>
+</body>
+</html>
