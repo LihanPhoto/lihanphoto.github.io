@@ -33,7 +33,6 @@ body{
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    repeating-linear-gradient(0deg, rgba(22,19,14,.014) 0 1px, transparent 1px 3px),
     radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.55), transparent 75%);
 }
 body::after{
@@ -43,7 +42,7 @@ body::after{
 
 /* design canvas: always 1920x1080, then scaled to fit whatever screen it lands on */
 .poster{position:absolute;left:50%;top:50%;z-index:1;width:1920px;height:1080px;margin:-540px 0 0 -960px;
-  display:flex;flex-direction:column;padding:22px 52px 20px;transform-origin:center center;will-change:transform}
+  display:flex;flex-direction:column;padding:22px 52px 20px;transform-origin:center center}
 
 /* ---------------- header ---------------- */
 .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;
@@ -147,9 +146,7 @@ body::after{
 .col > .sec:nth-child(1){animation-delay:.05s} .col > .sec:nth-child(2){animation-delay:.13s}
 .col > .sec:nth-child(3){animation-delay:.21s} .col > .sec:nth-child(4){animation-delay:.29s}
 .col > .sec:nth-child(5){animation-delay:.37s} .col > .sec:nth-child(6){animation-delay:.45s}
-/* живая подложка: едва заметное движение бумажной текстуры, чтобы экран не был статичным */
-@keyframes grainShift{0%{background-position:0 0}100%{background-position:3px 0}}
-body::before{animation:grainShift 12s linear infinite}
+/* Статичная бумажная подложка: без мелких движущихся полос, вызывающих муар на ТВ. */
 @media (prefers-reduced-motion:reduce){
   .sec,body::before{animation:none!important}
 }
